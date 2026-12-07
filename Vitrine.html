@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markinho's Veículos | Estoque Disponível</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; }
+    header { background: #0f172a; color: #fff; padding: 20px; text-align: center; }
+    header h1 { font-size: 24px; }
+    header p { font-size: 14px; color: #94a3b8; margin-top: 4px; }
+    .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
+    .card img { width: 100%; height: 200px; object-fit: cover; background: #cbd5e1; }
+    .card-body { padding: 16px; }
+    .card-title { font-size: 19px; font-weight: bold; color: #0f172a; }
+    .card-info { font-size: 14px; color: #64748b; margin: 6px 0 12px; }
+    .card-desc { font-size: 14px; color: #475569; margin-bottom: 14px; }
+    .price { font-size: 22px; font-weight: bold; color: #0f172a; margin-bottom: 12px; }
+    .btn-wpp { display: block; background: #16a34a; color: #fff; text-decoration: none; font-weight: bold; padding: 12px; border-radius: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Markinho's Veículos</h1>
+    <p>Revenda de carros no particular • Não somos loja</p>
+  </header>
+
+  <div class="container">
+    <div class="grid" id="lista-carros"></div>
+  </div>
+
+  <script>
+    // Troque pelo seu WhatsApp (55 + DDD + Numero)
+    const MEU_WHATSAPP = "5543999999999";
+
+    // Lista dos seus carros (aqui você edita cada veículo)
+    const CARROS = [
+      {
+        nome: "Honda Civic EXL 2.0",
+        detalhes: "2020/2020 • 68.000 km • Automático",
+        descricao: "Carro de particular, muito conservado, bancos em couro e pneus ótimos.",
+        preco: "R$ 114.900",
+        foto: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800"
+      },
+      {
+        nome: "Chevrolet Onix LT 1.0",
+        detalhes: "2021/2022 • 45.000 km • Manual",
+        descricao: "Completo, ar gelando, multimídia MyLink, super econômico.",
+        preco: "R$ 68.500",
+        foto: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+      }
+    ];
+
+    const caixa = document.getElementById("lista-carros");
+    CARROS.forEach(carro => {
+      const msg = encodeURIComponent("Olá Markinho! Vi o anúncio do " + carro.nome + " no site e tenho interesse.");
+      caixa.innerHTML += `
+        <div class="card">
+          <img src="${carro.foto}" alt="${carro.nome}">
+          <div class="card-body">
+            <div class="card-title">${carro.nome}</div>
+            <div class="card-info">${carro.detalhes}</div>
+            <div class="card-desc">${carro.descricao}</div>
+            <div class="price">${carro.preco}</div>
+            <a class="btn-wpp" href="https://wa.me/${MEU_WHATSAPP}?text=${msg}" target="_blank">Chamar no WhatsApp</a>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+
+</body>
+</html>
