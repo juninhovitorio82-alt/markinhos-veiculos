@@ -7,19 +7,21 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { background: #f1f5f9; color: #1e293b; }
-    header { background: #0f172a; color: #fff; padding: 20px; text-align: center; }
+    header { background: #0f172a; color: #fff; padding: 20px; text-align: center; position: sticky; top: 0; z-index: 10; }
     header h1 { font-size: 24px; }
     header p { font-size: 14px; color: #94a3b8; margin-top: 4px; }
-    .container { max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 15px 40px; }
+    .busca { width: 100%; padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 16px; margin-bottom: 20px; background: #fff; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-    .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; }
-    .card img { width: 100%; height: 200px; object-fit: cover; background: #cbd5e1; }
-    .card-body { padding: 16px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 210px; object-fit: cover; background: #cbd5e1; }
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
     .card-title { font-size: 19px; font-weight: bold; color: #0f172a; }
-    .card-info { font-size: 14px; color: #64748b; margin: 6px 0 12px; }
-    .card-desc { font-size: 14px; color: #475569; margin-bottom: 14px; }
+    .card-info { font-size: 14px; color: #64748b; margin: 6px 0 10px; }
+    .card-desc { font-size: 14px; color: #475569; margin-bottom: 14px; flex: 1; }
     .price { font-size: 22px; font-weight: bold; color: #0f172a; margin-bottom: 12px; }
     .btn-wpp { display: block; background: #16a34a; color: #fff; text-decoration: none; font-weight: bold; padding: 12px; border-radius: 8px; text-align: center; }
+    .btn-wpp:hover { background: #15803d; }
   </style>
 </head>
 <body>
@@ -30,47 +32,167 @@
   </header>
 
   <div class="container">
+    <input type="text" id="campo-busca" class="busca" placeholder="Pesquisar veículo (ex: Argo, Toro, Biz, 2020)..." onkeyup="filtrar()">
     <div class="grid" id="lista-carros"></div>
   </div>
 
   <script>
-    // Troque pelo seu WhatsApp (55 + DDD + Numero)
-    const MEU_WHATSAPP = "5543984881330";
+    // 1. TROQUE PELO SEU WHATSAPP (55 + DDD + Numero, tudo junto)
+    const MEU_WHATSAPP = "5543999999999";
 
-    // Lista dos seus carros (aqui você edita cada veículo)
+    // 2. SEUS VEÍCULOS (Edite os detalhes, descrições e preços entre aspas)
     const CARROS = [
       {
-        nome: "Honda Civic EXL 2.0",
-        detalhes: "2020/2020 • 68.000 km • Automático",
-        descricao: "Carro de particular, muito conservado, bancos em couro e pneus ótimos.",
-        preco: "R$ 114.900",
-        foto: "https://images.unsplash.com/photo-1590362891991-f776e747a588?w=800"
+        nome: "BYD Song Plus 2026",
+        detalhes: "2026 • Híbrido • Automático",
+        descricao: "Veículo de particular, impecável, tecnologia de ponta e baixíssima quilometragem.",
+        preco: "Consulte",
+        foto: "Song Plus 2026.jpeg"
       },
       {
-        nome: "Chevrolet Onix LT 1.0",
-        detalhes: "2021/2022 • 45.000 km • Manual",
-        descricao: "Completo, ar gelando, multimídia MyLink, super econômico.",
-        preco: "R$ 68.500",
-        foto: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800"
+        nome: "Hyundai HB20 2025",
+        detalhes: "2025 • Flex • Completo",
+        descricao: "Seminovo, muito econômico, revisado e com documentação em dia.",
+        preco: "Consulte",
+        foto: "Hb20 2025.jpeg"
+      },
+      {
+        nome: "Fiat Argo 2020",
+        detalhes: "2020 • Flex • Completo",
+        descricao: "Ótimo estado de conservação, ar-condicionado gelando, direção elétrica.",
+        preco: "Consulte",
+        foto: "Argo 2020.jpeg"
+      },
+      {
+        nome: "Fiat Toro 2019",
+        detalhes: "2019 • Completo",
+        descricao: "Picape muito conservada, excelente para cidade e estrada.",
+        preco: "Consulte",
+        foto: "Toro 2019.jpeg"
+      },
+      {
+        nome: "Fiat Mobi 2017",
+        detalhes: "2017 • 1.0 Flex • Econômico",
+        descricao: "Compacto super econômico, ideal para o dia a dia, documentação ok.",
+        preco: "Consulte",
+        foto: "Mobi 2017.jpeg"
+      },
+      {
+        nome: "Volkswagen Gol G6 2013",
+        detalhes: "2013 • Flex • Completo",
+        descricao: "Mecânica confiável e revisada, ótimo custo-benefício.",
+        preco: "Consulte",
+        foto: "Gol G6 2013.jpeg"
+      },
+      {
+        nome: "Fiat Palio Weekend 2013",
+        detalhes: "2013 • Flex • Espaçosa",
+        descricao: "Porta-malas amplo, ideal para família ou trabalho, muito bem cuidada.",
+        preco: "Consulte",
+        foto: "Palio Wekend 2013.jpeg"
+      },
+      {
+        nome: "Volkswagen SpaceFox 2012",
+        detalhes: "2012 • 1.6 Flex • Completo",
+        descricao: "Confortável, espaçosa e com manutenção em dia.",
+        preco: "Consulte",
+        foto: "Space 2012.jpeg"
+      },
+      {
+        nome: "Ford EcoSport 2010",
+        detalhes: "2010 • Flex • Completo",
+        descricao: "SUV versátil, posição de dirigir elevada, ótima de andar.",
+        preco: "Consulte",
+        foto: "Ecosport 2010.jpeg"
+      },
+      {
+        nome: "Fiat Palio 2008",
+        detalhes: "2008 • Flex • Econômico",
+        descricao: "Manutenção barata e mecânica em ótimo estado.",
+        preco: "Consulte",
+        foto: "Palio 2008.jpeg"
+      },
+      {
+        nome: "Toyota Fielder 2005",
+        detalhes: "2005 • Automático • Completo",
+        descricao: "Conforto e durabilidade Toyota, muito conservada pelo ano.",
+        preco: "Consulte",
+        foto: "Fielder 2005.jpeg"
+      },
+      {
+        nome: "Chevrolet Montana 2005",
+        detalhes: "2005 • Flex • Caçamba",
+        descricao: "Pronta para o trabalho ou dia a dia, mecânica revisada.",
+        preco: "Consulte",
+        foto: "Montana 2005.jpeg"
+      },
+      {
+        nome: "Ford Escort 1988",
+        detalhes: "1988 • Clássico",
+        descricao: "Relíquia para colecionadores e apaixonados por antigos.",
+        preco: "Consulte",
+        foto: "Escort 88.jpeg"
+      },
+      {
+        nome: "Honda CG 160 2024",
+        detalhes: "2024 • Flex • Partida Elétrica",
+        descricao: "Moto seminova, super econômica e pronta para rodar.",
+        preco: "Consulte",
+        foto: "CG 160 2024.jpeg"
+      },
+      {
+        nome: "Honda CG 160 2020",
+        detalhes: "2020 • Flex",
+        descricao: "Moto muito conservada, documentação em dia.",
+        preco: "Consulte",
+        foto: "CG 160 2020.jpeg"
+      },
+      {
+        nome: "Honda Biz 2012",
+        detalhes: "2012 • Flex • Baú sob o banco",
+        descricao: "Prática, econômica e fácil de pilotar na cidade.",
+        preco: "Consulte",
+        foto: "Biz 2012.jpeg"
+      },
+      {
+        nome: "Suzuki Intruder 2010",
+        detalhes: "2010 • 125cc • Custom",
+        descricao: "Estilo clássico custom, mecânica robusta e econômica.",
+        preco: "Consulte",
+        foto: "Suzuki Intruder 2010.jpeg"
       }
     ];
 
-    const caixa = document.getElementById("lista-carros");
-    CARROS.forEach(carro => {
-      const msg = encodeURIComponent("Olá Markinho! Vi o anúncio do " + carro.nome + " no site e tenho interesse.");
-      caixa.innerHTML += `
-        <div class="card">
-          <img src="${carro.foto}" alt="${carro.nome}">
-          <div class="card-body">
-            <div class="card-title">${carro.nome}</div>
-            <div class="card-info">${carro.detalhes}</div>
-            <div class="card-desc">${carro.descricao}</div>
-            <div class="price">${carro.preco}</div>
-            <a class="btn-wpp" href="https://wa.me/${MEU_WHATSAPP}?text=${msg}" target="_blank">Chamar no WhatsApp</a>
+    function mostrarCarros(lista) {
+      const caixa = document.getElementById("lista-carros");
+      caixa.innerHTML = "";
+      lista.forEach(carro => {
+        const msg = encodeURIComponent("Olá Markinho! Vi o anúncio do " + carro.nome + " no site e tenho interesse.");
+        caixa.innerHTML += `
+          <div class="card">
+            <img src="${encodeURI(carro.foto)}" alt="${carro.nome}">
+            <div class="card-body">
+              <div class="card-title">${carro.nome}</div>
+              <div class="card-info">${carro.detalhes}</div>
+              <div class="card-desc">${carro.descricao}</div>
+              <div class="price">${carro.preco}</div>
+              <a class="btn-wpp" href="https://wa.me/${5543984881330}?text=${msg}" target="_blank">Chamar no WhatsApp</a>
+            </div>
           </div>
-        </div>
-      `;
-    });
+        `;
+      });
+    }
+
+    function filtrar() {
+      const termo = document.getElementById("campo-busca").value.toLowerCase();
+      const filtrados = CARROS.filter(c =>
+        c.nome.toLowerCase().includes(termo) ||
+        c.detalhes.toLowerCase().includes(termo)
+      );
+      mostrarCarros(filtrados);
+    }
+
+    mostrarCarros(CARROS);
   </script>
 
 </body>
