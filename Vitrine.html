@@ -783,9 +783,8 @@
 
   <script>
     const WHATSAPP_NUMERO = "5543984881330";
-    const SENHA_ADMIN = "markinhos2026"; // Altere a senha aqui se desejar
+    const SENHA_ADMIN = "markinhos2026";
 
-    // LISTA OFICIAL DE VEÍCULOS (PARA MARCAR COMO VENDIDO DIRETO NO CÓDIGO, MUDE vendido: true)
     const VEICULOS_INICIAIS = [
       {
         id: "corsa-2002",
@@ -1049,7 +1048,6 @@
       }
     ];
 
-    // CARREGA DO LOCALSTORAGE SE HOUVER EDIÇÕES NO ADMIN
     let veiculos = JSON.parse(localStorage.getItem("markinhos_veiculos_v1")) || VEICULOS_INICIAIS;
     let filtroAtual = "todos";
     let buscaAtual = "";
@@ -1122,7 +1120,6 @@
       });
     }
 
-    // FILTROS
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -1137,7 +1134,6 @@
       renderizarVitrine();
     });
 
-    // MODAL GALERIA
     function abrirModal(id) {
       const v = veiculos.find(item => item.id === id);
       if (!v) return;
@@ -1199,7 +1195,6 @@
       if (e.target.id === "vehicleModal") fecharModal();
     });
 
-    // ÁREA ADMINISTRATIVA
     function abrirAdmin() {
       const senha = prompt("Digite a senha de administrador:");
       if (senha === SENHA_ADMIN) {
@@ -1251,7 +1246,6 @@
       renderizarVitrine();
       renderizarListaAdmin();
 
-      // Limpa campos
       document.getElementById("admTitulo").value = "";
       document.getElementById("admAno").value = "";
       document.getElementById("admKm").value = "";
@@ -1327,7 +1321,6 @@
       atualizarTextareaExport();
     }
 
-    // INICIALIZA VITRINE
     renderizarVitrine();
   </script>
 </body>
