@@ -14,19 +14,15 @@
       --accent: #16a34a;
       --accent-hover: #15803d;
       --gold: #f59e0b;
-      --gold-bg: #fffbeb;
       --border: #e2e8f0;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
-
     header {
       background: var(--header-bg);
       color: #fff;
@@ -34,19 +30,8 @@
       padding: 28px 16px;
       border-bottom: 4px solid var(--accent);
     }
-
-    header h1 {
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-
-    header p {
-      color: #cbd5e1;
-      font-size: 0.95rem;
-      margin-top: 4px;
-    }
-
+    header h1 { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.5px; }
+    header p { color: #cbd5e1; font-size: 0.95rem; margin-top: 4px; }
     .badge-header {
       display: inline-block;
       margin-top: 10px;
@@ -56,23 +41,10 @@
       font-size: 0.8rem;
       color: #e2e8f0;
     }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 24px 16px 60px;
-    }
-
-    .search-box {
-      margin-bottom: 24px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 16px 60px; }
+    .search-box { margin-bottom: 18px; display: flex; }
     .search-box input {
-      flex: 1;
-      min-width: 240px;
+      width: 100%;
       padding: 14px 18px;
       border-radius: 12px;
       border: 1px solid #cbd5e1;
@@ -80,19 +52,8 @@
       background: #fff;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-
-    .search-box input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
+    .search-box input:focus { outline: none; border-color: var(--accent); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
     .filter-btn {
       padding: 8px 14px;
       border-radius: 999px;
@@ -102,20 +63,13 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
-
     .filter-btn.active, .filter-btn:hover {
       background: var(--header-bg);
       color: #fff;
       border-color: var(--header-bg);
     }
-
-    /* DESTAQUE ESPECIAL ARGO */
-    .featured-wrapper {
-      margin-bottom: 32px;
-    }
-
+    .featured-wrapper { margin-bottom: 32px; }
     .featured-card {
       background: linear-gradient(135deg, #fffbeb 0%, #ffffff 60%);
       border: 3px solid var(--gold);
@@ -125,26 +79,9 @@
       display: grid;
       grid-template-columns: 1fr 1.25fr;
     }
-
-    @media (max-width: 820px) {
-      .featured-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .featured-img-box {
-      position: relative;
-      min-height: 280px;
-      background: #0f172a;
-    }
-
-    .featured-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    @media (max-width: 820px) { .featured-card { grid-template-columns: 1fr; } }
+    .featured-img-box { position: relative; min-height: 280px; background: #0f172a; }
+    .featured-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .featured-ribbon {
       position: absolute;
       top: 14px;
@@ -155,24 +92,9 @@
       font-size: 0.78rem;
       padding: 6px 12px;
       border-radius: 8px;
-      letter-spacing: 0.5px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
     }
-
-    .featured-body {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    /* GRID NORMAL */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 22px;
-    }
-
+    .featured-body { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
     .card {
       background: var(--card-bg);
       border: 1px solid var(--border);
@@ -181,40 +103,20 @@
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
     }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
-    }
-
-    .card-img-wrap {
-      position: relative;
-      width: 100%;
-      height: 225px;
-      background: #e2e8f0;
-    }
-
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .card-img-wrap { position: relative; width: 100%; height: 225px; background: #1e293b; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .km-badge {
       position: absolute;
       bottom: 10px;
       left: 10px;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       color: #fff;
       font-size: 0.78rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 6px;
     }
-
     .type-badge {
       position: absolute;
       top: 10px;
@@ -225,31 +127,10 @@
       font-weight: 700;
       padding: 4px 9px;
       border-radius: 6px;
-      text-transform: uppercase;
     }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .hook {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #b45309;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    .title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--header-bg);
-      margin-bottom: 4px;
-    }
-
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .hook { font-size: 0.78rem; font-weight: 800; color: #b45309; text-transform: uppercase; margin-bottom: 4px; }
+    .title { font-size: 1.2rem; font-weight: 800; color: var(--header-bg); margin-bottom: 4px; }
     .meta {
       font-size: 0.85rem;
       color: var(--muted);
@@ -258,7 +139,6 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-
     .specs {
       list-style: none;
       font-size: 0.86rem;
@@ -267,11 +147,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 4px 8px;
     }
-
-    .specs li {
-      color: #334155;
-    }
-
+    .specs li { color: #334155; }
     .alert-box {
       background: #fef2f2;
       border-left: 3px solid #dc2626;
@@ -282,7 +158,6 @@
       border-radius: 6px;
       margin-bottom: 12px;
     }
-
     .note-box {
       background: #f8fafc;
       border-left: 3px solid #0284c7;
@@ -292,7 +167,6 @@
       border-radius: 6px;
       margin-bottom: 12px;
     }
-
     .rules-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
@@ -303,31 +177,10 @@
       margin-top: auto;
       margin-bottom: 14px;
     }
-
-    .rules-box div {
-      margin-bottom: 3px;
-    }
-
-    .rules-box div:last-child {
-      margin-bottom: 0;
-    }
-
-    .price-row {
-      margin-bottom: 12px;
-    }
-
-    .fipe {
-      font-size: 0.8rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .price {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--header-bg);
-    }
-
+    .rules-box div { margin-bottom: 3px; }
+    .price-row { margin-bottom: 12px; }
+    .fipe { font-size: 0.8rem; color: var(--muted); text-decoration: line-through; }
+    .price { font-size: 1.5rem; font-weight: 900; color: var(--header-bg); }
     .btn-wpp {
       display: block;
       width: 100%;
@@ -339,23 +192,9 @@
       padding: 12px;
       border-radius: 10px;
       text-decoration: none;
-      transition: background 0.2s;
     }
-
-    .btn-wpp:hover {
-      background: var(--accent-hover);
-    }
-
-    .featured-card .btn-wpp {
-      background: #d97706;
-      font-size: 1.05rem;
-      padding: 14px;
-    }
-
-    .featured-card .btn-wpp:hover {
-      background: #b45309;
-    }
-
+    .btn-wpp:hover { background: var(--accent-hover); }
+    .featured-card .btn-wpp { background: #d97706; font-size: 1.05rem; padding: 14px; }
     footer {
       text-align: center;
       padding: 24px 16px;
@@ -380,17 +219,14 @@
     </div>
 
     <div class="filters">
-      <button class="filter-btn active" onclick="setFilter('todos', this)">Todos (21)</button>
-      <button class="filter-btn" onclick="setFilter('carro', this)">Carros</button>
-      <button class="filter-btn" onclick="setFilter('moto', this)">Motos</button>
-      <button class="filter-btn" onclick="setFilter('financia', this)">Aceita Financiamento</button>
-      <button class="filter-btn" onclick="setFilter('troca', this)">Aceita Troca</button>
+      <button type="button" class="filter-btn active" data-filter="todos">Todos (21)</button>
+      <button type="button" class="filter-btn" data-filter="carro">Carros</button>
+      <button type="button" class="filter-btn" data-filter="moto">Motos</button>
+      <button type="button" class="filter-btn" data-filter="financia">Aceita Financiamento</button>
+      <button type="button" class="filter-btn" data-filter="troca">Aceita Troca</button>
     </div>
 
-    <!-- DESTAQUE DO ARGO PARTICULAR -->
     <div id="featuredContainer" class="featured-wrapper"></div>
-
-    <!-- VITRINE GERAL -->
     <div id="vehiclesGrid" class="grid"></div>
   </main>
 
@@ -400,650 +236,496 @@
   </footer>
 
   <script>
-    const WHATSAPP_NUM = "5543984881330";
+    window.addEventListener("DOMContentLoaded", function () {
+      const WHATSAPP_NUM = "5543984881330";
 
-    const veiculos = [
-      {
-        destaque: true,
-        tipo: "carro",
-        titulo: "Fiat Argo Drive 1.0 Flex",
-        gancho: "⭐ OPORTUNIDADE PARTICULAR – CARRO DO PROPRIETÁRIO",
-        ano: 2020,
-        km: "A confirmar",
-        imagem: "argo.jpg",
-        preco: "R$ 52.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos (2020)
-        condicaoTroca: "🔄 Troco por veículo de menor valor com volta",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Veículo particular do proprietário, muito bem cuidado, 4 pneus novos e documentação 100% em dia.",
-        itens: [
-          "✅ Motor 1.0 Flex",
-          "✅ Direção hidráulica",
-          "✅ Ar-condicionado",
-          "✅ Vidros elétricos",
-          "✅ Travas elétricas",
-          "✅ Alarme",
-          "✅ Central multimídia",
-          "✅ Sensor de ré",
-          "✅ 4 pneus novos",
-          "✅ Engate"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "moto",
-        titulo: "Suzuki Intruder 125",
-        gancho: "🏆 RELÍQUIA PARA QUEM GOSTA DE ORIGINALIDADE!",
-        ano: 2010,
-        km: "46.000 km",
-        imagem: "intruder.jpg",
-        preco: "R$ 9.990,00",
-        fipe: "",
-        financia: false, // Moto acima de 10 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "💎 Apenas 46 mil km originais! Uma verdadeira relíquia para quem aprecia motos clássicas, com personalidade e estilo atemporal.",
-        itens: [
-          "✅ Motor 125cc Gasolina",
-          "✅ Partida elétrica",
-          "✅ Refrigeração a ar",
-          "✅ Carburador",
-          "✅ Freio dianteiro a disco",
-          "✅ Freio traseiro a tambor",
-          "✅ Transmissão por corrente",
-          "✅ Estilo Custom clássico"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Volkswagen Gol G6 1.0 Flex",
-        gancho: "🔥 ECONÔMICO E ABAIXO DA TABELA FIPE!",
-        ano: 2013,
-        km: "A confirmar",
-        imagem: "gol.jpg",
-        preco: "R$ 26.990,00",
-        fipe: "Tabela FIPE: R$ 31.989,00",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "⚠️ Passagem por leilão de financeira (não consta no documento). ❌ Não possui ar-condicionado.",
-        obs: "📄 Documento em dia. Ótima opção abaixo da FIPE para o dia a dia.",
-        itens: [
-          "✅ Motor 1.0 Flex",
-          "✅ Vidros elétricos",
-          "✅ Travas elétricas",
-          "✅ Alarme",
-          "✅ Farol de milha",
-          "✅ Engate",
-          "✅ Som ambiente",
-          "❌ Sem ar-condicionado"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Ford EcoSport XL 1.6 Flex",
-        gancho: "🔥 MAIS DE R$ 6 MIL ABAIXO DA TABELA FIPE!",
-        ano: 2010,
-        km: "169.000 km",
-        imagem: "ecosport.jpg",
-        preco: "R$ 27.500,00",
-        fipe: "Tabela FIPE: R$ 33.896,00",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "⚠️ Consta passagem por leilão de frota.",
-        obs: "Espaço, conforto e robustez por um preço especial!",
-        itens: [
-          "✅ Motor 1.6 Flex",
-          "✅ Direção hidráulica",
-          "✅ Ar-condicionado gelando",
-          "✅ Vidros elétricos",
-          "✅ Travas elétricas",
-          "✅ Alarme",
-          "✅ Som ambiente",
-          "✅ Pneus bons"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "moto",
-        titulo: "Honda Biz 125",
-        gancho: "🔴 MUITO CONSERVADA E PRONTA PARA RODAR!",
-        ano: 2012,
-        km: "A confirmar",
-        imagem: "biz.jpg",
-        preco: "R$ 10.500,00",
-        fipe: "",
-        financia: false, // Moto acima de 10 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Moto econômica, prática e ideal para o dia a dia. Documentação OK.",
-        itens: [
-          "✅ Partida elétrica",
-          "✅ Pedal de partida",
-          "✅ Pneus novos",
-          "✅ Óleo recém-trocado",
-          "✅ Muito conservada",
-          "✅ Documentação OK"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Fiat Uno Vivace 1.0 Fire Flex",
-        gancho: "🚘 SIMPLES, ECONÔMICO E ABAIXO DA FIPE!",
-        ano: 2012,
-        km: "A confirmar",
-        imagem: "uno-vivace.jpg",
-        preco: "R$ 22.990,00",
-        fipe: "Tabela FIPE: R$ 25.000,00",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Carro básico, simples e muito econômico. Manutenção barata e peças fáceis de achar.",
-        itens: [
-          "✅ Motor 1.0 Fire Flex",
-          "✅ Câmbio manual",
-          "✅ Bagageiro de teto",
-          "✅ Engate",
-          "✅ Manutenção barata",
-          "✅ Econômico"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Fiat Toro Freedom 1.8 AT6 Flex",
-        gancho: "🚨 OPORTUNIDADE! ABAIXO DA TABELA FIPE!",
-        ano: 2020,
-        km: "A confirmar",
-        imagem: "toro-vermelha.jpg",
-        preco: "R$ 84.990,00",
-        fipe: "Tabela FIPE: R$ 86.979,00",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Cor vermelha, design moderno e imponente, 5 lugares, excelente estado.",
-        itens: [
-          "✅ Motor 1.8 Flex 16V",
-          "✅ Câmbio automático 6 marchas",
-          "✅ Direção elétrica",
-          "✅ Ar-condicionado",
-          "✅ Vidros elétricos",
-          "✅ 5 lugares"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Fiat Palio Weekend Trekking 1.6 Flex",
-        gancho: "🚙 ESPAÇOSA, CONFORTÁVEL E PRONTA PARA RODAR!",
-        ano: 2013,
-        km: "A confirmar",
-        imagem: "palio-weekend.jpg",
-        preco: "R$ 35.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Cor cinza, 5 lugares, excelente espaço interno e porta-malas.",
-        itens: [
-          "✅ Motor 1.6 Flex 16V",
-          "✅ Câmbio manual",
-          "✅ Direção hidráulica",
-          "✅ Ar-condicionado",
-          "✅ Vidros elétricos",
-          "✅ Travas elétricas"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Hyundai HB20S Comfort Plus 1.0 Turbo AT",
-        gancho: "🚘 SEMINOVO COMPLETO E TECNOLÓGICO!",
-        ano: 2025,
-        km: "A confirmar",
-        imagem: "hb20s.jpg",
-        preco: "R$ 90.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Sedã completo com pacote de segurança e conforto de última geração.",
-        itens: [
-          "✅ Motor 1.0 Turbo Flex",
-          "✅ Câmbio automático",
-          "✅ Direção elétrica e Ar",
-          "✅ Multimídia + Câmera de ré",
-          "✅ 6 airbags + Controle tração",
-          "✅ Piloto automático",
-          "✅ Rodas de liga leve",
-          "✅ Assistente de rampa"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Fiat Toro Volcano 2.0 Turbo Diesel 4x4 AT",
-        gancho: "🔥 A MAIS PROCURADA – DIESEL FORTE E ECONÔMICA!",
-        ano: 2019,
-        km: "A confirmar",
-        imagem: "toro-diesel.jpg",
-        preco: "R$ 96.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Picape toda revisada, de procedência, sem detalhes. 170cv com tração 4x4.",
-        itens: [
-          "✅ Motor 2.0 Turbo Diesel 170cv",
-          "✅ Tração 4x4 + Câmbio AT",
-          "✅ Bancos em couro",
-          "✅ Ar-condicionado digital",
-          "✅ Multimídia + Câmera de ré",
-          "✅ Rodas aro 18\" originais",
-          "✅ 4 pneus NOVOS",
-          "✅ Controles no volante"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Volkswagen SpaceFox 1.6 Trend",
-        gancho: "🚘 REVISADA E COM PORTA-MALAS GIGANTE!",
-        ano: 2012,
-        km: "A confirmar",
-        imagem: "spacefox.jpg",
-        preco: "R$ 39.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Veículo revisado, pneus bons, ideal para família e viagens.",
-        itens: [
-          "✅ Motor 1.6 Flex",
-          "✅ Câmbio manual",
-          "✅ Ar-condicionado",
-          "✅ Direção hidráulica",
-          "✅ Vidros elétricos",
-          "✅ Travas elétricas",
-          "✅ Pneus bons",
-          "✅ Porta-malas grande"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "moto",
-        titulo: "Honda CG 160 Fan Flex",
-        gancho: "🔥 PRONTA PARA RODAR – MANUTENÇÃO EM DIA!",
-        ano: 2020,
-        km: "A confirmar",
-        imagem: "fan160.jpg",
-        preco: "R$ 14.500,00",
-        fipe: "",
-        financia: true, // Moto até 10 anos (2020)
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Moto muito bonita e bem cuidada, documentação em dia.",
-        itens: [
-          "✅ Motor 160cc Flex",
-          "✅ Partida elétrica",
-          "✅ Freio a disco dianteiro",
-          "✅ Rodas de liga leve",
-          "✅ 2 pneus novos",
-          "✅ Lona de freio e óleo novos"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Fiat Strada Working Hard 1.4 Cabine Dupla",
-        gancho: "🛣️ APENAS 54.000 KM RODADOS!",
-        ano: 2019,
-        km: "54.000 km",
-        imagem: "strada.jpg",
-        preco: "R$ 74.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Baixa quilometragem, possui manual, chave reserva e documentação em dia.",
-        itens: [
-          "✅ Motor 1.4 Fire 8V Flex",
-          "✅ Cabine dupla + Manual",
-          "✅ Ar-condicionado",
-          "✅ Direção hidráulica",
-          "✅ Vidros e travas elétricas",
-          "✅ Alarme",
-          "✅ Manual e chave reserva",
-          "✅ Pneus em ótimo estado"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Fiat Palio ELX 1.4 Flex",
-        gancho: "🚘 TODO REVISADO – PEGAR E RODAR!",
-        ano: 2008,
-        km: "A confirmar",
-        imagem: "palio-elx.jpg",
-        preco: "R$ 33.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos (2008 = 18 anos)
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Todo revisado, nada para fazer, 5 pneus novos.",
-        itens: [
-          "✅ Motor 1.4 Flex",
-          "✅ 5 pneus novos",
-          "✅ Vidros elétricos",
-          "✅ Travas elétricas",
-          "✅ Alarme",
-          "✅ Central multimídia",
-          "✅ Câmera de ré",
-          "✅ Todo revisado"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Fiat Mobi 1.0 Flex",
-        gancho: "🚗 BAIXA QUILOMETRAGEM – SEM LEILÃO E SEM SINISTRO!",
-        ano: 2017,
-        km: "A confirmar",
-        imagem: "mobi.jpg",
-        preco: "R$ 41.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "🔄 Troco por veículo de menor valor",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Baixa quilometragem, sem sinistro e sem passagem por leilão.",
-        itens: [
-          "✅ Motor 1.0 Flex",
-          "✅ Ar-condicionado",
-          "✅ Direção hidráulica",
-          "✅ Vidros elétricos",
-          "✅ Travas elétricas",
-          "✅ Alarme",
-          "✅ Airbag duplo",
-          "✅ Pneus novos"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "BYD Song Plus Premium 1.5 DM-i Híbrido Plug-in",
-        gancho: "⚡ HÍBRIDO PLUG-IN COM APENAS 19.800 KM!",
-        ano: "2025/2026",
-        km: "19.800 km",
-        imagem: "byd-song.jpg",
-        preco: "R$ 239.000,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Autonomia combinada de até 1.150 km, 240 cv combinados, 0-100 km/h em 8,1s. Inspeção rigorosa.",
-        itens: [
-          "✅ Híbrido Plug-in 240 cv",
-          "✅ Câmbio E-CVT",
-          "✅ Teto solar panorâmico",
-          "✅ Couro elétrico ventilado",
-          "✅ Tela giratória 12,8\"",
-          "✅ Pacote ADAS completo",
-          "✅ Ar digital dual zone",
-          "✅ Rodas 19\" + Keyless"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Toyota Corolla Fielder 1.8 XEi Automática",
-        gancho: "🚘 COMPLETA, REVISADA E ABAIXO DA FIPE!",
-        ano: 2005,
-        km: "A confirmar",
-        imagem: "fielder.jpg",
-        preco: "R$ 33.900,00",
-        fipe: "Abaixo da Tabela FIPE",
-        financia: false, // Carro acima de 20 anos (2005 = 21 anos)
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "🚨 Consta sinistro.",
-        obs: "Veículo revisado, bancos de couro, automática e completa.",
-        itens: [
-          "✅ Motor 1.8 Flex",
-          "✅ Câmbio automático",
-          "✅ Ar-condicionado",
-          "✅ Direção hidráulica",
-          "✅ Bancos de couro",
-          "✅ Vidros, travas e alarme",
-          "✅ Rodas de liga + Milha",
-          "✅ Som original + Rabicho"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Fiat Uno 1.0 Flex 4 Portas Completo",
-        gancho: "🚘 COMPLETO, PNEUS ZERO E DOC 2026 PAGO!",
-        ano: 2008,
-        km: "126.000 km",
-        imagem: "uno-2008.jpg",
-        preco: "R$ 20.990,00",
-        fipe: "",
-        financia: true, // Carro até 20 anos (2008 = 18 anos)
-        condicaoTroca: "🚫 Não pego troca",
-        condicaoPreco: "🔒 Valor fixo, não abaixo o valor",
-        alerta: "⚠️ TRANSPARÊNCIA TOTAL: ❌ Veículo remarcado e ❌ Passagem por leilão (por isso está nesse preço, sem surpresa na vistoria).",
-        obs: "4 portas completo, apenas 126.000 km e documento 2026 pago.",
-        itens: [
-          "✅ Motor 1.0 Flex",
-          "✅ Ar-condicionado",
-          "✅ Direção hidráulica",
-          "✅ Vidros elétricos",
-          "✅ Travas elétricas",
-          "✅ Pneus zero",
-          "✅ 4 portas",
-          "✅ Doc 2026 pago"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Ford Escort L 1.6 CHT",
-        gancho: "🏆 RELÍQUIA PARA COLECIONADORES – ÚNICO DONO!",
-        ano: 1988,
-        km: "57.000 km",
-        imagem: "escort.jpg",
-        preco: "R$ 29.990,00",
-        fipe: "",
-        financia: false, // Carro acima de 20 anos
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "👤 Único dono! Apenas 57.000 km originais comprovados. Cápsula do tempo com originalidade preservada, IPVA pago e tudo funcionando.",
-        itens: [
-          "✅ Motor CHT 1.6 Álcool",
-          "✅ Câmbio manual 5 marchas",
-          "✅ Único dono",
-          "✅ 57.000 km originais",
-          "✅ Tudo funcionando",
-          "✅ Documentação em dia"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "moto",
-        titulo: "Honda CG 160 Start",
-        gancho: "✅ APENAS 4 MIL KM – ÚNICO DONO!",
-        ano: 2024,
-        km: "4.000 km",
-        imagem: "cg-start.jpg",
-        preco: "R$ 13.990,00",
-        fipe: "",
-        financia: true, // Moto até 10 anos (2024)
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "⚠️ Consta média monta (possui laudos do INMETRO).",
-        obs: "Único dono, nota fiscal de fábrica, laudos do INMETRO, manual e chave reserva.",
-        itens: [
-          "✅ Apenas 4.000 km",
-          "✅ Único dono",
-          "✅ Laudos do INMETRO",
-          "✅ Nota fiscal de fábrica",
-          "✅ Pneus novos",
-          "✅ Manual e chave reserva"
-        ]
-      },
-      {
-        destaque: false,
-        tipo: "carro",
-        titulo: "Chevrolet Montana Sport 1.8 Flex (Preparada)",
-        gancho: "🔥 PROJETO FORJADO COM FT450 – FORTE E BEM MONTADO!",
-        ano: 2005,
-        km: "A confirmar",
-        imagem: "montana.jpg",
-        preco: "R$ 44.990,00",
-        fipe: "",
-        financia: false, // Carro acima de 20 anos (2005 = 21 anos)
-        condicaoTroca: "",
-        condicaoPreco: "",
-        alerta: "",
-        obs: "Pickup preparada com peças de qualidade, ronco encorpado e muito desempenho.",
-        itens: [
-          "✅ Motor 1.8 Flex + FT450",
-          "✅ Pistões AFP + Bielas Powertech",
-          "✅ Coletor 4x1 + Inox 2,5\"",
-          "✅ Freio a disco 4 rodas (Astra SS)",
-          "✅ Ar-condicionado e Direção",
-          "✅ Iluminação 100% LED",
-          "✅ Rodas 17\" Vectra Millennium",
-          "✅ Polia billet + Bobinas Onix"
-        ]
+      const veiculos = [
+        {
+          destaque: true,
+          tipo: "carro",
+          titulo: "Fiat Argo Drive 1.0 Flex",
+          gancho: "⭐ OPORTUNIDADE PARTICULAR – CARRO DO PROPRIETÁRIO",
+          ano: "2020",
+          km: "A confirmar",
+          imagem: "argo.jpg",
+          preco: "R$ 52.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "🔄 Troco por veículo de menor valor com volta",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Veículo particular do proprietário, muito bem cuidado, 4 pneus novos e documentação 100% em dia.",
+          itens: ["✅ Motor 1.0 Flex", "✅ Direção hidráulica", "✅ Ar-condicionado", "✅ Vidros elétricos", "✅ Travas elétricas", "✅ Alarme", "✅ Central multimídia", "✅ Sensor de ré", "✅ 4 pneus novos", "✅ Engate"]
+        },
+        {
+          destaque: false,
+          tipo: "moto",
+          titulo: "Suzuki Intruder 125",
+          gancho: "🏆 RELÍQUIA PARA QUEM GOSTA DE ORIGINALIDADE!",
+          ano: "2010",
+          km: "46.000 km",
+          imagem: "intruder.jpg",
+          preco: "R$ 9.990,00",
+          fipe: "",
+          financia: false,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "💎 Apenas 46 mil km originais! Uma verdadeira relíquia para quem aprecia motos clássicas, com personalidade e estilo atemporal.",
+          itens: ["✅ Motor 125cc Gasolina", "✅ Partida elétrica", "✅ Refrigeração a ar", "✅ Carburador", "✅ Freio dianteiro a disco", "✅ Freio traseiro a tambor", "✅ Transmissão por corrente", "✅ Estilo Custom clássico"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Volkswagen Gol G6 1.0 Flex",
+          gancho: "🔥 ECONÔMICO E ABAIXO DA TABELA FIPE!",
+          ano: "2013",
+          km: "A confirmar",
+          imagem: "gol.jpg",
+          preco: "R$ 26.990,00",
+          fipe: "Tabela FIPE: R$ 31.989,00",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "⚠️ Passagem por leilão de financeira (não consta no documento). ❌ Não possui ar-condicionado.",
+          obs: "📄 Documento em dia. Ótima opção abaixo da FIPE para o dia a dia.",
+          itens: ["✅ Motor 1.0 Flex", "✅ Vidros elétricos", "✅ Travas elétricas", "✅ Alarme", "✅ Farol de milha", "✅ Engate", "✅ Som ambiente", "❌ Sem ar-condicionado"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Ford EcoSport XL 1.6 Flex",
+          gancho: "🔥 MAIS DE R$ 6 MIL ABAIXO DA TABELA FIPE!",
+          ano: "2010",
+          km: "169.000 km",
+          imagem: "ecosport.jpg",
+          preco: "R$ 27.500,00",
+          fipe: "Tabela FIPE: R$ 33.896,00",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "⚠️ Consta passagem por leilão de frota.",
+          obs: "Espaço, conforto e robustez por um preço especial!",
+          itens: ["✅ Motor 1.6 Flex", "✅ Direção hidráulica", "✅ Ar-condicionado gelando", "✅ Vidros elétricos", "✅ Travas elétricas", "✅ Alarme", "✅ Som ambiente", "✅ Pneus bons"]
+        },
+        {
+          destaque: false,
+          tipo: "moto",
+          titulo: "Honda Biz 125",
+          gancho: "🔴 MUITO CONSERVADA E PRONTA PARA RODAR!",
+          ano: "2012",
+          km: "A confirmar",
+          imagem: "biz.jpg",
+          preco: "R$ 10.500,00",
+          fipe: "",
+          financia: false,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Moto econômica, prática e ideal para o dia a dia. Documentação OK.",
+          itens: ["✅ Partida elétrica", "✅ Pedal de partida", "✅ Pneus novos", "✅ Óleo recém-trocado", "✅ Muito conservada", "✅ Documentação OK"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Fiat Uno Vivace 1.0 Fire Flex",
+          gancho: "🚘 SIMPLES, ECONÔMICO E ABAIXO DA FIPE!",
+          ano: "2012",
+          km: "A confirmar",
+          imagem: "uno-vivace.jpg",
+          preco: "R$ 22.990,00",
+          fipe: "Tabela FIPE: R$ 25.000,00",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Carro básico, simples e muito econômico. Manutenção barata e peças fáceis de achar.",
+          itens: ["✅ Motor 1.0 Fire Flex", "✅ Câmbio manual", "✅ Bagageiro de teto", "✅ Engate", "✅ Manutenção barata", "✅ Econômico"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Fiat Toro Freedom 1.8 AT6 Flex",
+          gancho: "🚨 OPORTUNIDADE! ABAIXO DA TABELA FIPE!",
+          ano: "2020",
+          km: "A confirmar",
+          imagem: "toro-vermelha.jpg",
+          preco: "R$ 84.990,00",
+          fipe: "Tabela FIPE: R$ 86.979,00",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Cor vermelha, design moderno e imponente, 5 lugares, excelente estado.",
+          itens: ["✅ Motor 1.8 Flex 16V", "✅ Câmbio automático 6 marchas", "✅ Direção elétrica", "✅ Ar-condicionado", "✅ Vidros elétricos", "✅ 5 lugares"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Fiat Palio Weekend Trekking 1.6 Flex",
+          gancho: "🚙 ESPAÇOSA, CONFORTÁVEL E PRONTA PARA RODAR!",
+          ano: "2013",
+          km: "A confirmar",
+          imagem: "palio-weekend.jpg",
+          preco: "R$ 35.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Cor cinza, 5 lugares, excelente espaço interno e porta-malas.",
+          itens: ["✅ Motor 1.6 Flex 16V", "✅ Câmbio manual", "✅ Direção hidráulica", "✅ Ar-condicionado", "✅ Vidros elétricos", "✅ Travas elétricas"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Hyundai HB20S Comfort Plus 1.0 Turbo AT",
+          gancho: "🚘 SEMINOVO COMPLETO E TECNOLÓGICO!",
+          ano: "2025",
+          km: "A confirmar",
+          imagem: "hb20s.jpg",
+          preco: "R$ 90.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Sedã completo com pacote de segurança e conforto de última geração.",
+          itens: ["✅ Motor 1.0 Turbo Flex", "✅ Câmbio automático", "✅ Direção elétrica e Ar", "✅ Multimídia + Câmera de ré", "✅ 6 airbags + Controle tração", "✅ Piloto automático", "✅ Rodas de liga leve", "✅ Assistente de rampa"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Fiat Toro Volcano 2.0 Turbo Diesel 4x4 AT",
+          gancho: "🔥 A MAIS PROCURADA – DIESEL FORTE E ECONÔMICA!",
+          ano: "2019",
+          km: "A confirmar",
+          imagem: "toro-diesel.jpg",
+          preco: "R$ 96.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Picape toda revisada, de procedência, sem detalhes. 170cv com tração 4x4.",
+          itens: ["✅ Motor 2.0 Turbo Diesel 170cv", "✅ Tração 4x4 + Câmbio AT", "✅ Bancos em couro", "✅ Ar-condicionado digital", "✅ Multimídia + Câmera de ré", "✅ Rodas aro 18 originais", "✅ 4 pneus NOVOS", "✅ Controles no volante"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Volkswagen SpaceFox 1.6 Trend",
+          gancho: "🚘 REVISADA E COM PORTA-MALAS GIGANTE!",
+          ano: "2012",
+          km: "A confirmar",
+          imagem: "spacefox.jpg",
+          preco: "R$ 39.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Veículo revisado, pneus bons, ideal para família e viagens.",
+          itens: ["✅ Motor 1.6 Flex", "✅ Câmbio manual", "✅ Ar-condicionado", "✅ Direção hidráulica", "✅ Vidros elétricos", "✅ Travas elétricas", "✅ Pneus bons", "✅ Porta-malas grande"]
+        },
+        {
+          destaque: false,
+          tipo: "moto",
+          titulo: "Honda CG 160 Fan Flex",
+          gancho: "🔥 PRONTA PARA RODAR – MANUTENÇÃO EM DIA!",
+          ano: "2020",
+          km: "A confirmar",
+          imagem: "fan160.jpg",
+          preco: "R$ 14.500,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Moto muito bonita e bem cuidada, documentação em dia.",
+          itens: ["✅ Motor 160cc Flex", "✅ Partida elétrica", "✅ Freio a disco dianteiro", "✅ Rodas de liga leve", "✅ 2 pneus novos", "✅ Lona de freio e óleo novos"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Fiat Strada Working Hard 1.4 Cabine Dupla",
+          gancho: "🛣️ APENAS 54.000 KM RODADOS!",
+          ano: "2019",
+          km: "54.000 km",
+          imagem: "strada.jpg",
+          preco: "R$ 74.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Baixa quilometragem, possui manual, chave reserva e documentação em dia.",
+          itens: ["✅ Motor 1.4 Fire 8V Flex", "✅ Cabine dupla + Manual", "✅ Ar-condicionado", "✅ Direção hidráulica", "✅ Vidros e travas elétricas", "✅ Alarme", "✅ Manual e chave reserva", "✅ Pneus em ótimo estado"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Fiat Palio ELX 1.4 Flex",
+          gancho: "🚘 TODO REVISADO – PEGAR E RODAR!",
+          ano: "2008",
+          km: "A confirmar",
+          imagem: "palio-elx.jpg",
+          preco: "R$ 33.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Todo revisado, nada para fazer, 5 pneus novos.",
+          itens: ["✅ Motor 1.4 Flex", "✅ 5 pneus novos", "✅ Vidros elétricos", "✅ Travas elétricas", "✅ Alarme", "✅ Central multimídia", "✅ Câmera de ré", "✅ Todo revisado"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Fiat Mobi 1.0 Flex",
+          gancho: "🚗 BAIXA QUILOMETRAGEM – SEM LEILÃO E SEM SINISTRO!",
+          ano: "2017",
+          km: "A confirmar",
+          imagem: "mobi.jpg",
+          preco: "R$ 41.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "🔄 Troco por veículo de menor valor",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Baixa quilometragem, sem sinistro e sem passagem por leilão.",
+          itens: ["✅ Motor 1.0 Flex", "✅ Ar-condicionado", "✅ Direção hidráulica", "✅ Vidros elétricos", "✅ Travas elétricas", "✅ Alarme", "✅ Airbag duplo", "✅ Pneus novos"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "BYD Song Plus Premium 1.5 DM-i Híbrido Plug-in",
+          gancho: "⚡ HÍBRIDO PLUG-IN COM APENAS 19.800 KM!",
+          ano: "2025/2026",
+          km: "19.800 km",
+          imagem: "byd-song.jpg",
+          preco: "R$ 239.000,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Autonomia combinada de até 1.150 km, 240 cv combinados, 0-100 km/h em 8,1s. Inspeção rigorosa.",
+          itens: ["✅ Híbrido Plug-in 240 cv", "✅ Câmbio E-CVT", "✅ Teto solar panorâmico", "✅ Couro elétrico ventilado", "✅ Tela giratória 12,8 pol", "✅ Pacote ADAS completo", "✅ Ar digital dual zone", "✅ Rodas 19 pol + Keyless"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Toyota Corolla Fielder 1.8 XEi Automática",
+          gancho: "🚘 COMPLETA, REVISADA E ABAIXO DA FIPE!",
+          ano: "2005",
+          km: "A confirmar",
+          imagem: "fielder.jpg",
+          preco: "R$ 33.900,00",
+          fipe: "Abaixo da Tabela FIPE",
+          financia: false,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "🚨 Consta sinistro.",
+          obs: "Veículo revisado, bancos de couro, automática e completa.",
+          itens: ["✅ Motor 1.8 Flex", "✅ Câmbio automático", "✅ Ar-condicionado", "✅ Direção hidráulica", "✅ Bancos de couro", "✅ Vidros, travas e alarme", "✅ Rodas de liga + Milha", "✅ Som original + Rabicho"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Fiat Uno 1.0 Flex 4 Portas Completo",
+          gancho: "🚘 COMPLETO, PNEUS ZERO E DOC 2026 PAGO!",
+          ano: "2008",
+          km: "126.000 km",
+          imagem: "uno-2008.jpg",
+          preco: "R$ 20.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "🚫 Não pego troca",
+          condicaoPreco: "🔒 Valor fixo, não abaixo o valor",
+          alerta: "⚠️ TRANSPARÊNCIA TOTAL: ❌ Veículo remarcado e ❌ Passagem por leilão (por isso está nesse preço, sem surpresa na vistoria).",
+          obs: "4 portas completo, apenas 126.000 km e documento 2026 pago.",
+          itens: ["✅ Motor 1.0 Flex", "✅ Ar-condicionado", "✅ Direção hidráulica", "✅ Vidros elétricos", "✅ Travas elétricas", "✅ Pneus zero", "✅ 4 portas", "✅ Doc 2026 pago"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Ford Escort L 1.6 CHT",
+          gancho: "🏆 RELÍQUIA PARA COLECIONADORES – ÚNICO DONO!",
+          ano: "1988",
+          km: "57.000 km",
+          imagem: "escort.jpg",
+          preco: "R$ 29.990,00",
+          fipe: "",
+          financia: false,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "👤 Único dono! Apenas 57.000 km originais comprovados. Cápsula do tempo com originalidade preservada, IPVA pago e tudo funcionando.",
+          itens: ["✅ Motor CHT 1.6 Álcool", "✅ Câmbio manual 5 marchas", "✅ Único dono", "✅ 57.000 km originais", "✅ Tudo funcionando", "✅ Documentação em dia"]
+        },
+        {
+          destaque: false,
+          tipo: "moto",
+          titulo: "Honda CG 160 Start",
+          gancho: "✅ APENAS 4 MIL KM – ÚNICO DONO!",
+          ano: "2024",
+          km: "4.000 km",
+          imagem: "cg-start.jpg",
+          preco: "R$ 13.990,00",
+          fipe: "",
+          financia: true,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "⚠️ Consta média monta (possui laudos do INMETRO).",
+          obs: "Único dono, nota fiscal de fábrica, laudos do INMETRO, manual e chave reserva.",
+          itens: ["✅ Apenas 4.000 km", "✅ Único dono", "✅ Laudos do INMETRO", "✅ Nota fiscal de fábrica", "✅ Pneus novos", "✅ Manual e chave reserva"]
+        },
+        {
+          destaque: false,
+          tipo: "carro",
+          titulo: "Chevrolet Montana Sport 1.8 Flex (Preparada)",
+          gancho: "🔥 PROJETO FORJADO COM FT450 – FORTE E BEM MONTADO!",
+          ano: "2005",
+          km: "A confirmar",
+          imagem: "montana.jpg",
+          preco: "R$ 44.990,00",
+          fipe: "",
+          financia: false,
+          condicaoTroca: "",
+          condicaoPreco: "",
+          alerta: "",
+          obs: "Pickup preparada com peças de qualidade, ronco encorpado e muito desempenho.",
+          itens: ["✅ Motor 1.8 Flex + FT450", "✅ Pistões AFP + Bielas Powertech", "✅ Coletor 4x1 + Inox 2,5 pol", "✅ Freio a disco 4 rodas (Astra SS)", "✅ Ar-condicionado e Direção", "✅ Iluminação 100% LED", "✅ Rodas 17 pol Vectra Millennium", "✅ Polia billet + Bobinas Onix"]
+        }
+      ];
+
+      let currentFilter = "todos";
+
+      function buildWhatsAppLink(v) {
+        const msg = encodeURIComponent("Olá Markinho! Vi o anúncio do *" + v.titulo + " (" + v.ano + ")* por *" + v.preco + "* na vitrine e tenho interesse.");
+        return "https://wa.me/" + WHATSAPP_NUM + "?text=" + msg;
       }
-    ];
 
-    let currentFilter = "todos";
-
-    function buildWhatsAppLink(v) {
-      const msg = encodeURIComponent(
-        `Olá Markinho! Vi o anúncio do *${v.titulo} (${v.ano})* por *${v.preco}* na vitrine e tenho interesse.`
-      );
-      return `https://wa.me/${WHATSAPP_NUM}?text=${msg}`;
-    }
-
-    function renderRulesBlock(v) {
-      return `
-        <div class="rules-box">
-          ${v.financia ? `<div>💳 <strong>Financio!</strong> (${v.tipo === "carro" ? "carro até 20 anos" : "moto até 10 anos"})</div>` : ""}
-          <div>💳 Passo cartão com juros da maquininha</div>
-          ${v.condicaoTroca ? `<div><strong>${v.condicaoTroca}</strong></div>` : ""}
-          ${v.condicaoPreco ? `<div><strong>${v.condicaoPreco}</strong></div>` : ""}
-          <div>❌ Não faço na promissória</div>
-          <div>📌 <strong>Revenda no particular – Não somos loja</strong></div>
-          <div>📍 Jacarezinho - PR • 📲 (43) 98488-1330</div>
-        </div>
-      `;
-    }
-
-    function renderFeatured(v) {
-      const container = document.getElementById("featuredContainer");
-      if (!v) {
-        container.innerHTML = "";
-        return;
+      function renderRulesBlock(v) {
+        let html = '<div class="rules-box">';
+        if (v.financia) {
+          html += '<div>💳 <strong>Financio!</strong> (' + (v.tipo === "carro" ? "carro até 20 anos" : "moto até 10 anos") + ')</div>';
+        }
+        html += '<div>💳 Passo cartão com juros da maquininha</div>';
+        if (v.condicaoTroca) {
+          html += '<div><strong>' + v.condicaoTroca + '</strong></div>';
+        }
+        if (v.condicaoPreco) {
+          html += '<div><strong>' + v.condicaoPreco + '</strong></div>';
+        }
+        html += '<div>❌ Não faço na promissória</div>';
+        html += '<div>📌 <strong>Revenda no particular – Não somos loja</strong></div>';
+        html += '<div>📍 Jacarezinho - PR • 📲 (43) 98488-1330</div>';
+        html += '</div>';
+        return html;
       }
-      container.innerHTML = `
-        <div class="featured-card">
-          <div class="featured-img-box">
-            <span class="featured-ribbon">⭐ DESTAQUE PARTICULAR</span>
-            <span class="km-badge">🛣️ KM: ${v.km}</span>
-            <img src="${v.imagem}" alt="${v.titulo}" onerror="this.src='https://placehold.co/600x400/0f172a/ffffff?text=${encodeURIComponent(v.titulo)}'" />
-          </div>
-          <div class="featured-body">
-            <div>
-              <div class="hook">${v.gancho}</div>
-              <h2 class="title" style="font-size:1.5rem;">${v.titulo}</h2>
-              <div class="meta">📅 Ano: ${v.ano} &nbsp;•&nbsp; 🛣️ Quilometragem: ${v.km}</div>
-              <ul class="specs">
-                ${v.itens.map(i => `<li>${i}</li>`).join("")}
-              </ul>
-              ${v.obs ? `<div class="note-box">${v.obs}</div>` : ""}
-              ${renderRulesBlock(v)}
-            </div>
-            <div>
-              <div class="price-row">
-                <div class="price" style="font-size:1.85rem; color:#b45309;">${v.preco}</div>
-              </div>
-              <a href="${buildWhatsAppLink(v)}" target="_blank" class="btn-wpp">
-                📲 Falar direto com o proprietário no WhatsApp
-              </a>
-            </div>
-          </div>
-        </div>
-      `;
-    }
 
-    function renderCards() {
-      const term = document.getElementById("searchInput").value.toLowerCase().trim();
-      const grid = document.getElementById("vehiclesGrid");
+      function renderFeatured(v) {
+        const container = document.getElementById("featuredContainer");
+        if (!v) {
+          container.innerHTML = "";
+          return;
+        }
+        const fallback = "https://placehold.co/600x400/0f172a/ffffff?text=" + encodeURIComponent(v.titulo);
+        container.innerHTML =
+          '<div class="featured-card">' +
+            '<div class="featured-img-box">' +
+              '<span class="featured-ribbon">⭐ DESTAQUE PARTICULAR</span>' +
+              '<span class="km-badge">🛣️ KM: ' + v.km + '</span>' +
+              '<img src="' + v.imagem + '" alt="' + v.titulo + '" onerror="this.onerror=null;this.src=\'' + fallback + '\';" />' +
+            '</div>' +
+            '<div class="featured-body">' +
+              '<div>' +
+                '<div class="hook">' + v.gancho + '</div>' +
+                '<h2 class="title" style="font-size:1.5rem;">' + v.titulo + '</h2>' +
+                '<div class="meta">📅 Ano: ' + v.ano + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div>' +
+                '<ul class="specs">' + v.itens.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' +
+                (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') +
+                renderRulesBlock(v) +
+              '</div>' +
+              '<div>' +
+                '<div class="price-row"><div class="price" style="font-size:1.85rem; color:#b45309;">' + v.preco + '</div></div>' +
+                '<a href="' + buildWhatsAppLink(v) + '" target="_blank" class="btn-wpp">📲 Falar direto com o proprietário no WhatsApp</a>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
 
-      const filtered = veiculos.filter(v => {
-        const matchText =
-          v.titulo.toLowerCase().includes(term) ||
-          String(v.ano).includes(term) ||
-          v.preco.toLowerCase().includes(term) ||
-          v.obs.toLowerCase().includes(term) ||
-          v.itens.some(i => i.toLowerCase().includes(term));
+      function renderCards() {
+        const term = document.getElementById("searchInput").value.toLowerCase().trim();
+        const grid = document.getElementById("vehiclesGrid");
 
-        if (!matchText) return false;
-        if (currentFilter === "carro") return v.tipo === "carro";
-        if (currentFilter === "moto") return v.tipo === "moto";
-        if (currentFilter === "financia") return v.financia;
-        if (currentFilter === "troca") return v.condicaoTroca.includes("Troco");
-        return true;
+        const filtered = veiculos.filter(function (v) {
+          const matchText =
+            v.titulo.toLowerCase().indexOf(term) !== -1 ||
+            String(v.ano).indexOf(term) !== -1 ||
+            v.preco.toLowerCase().indexOf(term) !== -1 ||
+            v.obs.toLowerCase().indexOf(term) !== -1 ||
+            v.itens.some(function (i) { return i.toLowerCase().indexOf(term) !== -1; });
+
+          if (!matchText) return false;
+          if (currentFilter === "carro") return v.tipo === "carro";
+          if (currentFilter === "moto") return v.tipo === "moto";
+          if (currentFilter === "financia") return v.financia;
+          if (currentFilter === "troca") return v.condicaoTroca.indexOf("Troco") !== -1;
+          return true;
+        });
+
+        const featured = filtered.find(function (v) { return v.destaque; });
+        const normals = filtered.filter(function (v) { return !v.destaque; });
+
+        renderFeatured(featured);
+
+        if (normals.length === 0 && !featured) {
+          grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:30px;">Nenhum veículo encontrado com esse filtro.</p>';
+          return;
+        }
+
+        grid.innerHTML = normals.map(function (v) {
+          const fallback = "https://placehold.co/600x400/1e293b/ffffff?text=" + encodeURIComponent(v.titulo);
+          return (
+            '<article class="card">' +
+              '<div class="card-img-wrap">' +
+                '<span class="type-badge">' + (v.tipo === "moto" ? "🏍️ Moto" : "🚗 Carro") + ' • ' + v.ano + '</span>' +
+                '<span class="km-badge">🛣️ KM: ' + v.km + '</span>' +
+                '<img src="' + v.imagem + '" alt="' + v.titulo + '" onerror="this.onerror=null;this.src=\'' + fallback + '\';" />' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<div class="hook">' + v.gancho + '</div>' +
+                '<h2 class="title">' + v.titulo + '</h2>' +
+                '<div class="meta">📅 Ano: ' + v.ano + ' &nbsp;•&nbsp; 🛣️ KM: ' + v.km + '</div>' +
+                '<ul class="specs">' + v.itens.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' +
+                (v.alerta ? '<div class="alert-box">' + v.alerta + '</div>' : '') +
+                (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') +
+                renderRulesBlock(v) +
+                '<div class="price-row">' +
+                  (v.fipe ? '<div class="fipe">' + v.fipe + '</div>' : '') +
+                  '<div class="price">' + v.preco + '</div>' +
+                '</div>' +
+                '<a href="' + buildWhatsAppLink(v) + '" target="_blank" class="btn-wpp">📲 Chamar no WhatsApp</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderCards();
+        });
       });
 
-      const featured = filtered.find(v => v.destaque);
-      const normals = filtered.filter(v => !v.destaque);
-
-      renderFeatured(featured);
-
-      if (normals.length === 0 && !featured) {
-        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748b; padding:30px;">Nenhum veículo encontrado com esse filtro.</p>`;
-        return;
-      }
-
-      grid.innerHTML = normals.map(v => `
-        <article class="card">
-          <div class="card-img-wrap">
-            <span class="type-badge">${v.tipo === "moto" ? "🏍️ Moto" : "🚗 Carro"} • ${v.ano}</span>
-            <span class="km-badge">🛣️ KM: ${v.km}</span>
-            <img src="${v.imagem}" alt="${v.titulo}" onerror="this.src='https://placehold.co/600x400/1e293b/ffffff?text=${encodeURIComponent(v.titulo)}'" />
-          </div>
-          <div class="card-body">
-            <div class="hook">${v.gancho}</div>
-            <h2 class="title">${v.titulo}</h2>
-            <div class="meta">📅 Ano: ${v.ano} &nbsp;•&nbsp; 🛣️ KM: ${v.km}</div>
-
-            <ul class="specs">
-              ${v.itens.map(i => `<li>${i}</li>`).join("")}
-            </ul>
-
-            ${v.alerta ? `<div class="alert-box">${v.alerta}</div>` : ""}
-            ${v.obs ? `<div class="note-box">${v.obs}</div>` : ""}
+      document.getElementById("searchInput").addEventListener("input", renderCards);
+      renderCards();
+    });
+  </script>
+</body>
+</html>
