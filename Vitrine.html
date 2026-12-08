@@ -38,4 +38,134 @@
     .specs li { color:#334155; }
     .alert-box { background:#fef2f2; border-left:3px solid #dc2626; color:#991b1b; font-size:0.81rem; font-weight:600; padding:8px 10px; border-radius:6px; margin-bottom:10px; }
     .note-box { background:#f8fafc; border-left:3px solid #0284c7; color:#0f172a; font-size:0.81rem; padding:8px 10px; border-radius:6px; margin-bottom:10px; }
-    .rules-box { background:#f8fafc; border:1px solid #
+    .rules-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; font-size:0.79rem; color:#334155; margin-top:auto; margin-bottom:12px; }
+    .rules-box div { margin-bottom:3px; }
+    .price-row { margin-bottom:10px; }
+    .fipe { font-size:0.8rem; color:var(--mut); text-decoration:line-through; }
+    .price { font-size:1.48rem; font-weight:900; color:var(--head); }
+    .btn-wpp { display:block; width:100%; text-align:center; background:var(--acc); color:#fff; font-weight:700; font-size:0.95rem; padding:12px; border-radius:10px; text-decoration:none; }
+    .btn-wpp:hover { background:var(--accH); }
+    .featured-card .btn-wpp { background:#d97706; font-size:1.05rem; padding:14px; }
+    footer { text-align:center; padding:22px 16px; color:var(--mut); font-size:0.84rem; border-top:1px solid var(--brd); background:#fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Markinho's Veículos</h1>
+    <p>Revenda de carros e motos no particular • Não somos loja</p>
+    <span class="badge-header">📍 Jacarezinho - PR • 📲 WhatsApp: (43) 98488-1330</span>
+  </header>
+
+  <main class="container">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Pesquisar veículo por modelo, ano, motor ou valor (ex: Argo, Toro, Biz, 2020)..." />
+    </div>
+    <div class="filters">
+      <button type="button" class="filter-btn active" data-filter="todos">Todos (21)</button>
+      <button type="button" class="filter-btn" data-filter="carro">Carros</button>
+      <button type="button" class="filter-btn" data-filter="moto">Motos</button>
+      <button type="button" class="filter-btn" data-filter="financia">Aceita Financiamento</button>
+      <button type="button" class="filter-btn" data-filter="troca">Aceita Troca</button>
+    </div>
+    <div id="featuredContainer" class="featured-wrapper"></div>
+    <div id="vehiclesGrid" class="grid"></div>
+  </main>
+
+  <footer>
+    <strong>Markinho's Veículos – Revenda no Particular (Não somos loja)</strong><br />
+    Jacarezinho - PR • WhatsApp: (43) 98488-1330 • Não fazemos na promissória.
+  </footer>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      const WHATSAPP_NUM = "5543984881330";
+      const veiculos = [
+        { d:1, t:"carro", n:"Fiat Argo Drive 1.0 Flex", g:"⭐ OPORTUNIDADE PARTICULAR – CARRO DO PROPRIETÁRIO", a:"2020", km:"A confirmar", img:"Argo 2020.jpeg", p:"R$ 52.990,00", fipe:"", fin:1, tr:"🔄 Troco por veículo de menor valor com volta", pr:"", al:"", obs:"Veículo particular do proprietário, muito bem cuidado, 4 pneus novos e documentação 100% em dia.", it:["✅ Motor 1.0 Flex","✅ Direção hidráulica","✅ Ar-condicionado","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Central multimídia","✅ Sensor de ré","✅ 4 pneus novos","✅ Engate"] },
+        { d:0, t:"moto", n:"Suzuki Intruder 125", g:"🏆 RELÍQUIA PARA QUEM GOSTA DE ORIGINALIDADE!", a:"2010", km:"46.000 km", img:"Suzuki Intruder 2010.jpeg", p:"R$ 9.990,00", fipe:"", fin:0, tr:"", pr:"", al:"", obs:"💎 Apenas 46 mil km originais! Uma verdadeira relíquia para quem aprecia motos clássicas, com personalidade e estilo atemporal.", it:["✅ Motor 125cc Gasolina","✅ Partida elétrica","✅ Refrigeração a ar","✅ Carburador","✅ Freio dianteiro a disco","✅ Freio traseiro a tambor","✅ Transmissão por corrente","✅ Estilo Custom clássico"] },
+        { d:0, t:"carro", n:"Volkswagen Gol G6 1.0 Flex", g:"🔥 ECONÔMICO E ABAIXO DA TABELA FIPE!", a:"2013", km:"A confirmar", img:"Gol G6 2013.jpeg", p:"R$ 26.990,00", fipe:"Tabela FIPE: R$ 31.989,00", fin:1, tr:"", pr:"", al:"⚠️ Passagem por leilão de financeira (não consta no documento). ❌ Não possui ar-condicionado.", obs:"📄 Documento em dia. Ótima opção abaixo da FIPE para o dia a dia.", it:["✅ Motor 1.0 Flex","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Farol de milha","✅ Engate","✅ Som ambiente","❌ Sem ar-condicionado"] },
+        { d:0, t:"carro", n:"Ford EcoSport XL 1.6 Flex", g:"🔥 MAIS DE R$ 6 MIL ABAIXO DA TABELA FIPE!", a:"2010", km:"169.000 km", img:"Ecosport 2010.jpeg", p:"R$ 27.500,00", fipe:"Tabela FIPE: R$ 33.896,00", fin:1, tr:"", pr:"", al:"⚠️ Consta passagem por leilão de frota.", obs:"Espaço, conforto e robustez por um preço especial!", it:["✅ Motor 1.6 Flex","✅ Direção hidráulica","✅ Ar-condicionado gelando","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Som ambiente","✅ Pneus bons"] },
+        { d:0, t:"moto", n:"Honda Biz 125", g:"🔴 MUITO CONSERVADA E PRONTA PARA RODAR!", a:"2012", km:"A confirmar", img:"Biz 2012.jpeg", p:"R$ 10.500,00", fipe:"", fin:0, tr:"", pr:"", al:"", obs:"Moto econômica, prática e ideal para o dia a dia. Documentação OK.", it:["✅ Partida elétrica","✅ Pedal de partida","✅ Pneus novos","✅ Óleo recém-trocado","✅ Muito conservada","✅ Documentação OK"] },
+        { d:0, t:"carro", n:"Fiat Uno Vivace 1.0 Fire Flex", g:"🚘 SIMPLES, ECONÔMICO E ABAIXO DA FIPE!", a:"2012", km:"A confirmar", img:"Uno 2012.jpeg", p:"R$ 22.990,00", fipe:"Tabela FIPE: R$ 25.000,00", fin:1, tr:"", pr:"", al:"", obs:"Carro básico, simples e muito econômico. Manutenção barata e peças fáceis de achar.", it:["✅ Motor 1.0 Fire Flex","✅ Câmbio manual","✅ Bagageiro de teto","✅ Engate","✅ Manutenção barata","✅ Econômico"] },
+        { d:0, t:"carro", n:"Fiat Toro Freedom 1.8 AT6 Flex", g:"🚨 OPORTUNIDADE! ABAIXO DA TABELA FIPE!", a:"2020", km:"A confirmar", img:"Toro 2020.jpeg", p:"R$ 84.990,00", fipe:"Tabela FIPE: R$ 86.979,00", fin:1, tr:"", pr:"", al:"", obs:"Cor vermelha, design moderno e imponente, 5 lugares, excelente estado.", it:["✅ Motor 1.8 Flex 16V","✅ Câmbio automático 6 marchas","✅ Direção elétrica","✅ Ar-condicionado","✅ Vidros elétricos","✅ 5 lugares"] },
+        { d:0, t:"carro", n:"Fiat Palio Weekend Trekking 1.6 Flex", g:"🚙 ESPAÇOSA, CONFORTÁVEL E PRONTA PARA RODAR!", a:"2013", km:"A confirmar", img:"Palio Wekend 2013.jpeg", p:"R$ 35.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Cor cinza, 5 lugares, excelente espaço interno e porta-malas.", it:["✅ Motor 1.6 Flex 16V","✅ Câmbio manual","✅ Direção hidráulica","✅ Ar-condicionado","✅ Vidros elétricos","✅ Travas elétricas"] },
+        { d:0, t:"carro", n:"Hyundai HB20S Comfort Plus 1.0 Turbo AT", g:"🚘 SEMINOVO COMPLETO E TECNOLÓGICO!", a:"2025", km:"A confirmar", img:"Hb20 2025.jpeg", p:"R$ 90.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Sedã completo com pacote de segurança e conforto de última geração.", it:["✅ Motor 1.0 Turbo Flex","✅ Câmbio automático","✅ Direção elétrica e Ar","✅ Multimídia + Câmera de ré","✅ 6 airbags + Controle tração","✅ Piloto automático","✅ Rodas de liga leve","✅ Assistente de rampa"] },
+        { d:0, t:"carro", n:"Fiat Toro Volcano 2.0 Turbo Diesel 4x4 AT", g:"🔥 A MAIS PROCURADA – DIESEL FORTE E ECONÔMICA!", a:"2019", km:"A confirmar", img:"Toro 2019.jpeg", p:"R$ 96.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Picape toda revisada, de procedência, sem detalhes. 170cv com tração 4x4.", it:["✅ Motor 2.0 Turbo Diesel 170cv","✅ Tração 4x4 + Câmbio AT","✅ Bancos em couro","✅ Ar-condicionado digital","✅ Multimídia + Câmera de ré","✅ Rodas aro 18 originais","✅ 4 pneus NOVOS","✅ Controles no volante"] },
+        { d:0, t:"carro", n:"Volkswagen SpaceFox 1.6 Trend", g:"🚘 REVISADA E COM PORTA-MALAS GIGANTE!", a:"2012", km:"A confirmar", img:"Space 2012.jpeg", p:"R$ 39.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Veículo revisado, pneus bons, ideal para família e viagens.", it:["✅ Motor 1.6 Flex","✅ Câmbio manual","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Pneus bons","✅ Porta-malas grande"] },
+        { d:0, t:"moto", n:"Honda CG 160 Fan Flex", g:"🔥 PRONTA PARA RODAR – MANUTENÇÃO EM DIA!", a:"2020", km:"A confirmar", img:"CG 160 2020.jpeg", p:"R$ 14.500,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Moto muito bonita e bem cuidada, documentação em dia.", it:["✅ Motor 160cc Flex","✅ Partida elétrica","✅ Freio a disco dianteiro","✅ Rodas de liga leve","✅ 2 pneus novos","✅ Lona de freio e óleo novos"] },
+        { d:0, t:"carro", n:"Fiat Strada Working Hard 1.4 Cabine Dupla", g:"🛣️ APENAS 54.000 KM RODADOS!", a:"2019", km:"54.000 km", img:"Strada 2019.jpeg", p:"R$ 74.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Baixa quilometragem, possui manual, chave reserva e documentação em dia.", it:["✅ Motor 1.4 Fire 8V Flex","✅ Cabine dupla + Manual","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros e travas elétricas","✅ Alarme","✅ Manual e chave reserva","✅ Pneus em ótimo estado"] },
+        { d:0, t:"carro", n:"Fiat Palio ELX 1.4 Flex", g:"🚘 TODO REVISADO – PEGAR E RODAR!", a:"2008", km:"A confirmar", img:"Palio 2008.jpeg", p:"R$ 33.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Todo revisado, nada para fazer, 5 pneus novos.", it:["✅ Motor 1.4 Flex","✅ 5 pneus novos","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Central multimídia","✅ Câmera de ré","✅ Todo revisado"] },
+        { d:0, t:"carro", n:"Fiat Mobi 1.0 Flex", g:"🚗 BAIXA QUILOMETRAGEM – SEM LEILÃO E SEM SINISTRO!", a:"2017", km:"A confirmar", img:"Mobi 2017.jpeg", p:"R$ 41.990,00", fipe:"", fin:1, tr:"🔄 Troco por veículo de menor valor", pr:"", al:"", obs:"Baixa quilometragem, sem sinistro e sem passagem por leilão.", it:["✅ Motor 1.0 Flex","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Airbag duplo","✅ Pneus novos"] },
+        { d:0, t:"carro", n:"BYD Song Plus Premium 1.5 DM-i Híbrido Plug-in", g:"⚡ HÍBRIDO PLUG-IN COM APENAS 19.800 KM!", a:"2025/2026", km:"19.800 km", img:"Song Plus 2026.jpeg", p:"R$ 239.000,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Autonomia combinada de até 1.150 km, 240 cv combinados, 0-100 km/h em 8,1s. Inspeção rigorosa.", it:["✅ Híbrido Plug-in 240 cv","✅ Câmbio E-CVT","✅ Teto solar panorâmico","✅ Couro elétrico ventilado","✅ Tela giratória 12,8 pol","✅ Pacote ADAS completo","✅ Ar digital dual zone","✅ Rodas 19 pol + Keyless"] },
+        { d:0, t:"carro", n:"Toyota Corolla Fielder 1.8 XEi Automática", g:"🚘 COMPLETA, REVISADA E ABAIXO DA FIPE!", a:"2005", km:"A confirmar", img:"Fielder 2005.jpeg", p:"R$ 33.900,00", fipe:"Abaixo da Tabela FIPE", fin:0, tr:"", pr:"", al:"🚨 Consta sinistro.", obs:"Veículo revisado, bancos de couro, automática e completa.", it:["✅ Motor 1.8 Flex","✅ Câmbio automático","✅ Ar-condicionado","✅ Direção hidráulica","✅ Bancos de couro","✅ Vidros, travas e alarme","✅ Rodas de liga + Milha","✅ Som original + Rabicho"] },
+        { d:0, t:"carro", n:"Fiat Uno 1.0 Flex 4 Portas Completo", g:"🚘 COMPLETO, PNEUS ZERO E DOC 2026 PAGO!", a:"2008", km:"126.000 km", img:"Uno 2008.jpeg", p:"R$ 20.990,00", fipe:"", fin:1, tr:"🚫 Não pego troca", pr:"🔒 Valor fixo, não abaixo o valor", al:"⚠️ TRANSPARÊNCIA TOTAL: ❌ Veículo remarcado e ❌ Passagem por leilão (por isso está nesse preço, sem surpresa na vistoria).", obs:"4 portas completo, apenas 126.000 km e documento 2026 pago.", it:["✅ Motor 1.0 Flex","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Pneus zero","✅ 4 portas","✅ Doc 2026 pago"] },
+        { d:0, t:"carro", n:"Ford Escort L 1.6 CHT", g:"🏆 RELÍQUIA PARA COLECIONADORES – ÚNICO DONO!", a:"1988", km:"57.000 km", img:"Escort 88.jpeg", p:"R$ 29.990,00", fipe:"", fin:0, tr:"", pr:"", al:"", obs:"👤 Único dono! Apenas 57.000 km originais comprovados. Cápsula do tempo com originalidade preservada, IPVA pago e tudo funcionando.", it:["✅ Motor CHT 1.6 Álcool","✅ Câmbio manual 5 marchas","✅ Único dono","✅ 57.000 km originais","✅ Tudo funcionando","✅ Documentação em dia"] },
+        { d:0, t:"moto", n:"Honda CG 160 Start", g:"✅ APENAS 4 MIL KM – ÚNICO DONO!", a:"2024", km:"4.000 km", img:"CG 160 2024.jpeg", p:"R$ 13.990,00", fipe:"", fin:1, tr:"", pr:"", al:"⚠️ Consta média monta (possui laudos do INMETRO).", obs:"Único dono, nota fiscal de fábrica, laudos do INMETRO, manual e chave reserva.", it:["✅ Apenas 4.000 km","✅ Único dono","✅ Laudos do INMETRO","✅ Nota fiscal de fábrica","✅ Pneus novos","✅ Manual e chave reserva"] },
+        { d:0, t:"carro", n:"Chevrolet Montana Sport 1.8 Flex (Preparada)", g:"🔥 PROJETO FORJADO COM FT450 – FORTE E BEM MONTADO!", a:"2005", km:"A confirmar", img:"Montana 2005.jpeg", p:"R$ 44.990,00", fipe:"", fin:0, tr:"", pr:"", al:"", obs:"Pickup preparada com peças de qualidade, ronco encorpado e muito desempenho.", it:["✅ Motor 1.8 Flex + FT450","✅ Pistões AFP + Bielas Powertech","✅ Coletor 4x1 + Inox 2,5 pol","✅ Freio a disco 4 rodas (Astra SS)","✅ Ar-condicionado e Direção","✅ Iluminação 100% LED","✅ Rodas 17 pol Vectra Millennium","✅ Polia billet + Bobinas Onix"] }
+      ];
+
+      let currentFilter = "todos";
+
+      function buildWpp(v) {
+        return "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent("Olá Markinho! Vi o anúncio do *" + v.n + " (" + v.a + ")* por *" + v.p + "* na vitrine e tenho interesse.");
+      }
+
+      function renderRules(v) {
+        let h = '<div class="rules-box">';
+        if (v.fin) h += '<div>💳 <strong>Financio!</strong> (' + (v.t === "carro" ? "carro até 20 anos" : "moto até 10 anos") + ')</div>';
+        h += '<div>💳 Passo cartão com juros da maquininha</div>';
+        if (v.tr) h += '<div><strong>' + v.tr + '</strong></div>';
+        if (v.pr) h += '<div><strong>' + v.pr + '</strong></div>';
+        h += '<div>❌ Não faço na promissória</div>';
+        h += '<div>📌 <strong>Revenda no particular – Não somos loja</strong></div>';
+        h += '<div>📍 Jacarezinho - PR • 📲 (43) 98488-1330</div></div>';
+        return h;
+      }
+
+      function renderFeatured(v) {
+        const c = document.getElementById("featuredContainer");
+        if (!v) { c.innerHTML = ""; return; }
+        c.innerHTML = '<div class="featured-card"><div class="featured-img-box"><span class="featured-ribbon">⭐ DESTAQUE PARTICULAR</span><span class="km-badge">🛣️ KM: ' + v.km + '</span><img src="' + encodeURI(v.img) + '" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.5rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.85rem;color:#b45309;">' + v.p + '</div></div><a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">📲 Falar direto com o proprietário no WhatsApp</a></div></div></div>';
+      }
+
+      function renderCards() {
+        const term = document.getElementById("searchInput").value.toLowerCase().trim();
+        const grid = document.getElementById("vehiclesGrid");
+        const filtered = veiculos.filter(function (v) {
+          const ok = v.n.toLowerCase().indexOf(term) !== -1 || v.a.indexOf(term) !== -1 || v.p.toLowerCase().indexOf(term) !== -1 || v.obs.toLowerCase().indexOf(term) !== -1 || v.it.some(function (i) { return i.toLowerCase().indexOf(term) !== -1; });
+          if (!ok) return false;
+          if (currentFilter === "carro") return v.t === "carro";
+          if (currentFilter === "moto") return v.t === "moto";
+          if (currentFilter === "financia") return v.fin === 1;
+          if (currentFilter === "troca") return v.tr.indexOf("Troco") !== -1;
+          return true;
+        });
+
+        const feat = filtered.find(function (v) { return v.d === 1; });
+        const norm = filtered.filter(function (v) { return v.d === 0; });
+        renderFeatured(feat);
+
+        if (norm.length === 0 && !feat) {
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:30px;">Nenhum veículo encontrado.</p>';
+          return;
+        }
+
+        grid.innerHTML = norm.map(function (v) {
+          return '<article class="card"><div class="card-img-wrap"><span class="type-badge">' + (v.t === "moto" ? "🏍️ Moto" : "🚗 Carro") + ' • ' + v.a + '</span><span class="km-badge">🛣️ KM: ' + v.km + '</span><img src="' + encodeURI(v.img) + '" alt="' + v.n + '" /></div><div class="card-body"><div class="hook">' + v.g + '</div><h2 class="title">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ KM: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.al ? '<div class="alert-box">' + v.al + '</div>' : '') + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '<div class="price-row">' + (v.fipe ? '<div class="fipe">' + v.fipe + '</div>' : '') + '<div class="price">' + v.p + '</div></div><a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">📲 Chamar no WhatsApp</a></div></article>';
+        }).join("");
+      }
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderCards();
+        });
+      });
+
+      document.getElementById("searchInput").addEventListener("input", renderCards);
+      renderCards();
+    });
+  </script>
+</body>
+</html>
