@@ -6,1444 +6,465 @@
   <title>Markinho's Veículos | Revenda no Particular</title>
   <link rel="icon" type="image/jpeg" href="logo%201.jpeg" />
   <style>
-    :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --navy-brand: #0f172a;
-      --accent-orange: #f97316;
-      --accent-orange-hover: #ea580c;
-      --accent-green: #16a34a;
-      --accent-green-hover: #15803d;
-      --accent-red: #dc2626;
-      --text-dark: #0f172a;
-      --text-muted: #64748b;
-      --border-light: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-dark);
-      line-height: 1.5;
-    }
-
-    /* CABEÇALHO */
-    header {
-      background: #ffffff;
-      border-bottom: 3px solid var(--accent-orange);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .nav-container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      color: var(--text-dark);
-    }
-
-    .brand-logo-wrap {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-orange);
-      background: var(--navy-brand);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      color: #f97316;
-      font-weight: 900;
-      font-size: 1.2rem;
-    }
-
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .brand-text h1 {
-      font-size: 1.4rem;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      text-transform: uppercase;
-      color: var(--navy-brand);
-    }
-
-    .brand-text span {
-      display: inline-block;
-      background: var(--accent-red);
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.5px;
-    }
-
-    .btn-whats-top {
-      background: var(--accent-green);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 11px 18px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .btn-whats-top:hover {
-      background: var(--accent-green-hover);
-      transform: translateY(-1px);
-    }
-
-    /* BANNER PRINCIPAL */
-    .hero-banner {
-      max-width: 1280px;
-      margin: 22px auto 10px;
-      padding: 0 20px;
-    }
-
-    .hero-banner-card {
-      width: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 25px rgba(15, 23, 42, 0.12);
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
-    }
-
-    .hero-banner-card img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-fallback {
-      padding: 36px 24px;
-      text-align: center;
-      color: #fff;
-    }
-
-    .hero-fallback h2 {
-      font-size: 1.9rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      margin-bottom: 8px;
-    }
-
-    .hero-fallback span {
-      display: inline-block;
-      background: var(--accent-red);
-      padding: 4px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    /* FILTROS E BUSCA */
-    .filters-bar {
-      max-width: 1280px;
-      margin: 22px auto;
-      padding: 0 20px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .filter-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: #ffffff;
-      color: var(--text-dark);
-      border: 1px solid var(--border-light);
-      padding: 9px 18px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.9rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--accent-orange);
-      color: #fff;
-      border-color: var(--accent-orange);
-      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      max-width: 360px;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border-light);
-      background: #ffffff;
-      color: var(--text-dark);
-      font-size: 0.92rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    }
-
-    .search-box input:focus {
-      outline: none;
-      border-color: var(--accent-orange);
-    }
-
-    /* GRADE DE VEÍCULOS */
-    .container {
-      max-width: 1280px;
-      margin: 0 auto 50px;
-      padding: 0 20px;
-    }
-
-    .vehicles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-light);
-      border-radius: 16px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
-      border-color: var(--accent-orange);
-    }
-
-    /* ÁREA DA ARTE LIMPA — CLICÁVEL PARA ABRIR AS FOTOS */
-    .card-image-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #e2e8f0;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .card-image-wrapper img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .card:hover .card-image-wrapper img {
-      transform: scale(1.03);
-    }
-
-    /* FAIXA DE VENDIDO (SOMENTE QUANDO HABILITADO NO ADMIN) */
-    .sold-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-      pointer-events: none;
-    }
-
-    .sold-ribbon {
-      background: var(--accent-red);
-      color: #fff;
-      font-weight: 900;
-      font-size: 1.5rem;
-      letter-spacing: 3px;
-      padding: 10px 44px;
-      transform: rotate(-16deg);
-      border: 3px solid #fff;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-      text-transform: uppercase;
-    }
-
-    .card-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy-brand);
-    }
-
-    .card-meta {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-      font-weight: 500;
-    }
-
-    .card-price {
-      font-size: 1.4rem;
-      font-weight: 900;
-      color: var(--accent-orange);
-      margin-bottom: 10px;
-    }
-
-    .btn-whatsapp-full {
-      display: block;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent-green);
-      color: #fff;
-      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.22);
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .btn-whatsapp-full:hover {
-      background: var(--accent-green-hover);
-      transform: translateY(-1px);
-    }
-
-    .btn-disabled {
-      background: #cbd5e1;
-      color: #475569;
-      box-shadow: none;
-      cursor: not-allowed;
-      pointer-events: none;
-    }
-
-    /* MODAL GALERIA E DETALHES */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.82);
-      backdrop-filter: blur(4px);
-      z-index: 999;
-      padding: 20px;
-      overflow-y: auto;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal.open {
-      display: flex;
-    }
-
-    .modal-content {
-      background: #ffffff;
-      border-radius: 18px;
-      max-width: 900px;
-      width: 100%;
-      overflow: hidden;
-      position: relative;
-      margin: auto;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #fff;
-      border: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-      z-index: 10;
-    }
-
-    .gallery-main {
-      position: relative;
-      background: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 450px;
-    }
-
-    .gallery-main img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .gallery-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--navy-brand);
-      border: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.5rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .gallery-prev { left: 14px; }
-    .gallery-next { right: 14px; }
-
-    .gallery-counter {
-      position: absolute;
-      bottom: 12px;
-      right: 14px;
-      background: rgba(15, 23, 42, 0.85);
-      color: #fff;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    .gallery-thumbs {
-      display: flex;
-      gap: 8px;
-      padding: 12px 16px;
-      overflow-x: auto;
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .gallery-thumbs img {
-      width: 70px;
-      height: 54px;
-      object-fit: cover;
-      border-radius: 8px;
-      cursor: pointer;
-      opacity: 0.55;
-      border: 2px solid transparent;
-      transition: opacity 0.2s;
-    }
-
-    .gallery-thumbs img.active {
-      opacity: 1;
-      border-color: var(--accent-orange);
-    }
-
-    .modal-info {
-      padding: 22px;
-    }
-
-    .modal-info h2 {
-      font-size: 1.45rem;
-      color: var(--navy-brand);
-      margin-bottom: 4px;
-    }
-
-    .modal-info .modal-price {
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: var(--accent-orange);
-      margin-bottom: 14px;
-    }
-
-    .modal-desc {
-      white-space: pre-line;
-      color: #334155;
-      font-size: 0.95rem;
-      background: #f8fafc;
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border-light);
-      margin-bottom: 16px;
-    }
-
-    /* RODAPÉ */
-    footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border-light);
-      padding: 28px 20px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    .admin-trigger {
-      margin-top: 12px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: var(--text-muted);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .admin-trigger:hover {
-      color: var(--navy-brand);
-      border-color: var(--accent-orange);
-    }
-
-    /* PAINEL ADMIN */
-    .admin-panel {
-      display: none;
-      max-width: 1100px;
-      margin: 20px auto 50px;
-      padding: 24px;
-      background: #ffffff;
-      border: 2px solid var(--accent-orange);
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    }
-
-    .admin-panel.open {
-      display: block;
-    }
-
-    .admin-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .admin-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .admin-field label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .admin-field input,
-    .admin-field select,
-    .admin-field textarea {
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: var(--text-dark);
-      font-size: 0.9rem;
-    }
-
-    .admin-btn {
-      background: var(--accent-orange);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-list {
-      margin-top: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .admin-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #f8fafc;
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border-light);
-    }
-
-    .admin-item-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-toggle-sold {
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .btn-mark-sold {
-      background: var(--accent-red);
-      color: #fff;
-    }
-
-    .btn-mark-avail {
-      background: var(--accent-green);
-      color: #fff;
-    }
-
-    .btn-delete-item {
-      background: #64748b;
-      color: #fff;
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: none;
-      cursor: pointer;
-      font-size: 0.82rem;
-    }
-
-    .export-box {
-      margin-top: 24px;
-      padding: 16px;
-      background: #fff7ed;
-      border-radius: 10px;
-      border: 1px dashed var(--accent-orange);
-    }
-
-    .export-box textarea {
-      width: 100%;
-      height: 130px;
-      margin-top: 10px;
-      background: #0f172a;
-      color: #4ade80;
-      font-family: monospace;
-      font-size: 0.8rem;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-    }
-
-    @media (max-width: 640px) {
-      .gallery-main { height: 290px; }
-      .brand-text h1 { font-size: 1.12rem; }
-    }
+    :root { --bg:#f1f5f9; --head:#0f172a; --card:#fff; --txt:#1e293b; --mut:#64748b; --acc:#16a34a; --accH:#15803d; --gold:#f59e0b; --brd:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); line-height:1.45; }
+    header { background:var(--head); color:#fff; text-align:center; padding:26px 16px; border-bottom:4px solid var(--acc); }
+    .header-brand { display:inline-flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+    .header-logo { width:58px; height:58px; border-radius:50%; object-fit:cover; border:2px solid var(--gold); }
+    header h1 { font-size:1.85rem; font-weight:800; }
+    header p { color:#cbd5e1; font-size:0.95rem; margin-top:4px; }
+    .badge-header { display:inline-block; margin-top:10px; background:rgba(255,255,255,0.12); padding:4px 12px; border-radius:999px; font-size:0.8rem; color:#e2e8f0; }
+    .container { max-width:1200px; margin:0 auto; padding:22px 16px 56px; }
+    .search-box input { width:100%; padding:14px 18px; border-radius:12px; border:1px solid #cbd5e1; font-size:1rem; background:#fff; margin-bottom:16px; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px; }
+    .filter-btn { padding:8px 14px; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--txt); font-size:0.85rem; font-weight:600; cursor:pointer; }
+    .filter-btn.active, .filter-btn:hover { background:var(--head); color:#fff; border-color:var(--head); }
+    .featured-wrapper { margin-bottom:30px; }
+    .featured-card { background:linear-gradient(135deg,#fffbeb 0%,#fff 60%); border:3px solid var(--gold); border-radius:18px; overflow:hidden; box-shadow:0 12px 28px rgba(245,158,11,0.18); display:grid; grid-template-columns:1fr 1.15fr; }
+    @media (max-width:820px) { .featured-card { grid-template-columns:1fr; } }
+    .featured-img-box { position:relative; background:#0f172a; display:flex; align-items:center; justify-content:center; cursor:pointer; overflow:hidden; }
+    .featured-img-box img { width:100%; height:auto; display:block; transition:transform 0.25s ease; }
+    .featured-img-box:hover img { transform:scale(1.015); }
+    .featured-body { padding:22px; display:flex; flex-direction:column; justify-content:space-between; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:22px; }
+    .card { background:var(--card); border:1px solid var(--brd); border-radius:16px; overflow:hidden; box-shadow:0 4px 12px rgba(15,23,42,0.05); display:flex; flex-direction:column; }
+    .card-img-wrap { position:relative; width:100%; background:#0f172a; cursor:pointer; overflow:hidden; }
+    .card-img-wrap img { width:100%; height:auto; display:block; transition:transform 0.25s ease; }
+    .card-img-wrap:hover img { transform:scale(1.02); }
+    .sold-overlay { position:absolute; inset:0; background:rgba(15,23,42,0.58); display:flex; align-items:center; justify-content:center; z-index:5; pointer-events:none; }
+    .sold-ribbon { background:#dc2626; color:#fff; font-weight:900; font-size:1.5rem; letter-spacing:3px; padding:10px 44px; transform:rotate(-16deg); border:3px solid #fff; box-shadow:0 8px 24px rgba(0,0,0,0.6); text-transform:uppercase; }
+    .card-body { padding:18px; display:flex; flex-direction:column; flex:1; }
+    .hook { font-size:0.76rem; font-weight:800; color:#b45309; text-transform:uppercase; margin-bottom:4px; }
+    .title { font-size:1.18rem; font-weight:800; color:var(--head); margin-bottom:4px; }
+    .meta { font-size:0.84rem; color:var(--mut); font-weight:600; margin-bottom:10px; padding-bottom:8px; border-bottom:1px solid var(--brd); }
+    .specs { list-style:none; font-size:0.85rem; margin-bottom:10px; display:grid; grid-template-columns:1fr 1fr; gap:4px 8px; }
+    .specs li { color:#334155; }
+    .alert-box { background:#fef2f2; border-left:3px solid #dc2626; color:#991b1b; font-size:0.81rem; font-weight:600; padding:8px 10px; border-radius:6px; margin-bottom:10px; }
+    .note-box { background:#f8fafc; border-left:3px solid #0284c7; color:#0f172a; font-size:0.81rem; padding:8px 10px; border-radius:6px; margin-bottom:10px; }
+    .rules-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; font-size:0.79rem; color:#334155; margin-top:auto; margin-bottom:12px; }
+    .rules-box div { margin-bottom:3px; }
+    .price-row { margin-bottom:10px; }
+    .fipe { font-size:0.8rem; color:var(--mut); text-decoration:line-through; }
+    .price { font-size:1.48rem; font-weight:900; color:var(--head); }
+    .btn-wpp { display:block; width:100%; text-align:center; background:var(--acc); color:#fff; font-weight:700; font-size:0.95rem; padding:12px; border-radius:10px; text-decoration:none; }
+    .btn-wpp:hover { background:var(--accH); }
+    .btn-wpp.disabled { background:#94a3b8; pointer-events:none; cursor:not-allowed; }
+    .featured-card .btn-wpp { background:#d97706; font-size:1.05rem; padding:14px; }
+    footer { text-align:center; padding:22px 16px; color:var(--mut); font-size:0.84rem; border-top:1px solid var(--brd); background:#fff; }
+    .admin-btn-open { margin-top:10px; background:#f8fafc; border:1px solid #cbd5e1; color:#64748b; padding:5px 12px; border-radius:8px; font-size:0.78rem; cursor:pointer; }
+    .admin-btn-open:hover { color:#0f172a; border-color:#0f172a; }
+
+    /* Lightbox Galeria */
+    .lightbox { display:none; position:fixed; inset:0; background:rgba(9,13,22,0.95); z-index:9999; flex-direction:column; justify-content:space-between; padding:14px; }
+    .lightbox.open { display:flex; }
+    .lb-top { display:flex; justify-content:space-between; align-items:center; color:#fff; max-width:1100px; width:100%; margin:0 auto; padding:4px 6px; }
+    .lb-title { font-size:1rem; font-weight:700; }
+    .lb-counter { font-size:0.85rem; color:#cbd5e1; margin-left:10px; background:rgba(255,255,255,0.12); padding:3px 10px; border-radius:999px; }
+    .lb-close { background:rgba(255,255,255,0.15); border:none; color:#fff; font-size:1.25rem; width:38px; height:38px; border-radius:50%; cursor:pointer; font-weight:700; }
+    .lb-close:hover { background:#dc2626; }
+    .lb-stage { position:relative; flex:1; display:flex; align-items:center; justify-content:center; max-width:1100px; width:100%; margin:8px auto; min-height:0; }
+    .lb-stage img { max-width:100%; max-height:72vh; object-fit:contain; border-radius:10px; box-shadow:0 8px 30px rgba(0,0,0,0.6); }
+    .lb-nav { position:absolute; top:50%; transform:translateY(-50%); background:rgba(15,23,42,0.8); color:#fff; border:1px solid rgba(255,255,255,0.25); width:46px; height:46px; border-radius:50%; font-size:1.4rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .lb-nav:hover { background:#d97706; border-color:#d97706; }
+    .lb-prev { left:10px; }
+    .lb-next { right:10px; }
+    .lb-thumbs { display:flex; gap:8px; overflow-x:auto; max-width:1100px; width:100%; margin:0 auto; padding:6px 4px; justify-content:flex-start; }
+    .lb-thumbs img { width:64px; height:48px; object-fit:cover; border-radius:6px; opacity:0.55; cursor:pointer; border:2px solid transparent; flex-shrink:0; }
+    .lb-thumbs img.active { opacity:1; border-color:#f59e0b; transform:scale(1.05); }
+
+    /* Painel Admin */
+    .admin-panel { display:none; max-width:1100px; margin:20px auto 40px; background:#fff; border:2px solid #f59e0b; border-radius:16px; padding:22px; box-shadow:0 10px 25px rgba(0,0,0,0.1); }
+    .admin-panel.open { display:block; }
+    .admin-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px; margin:12px 0; }
+    .admin-grid input, .admin-grid select { padding:9px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.9rem; width:100%; }
+    .admin-btn { background:#0f172a; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; }
+    .admin-list { margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+    .admin-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 14px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; }
+    .btn-sold-toggle { padding:6px 12px; border:none; border-radius:6px; font-weight:700; font-size:0.8rem; cursor:pointer; color:#fff; }
   </style>
 </head>
 <body>
-
-  <!-- CABEÇALHO -->
   <header>
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <div class="brand-logo-wrap" id="logoWrap">
-          <img id="headerLogoImg" src="logo%201.jpeg" alt="MV" />
-        </div>
-        <div class="brand-text">
-          <h1>Markinho's Veículos</h1>
-          <span>REVENDA NO PARTICULAR • NÃO SOMOS LOJA</span>
-        </div>
-      </a>
-      <div class="nav-actions">
-        <a href="https://wa.me/5543984881330?text=Ol%C3%A1!%20Vim%20pela%20vitrine%20online%20e%20tenho%20interesse%20em%20um%20ve%C3%ADculo." target="_blank" class="btn-whats-top">
-          📲 (43) 98488-1330
-        </a>
+    <div class="header-brand">
+      <img src="logo%201.jpeg" alt="Markinho's Veículos" class="header-logo" onerror="this.style.display='none'" />
+      <div>
+        <h1>Markinho's Veículos</h1>
+        <p>Revenda de carros e motos no particular • Não somos loja</p>
       </div>
+    </div>
+    <div>
+      <span class="badge-header">📍 Jacarezinho - PR • 📲 WhatsApp: (43) 98488-1330</span>
     </div>
   </header>
 
-  <!-- BANNER PRINCIPAL -->
-  <section class="hero-banner">
-    <div class="hero-banner-card" id="heroBannerCard">
-      <img id="heroBannerImg" src="logo%202.jpeg" alt="Revenda no Particular - Não Somos Loja" />
-    </div>
-  </section>
-
-  <!-- FILTROS E BUSCA -->
-  <section class="filters-bar">
-    <div class="filter-tabs">
-      <button class="filter-btn active" data-filter="todos">Todos</button>
-      <button class="filter-btn" data-filter="carro">Carros</button>
-      <button class="filter-btn" data-filter="moto">Motos</button>
-      <button class="filter-btn" data-filter="utilitario">Utilitários / Picapes</button>
-    </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Buscar por modelo ou ano..." />
-    </div>
-  </section>
-
-  <!-- VITRINE DE VEÍCULOS -->
   <main class="container">
-    <div class="vehicles-grid" id="vehiclesGrid"></div>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Pesquisar veículo por modelo, ano, motor ou valor (ex: Argo, Toro, Biz, 2020)..." />
+    </div>
+    <div class="filters" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+      <button type="button" class="filter-btn" data-filter="carro">Carros</button>
+      <button type="button" class="filter-btn" data-filter="moto">Motos</button>
+      <button type="button" class="filter-btn" data-filter="financia">Aceita Financiamento</button>
+      <button type="button" class="filter-btn" data-filter="troca">Aceita Troca</button>
+    </div>
+    <div id="featuredContainer" class="featured-wrapper"></div>
+    <div id="vehiclesGrid" class="grid"></div>
   </main>
 
-  <!-- PAINEL ADMINISTRATIVO (OCULTO ATÉ LOGAR) -->
-  <section class="admin-panel" id="adminPanel">
-    <div class="admin-header">
-      <div>
-        <h2>⚙️ Painel Administrativo — Markinho's Veículos</h2>
-        <p style="font-size:0.85rem;color:#64748b;">Cadastre novos veículos ou marque como VENDIDO para exibir a faixa sobre a arte.</p>
-      </div>
-      <button class="admin-btn" style="background:#475569;" onclick="fecharAdmin()">Fechar Painel</button>
+  <!-- Painel Administrativo -->
+  <section id="adminPanel" class="admin-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e8f0;padding-bottom:10px;">
+      <h2>⚙️ Painel Administrativo — Estoque</h2>
+      <button type="button" class="admin-btn" style="background:#64748b;" onclick="fecharAdmin()">Fechar</button>
     </div>
-
-    <h3 style="margin-bottom:10px;font-size:1rem;">➕ Lançar Novo Veículo</h3>
+    <h3 style="margin-top:14px;font-size:1rem;">➕ Cadastrar Novo Veículo</h3>
     <div class="admin-grid">
-      <div class="admin-field">
-        <label>Título do Veículo</label>
-        <input type="text" id="admTitulo" placeholder="Ex: Honda Civic LXR 2.0" />
-      </div>
-      <div class="admin-field">
-        <label>Categoria</label>
-        <select id="admCategoria">
-          <option value="carro">Carro</option>
-          <option value="moto">Moto</option>
-          <option value="utilitario">Utilitário / Picape</option>
-        </select>
-      </div>
-      <div class="admin-field">
-        <label>Ano</label>
-        <input type="text" id="admAno" placeholder="Ex: 2015" />
-      </div>
-      <div class="admin-field">
-        <label>Quilometragem</label>
-        <input type="text" id="admKm" placeholder="Ex: 98.000 km ou A consultar" />
-      </div>
-      <div class="admin-field">
-        <label>Preço (R$)</label>
-        <input type="text" id="admPreco" placeholder="Ex: R$ 58.900,00" />
-      </div>
-      <div class="admin-field">
-        <label>Nome Base das Fotos no Git</label>
-        <input type="text" id="admBaseFoto" placeholder="Ex: Civic (para Civic 1, Civic 2...)" />
-      </div>
-      <div class="admin-field">
-        <label>Quantidade Total de Fotos</label>
-        <input type="number" id="admQtdFotos" min="1" max="50" value="10" />
-      </div>
-      <div class="admin-field">
-        <label>Extensão das Fotos</label>
-        <select id="admExt">
-          <option value="jpeg">.jpeg</option>
-          <option value="jpg">.jpg</option>
-          <option value="png">.png</option>
-        </select>
-      </div>
+      <input type="text" id="admNome" placeholder="Modelo (Ex: Chevrolet Corsa Hatch 1.0)" />
+      <select id="admTipo"><option value="carro">Carro</option><option value="moto">Moto</option></select>
+      <input type="text" id="admAno" placeholder="Ano (Ex: 2002)" />
+      <input type="text" id="admKm" placeholder="KM (Ex: A confirmar)" />
+      <input type="text" id="admPreco" placeholder="Preço (Ex: R$ 15.990,00)" />
+      <input type="text" id="admCapa" placeholder="Arquivo da Arte de Capa (Ex: Corsa 2002.jpeg)" />
+      <input type="text" id="admGalBase" placeholder="Prefixo das fotos extras (Ex: Corsa)" />
+      <input type="number" id="admGalQtd" placeholder="Qtd fotos extras (Ex: 13)" min="0" max="40" />
+      <input type="text" id="admHook" placeholder="Frase destaque (Ex: 🔥 COMPLETO E ECONÔMICO!)" />
+      <input type="text" id="admObs" placeholder="Observação do veículo" />
     </div>
-    <div class="admin-field" style="margin-bottom:12px;">
-      <label>Descrição Completa e Opcionais</label>
-      <textarea id="admDesc" rows="3" placeholder="Detalhes do veículo, opcionais, condições de venda..."></textarea>
-    </div>
-    <button class="admin-btn" onclick="adicionarVeiculoAdmin()">Salvar Novo Veículo na Vitrine</button>
+    <button type="button" class="admin-btn" onclick="adicionarVeiculo()">Salvar Novo Veículo</button>
 
-    <h3 style="margin-top:26px;font-size:1rem;">📋 Gerenciar Estoque Atual (Marcar Vendido / Disponível)</h3>
-    <div class="admin-list" id="adminVehicleList"></div>
+    <h3 style="margin-top:20px;font-size:1rem;">📋 Marcar Vendido / Disponível</h3>
+    <div id="adminList" class="admin-list"></div>
 
-    <div class="export-box">
-      <strong>📤 Atualizar Código Oficial no GitHub:</strong>
-      <p style="font-size:0.83rem;color:#475569;margin-top:4px;">
-        As alterações acima já ficam salvas neste navegador. Para publicar para todos os clientes no GitHub Pages, clique em <strong>Copiar Lista Atualizada</strong> e substitua o bloco <code>const VEICULOS_INICIAIS = [...]</code> no arquivo <code>Vitrine.html</code>.
-      </p>
-      <button class="admin-btn" style="margin-top:10px;" onclick="copiarCodigoAtualizado()">📋 Copiar Lista Atualizada para o GitHub</button>
-      <button class="admin-btn" style="margin-top:10px;background:#475569;" onclick="resetarPadrao()">Restaurar Padrão do Código</button>
-      <textarea id="exportTextarea" readonly></textarea>
+    <div style="margin-top:20px;padding:12px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:10px;">
+      <strong>📤 Salvar alterações permanentes no GitHub:</strong>
+      <p style="font-size:0.82rem;color:#475569;margin:4px 0 8px;">Clique abaixo para copiar a lista atualizada e colar no lugar de <code>const VEICULOS_ORIGINAIS = [...]</code> no seu <code>Vitrine.html</code>.</p>
+      <button type="button" class="admin-btn" onclick="copiarListaGit()">📋 Copiar Código Atualizado</button>
+      <button type="button" class="admin-btn" style="background:#64748b;" onclick="resetarLista()">Restaurar Padrão</button>
+      <textarea id="exportBox" readonly style="width:100%;height:110px;margin-top:8px;font-family:monospace;font-size:0.78rem;padding:8px;border-radius:6px;border:1px solid #cbd5e1;"></textarea>
     </div>
   </section>
 
-  <!-- MODAL DE GALERIA E DETALHES -->
-  <div class="modal" id="vehicleModal">
-    <div class="modal-content">
-      <button class="modal-close" onclick="fecharModal()">✕</button>
-      <div class="gallery-main">
-        <button class="gallery-nav gallery-prev" onclick="mudarFoto(-1)">‹</button>
-        <img id="modalMainImg" src="" alt="Foto do veículo" />
-        <button class="gallery-nav gallery-next" onclick="mudarFoto(1)">›</button>
-        <div class="gallery-counter" id="galleryCounter">1 / 1</div>
-      </div>
-      <div class="gallery-thumbs" id="galleryThumbs"></div>
-      <div class="modal-info">
-        <h2 id="modalTitle"></h2>
-        <div class="modal-price" id="modalPrice"></div>
-        <div class="modal-desc" id="modalDesc"></div>
-        <a id="modalWhatsBtn" href="#" target="_blank" class="btn-whatsapp-full" style="padding:14px;font-size:1rem;">
-          📲 Tenho Interesse — Chamar no WhatsApp
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- RODAPÉ -->
   <footer>
-    <p><strong>Markinho's Veículos</strong> • Jacarezinho - PR</p>
-    <p>Revenda no particular — Não somos loja • WhatsApp: (43) 98488-1330</p>
-    <button class="admin-trigger" onclick="abrirAdmin()">🔒 Área Admin</button>
+    <strong>Markinho's Veículos – Revenda no Particular (Não somos loja)</strong><br />
+    Jacarezinho - PR • WhatsApp: (43) 98488-1330 • Não fazemos na promissória.<br />
+    <button type="button" class="admin-btn-open" onclick="abrirAdmin()">🔒 Área Admin</button>
   </footer>
 
-  <script>
-    const WHATSAPP_NUMERO = "5543984881330";
-    const SENHA_ADMIN = "markinhos2026";
-    const VERSAO_STORAGE = "markinhos_veiculos_v4";
+  <!-- Modal Galeria de Fotos -->
+  <div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-top">
+      <div>
+        <span id="lbTitle" class="lb-title"></span>
+        <span id="lbCounter" class="lb-counter"></span>
+      </div>
+      <button type="button" id="lbClose" class="lb-close" title="Fechar (ESC)">✕</button>
+    </div>
+    <div class="lb-stage">
+      <button type="button" id="lbPrev" class="lb-nav lb-prev" title="Anterior">‹</button>
+      <img id="lbMainImg" src="" alt="Foto do veículo" />
+      <button type="button" id="lbNext" class="lb-nav lb-next" title="Próxima">›</button>
+    </div>
+    <div id="lbThumbs" class="lb-thumbs"></div>
+  </div>
 
-    // SISTEMA DE BUSCA AUTOMÁTICA DE IMAGENS (SEM QUEBRAR QUANDO ALTERNA EXTENSÃO OU MAIÚSCULA)
-    function configurarBuscaImagem(imgEl, listaUrls, onAllFail) {
-      let idx = 0;
-      imgEl.onerror = function () {
-        idx++;
-        if (idx < listaUrls.length) {
-          imgEl.src = listaUrls[idx];
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      const WHATSAPP_NUM = "5543984881330";
+      const SENHA_ADMIN = "markinhos2026";
+      const STORAGE_KEY = "markinhos_vitrine_v5";
+
+      function seqFotos(capa, prefixo, qtd) {
+        const arr = capa ? [capa] : [];
+        for (let i = 1; i <= qtd; i++) {
+          arr.push(prefixo + " " + i + ".jpeg");
+        }
+        return arr;
+      }
+
+      const VEICULOS_ORIGINAIS = [
+        { id:"argo", vendido:false, d:1, t:"carro", n:"Fiat Argo Drive 1.0 Flex", g:"⭐ OPORTUNIDADE PARTICULAR – CARRO DO PROPRIETÁRIO", a:"2020", km:"A confirmar", imgs:["Argo 2020.jpeg"], galeria:seqFotos("Argo 2020.jpeg", "Argo", 15), p:"R$ 52.990,00", fipe:"", fin:1, tr:"🔄 Troco por veículo de menor valor com volta", pr:"", al:"", obs:"Veículo particular do proprietário, muito bem cuidado, 4 pneus novos e documentação 100% em dia.", it:["✅ Motor 1.0 Flex","✅ Direção hidráulica","✅ Ar-condicionado","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Central multimídia","✅ Sensor de ré","✅ 4 pneus novos","✅ Engate"] },
+        { id:"intruder", vendido:false, d:0, t:"moto", n:"Suzuki Intruder 125", g:"🏆 RELÍQUIA PARA QUEM GOSTA DE ORIGINALIDADE!", a:"2010", km:"46.000 km", imgs:["Suzuki Intruder 2010.jpeg"], galeria:seqFotos("Suzuki Intruder 2010.jpeg", "intruder", 10), p:"R$ 9.990,00", fipe:"", fin:0, tr:"", pr:"", al:"", obs:"💎 Apenas 46 mil km originais! Uma verdadeira relíquia para quem aprecia motos clássicas, com personalidade e estilo atemporal.", it:["✅ Motor 125cc Gasolina","✅ Partida elétrica","✅ Refrigeração a ar","✅ Carburador","✅ Freio dianteiro a disco","✅ Freio traseiro a tambor","✅ Transmissão por corrente","✅ Estilo Custom clássico"] },
+        { id:"gol", vendido:false, d:0, t:"carro", n:"Volkswagen Gol G6 1.0 Flex", g:"🔥 ECONÔMICO E ABAIXO DA TABELA FIPE!", a:"2013", km:"A confirmar", imgs:["Gol G6 2013.jpeg"], galeria:seqFotos("Gol G6 2013.jpeg", "g6", 10), p:"R$ 26.990,00", fipe:"Tabela FIPE: R$ 31.989,00", fin:1, tr:"", pr:"", al:"⚠️ Passagem por leilão de financeira (não consta no documento). ❌ Não possui ar-condicionado.", obs:"📄 Documento em dia. Ótima opção abaixo da FIPE para o dia a dia.", it:["✅ Motor 1.0 Flex","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Farol de milha","✅ Engate","✅ Som ambiente","❌ Sem ar-condicionado"] },
+        { id:"ecosport", vendido:false, d:0, t:"carro", n:"Ford EcoSport XL 1.6 Flex", g:"🔥 MAIS DE R$ 6 MIL ABAIXO DA TABELA FIPE!", a:"2010", km:"169.000 km", imgs:["Ecosport 2010.jpeg"], galeria:seqFotos("Ecosport 2010.jpeg", "EcoSport", 9), p:"R$ 27.500,00", fipe:"Tabela FIPE: R$ 33.896,00", fin:1, tr:"", pr:"", al:"⚠️ Consta passagem por leilão de frota.", obs:"Espaço, conforto e robustez por um preço especial!", it:["✅ Motor 1.6 Flex","✅ Direção hidráulica","✅ Ar-condicionado gelando","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Som ambiente","✅ Pneus bons"] },
+        { id:"biz", vendido:false, d:0, t:"moto", n:"Honda Biz 125", g:"🔴 MUITO CONSERVADA E PRONTA PARA RODAR!", a:"2012", km:"A confirmar", imgs:["Biz 2012.jpeg"], galeria:seqFotos("Biz 2012.jpeg", "Biz", 8), p:"R$ 10.500,00", fipe:"", fin:0, tr:"", pr:"", al:"", obs:"Moto econômica, prática e ideal para o dia a dia. Documentação OK.", it:["✅ Partida elétrica","✅ Pedal de partida","✅ Pneus novos","✅ Óleo recém-trocado","✅ Muito conservada","✅ Documentação OK"] },
+        { id:"uno12", vendido:false, d:0, t:"carro", n:"Fiat Uno Vivace 1.0 Fire Flex", g:"🚘 SIMPLES, ECONÔMICO E ABAIXO DA FIPE!", a:"2012", km:"A confirmar", imgs:["Uno 2012.jpeg"], galeria:seqFotos("Uno 2012.jpeg", "Uno 2012", 3), p:"R$ 22.990,00", fipe:"Tabela FIPE: R$ 25.000,00", fin:1, tr:"", pr:"", al:"", obs:"Carro básico, simples e muito econômico. Manutenção barata e peças fáceis de achar.", it:["✅ Motor 1.0 Fire Flex","✅ Câmbio manual","✅ Bagageiro de teto","✅ Engate","✅ Manutenção barata","✅ Econômico"] },
+        { id:"toro20", vendido:false, d:0, t:"carro", n:"Fiat Toro Freedom 1.8 AT6 Flex", g:"🚨 OPORTUNIDADE! ABAIXO DA TABELA FIPE!", a:"2020", km:"A confirmar", imgs:["Toro 2020.jpeg"], galeria:seqFotos("Toro 2020.jpeg", "Toro vermelha", 6), p:"R$ 84.990,00", fipe:"Tabela FIPE: R$ 86.979,00", fin:1, tr:"", pr:"", al:"", obs:"Cor vermelha, design moderno e imponente, 5 lugares, excelente estado.", it:["✅ Motor 1.8 Flex 16V","✅ Câmbio automático 6 marchas","✅ Direção elétrica","✅ Ar-condicionado","✅ Vidros elétricos","✅ 5 lugares"] },
+        { id:"weekend", vendido:false, d:0, t:"carro", n:"Fiat Palio Weekend Trekking 1.6 Flex", g:"🚙 ESPAÇOSA, CONFORTÁVEL E PRONTA PARA RODAR!", a:"2013", km:"A confirmar", imgs:["Palio Wekend 2013.jpeg"], galeria:seqFotos("Palio Wekend 2013.jpeg", "Weekend", 8), p:"R$ 35.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Cor cinza, 5 lugares, excelente espaço interno e porta-malas.", it:["✅ Motor 1.6 Flex 16V","✅ Câmbio manual","✅ Direção hidráulica","✅ Ar-condicionado","✅ Vidros elétricos","✅ Travas elétricas"] },
+        { id:"hb20", vendido:false, d:0, t:"carro", n:"Hyundai HB20S Comfort Plus 1.0 Turbo AT", g:"🚘 SEMINOVO COMPLETO E TECNOLÓGICO!", a:"2025", km:"A confirmar", imgs:["Hb20 2025.jpeg"], galeria:seqFotos("Hb20 2025.jpeg", "HB20", 8), p:"R$ 90.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Sedã completo com pacote de segurança e conforto de última geração.", it:["✅ Motor 1.0 Turbo Flex","✅ Câmbio automático","✅ Direção elétrica e Ar","✅ Multimídia + Câmera de ré","✅ 6 airbags + Controle tração","✅ Piloto automático","✅ Rodas de liga leve","✅ Assistente de rampa"] },
+        { id:"toro19", vendido:false, d:0, t:"carro", n:"Fiat Toro Volcano 2.0 Turbo Diesel 4x4 AT", g:"🔥 A MAIS PROCURADA – DIESEL FORTE E ECONÔMICA!", a:"2019", km:"A confirmar", imgs:["Toro 2019.jpeg"], galeria:seqFotos("Toro 2019.jpeg", "Toro", 13), p:"R$ 96.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Picape toda revisada, de procedência, sem detalhes. 170cv com tração 4x4.", it:["✅ Motor 2.0 Turbo Diesel 170cv","✅ Tração 4x4 + Câmbio AT","✅ Bancos em couro","✅ Ar-condicionado digital","✅ Multimídia + Câmera de ré","✅ Rodas aro 18 originais","✅ 4 pneus NOVOS","✅ Controles no volante"] },
+        { id:"spacefox", vendido:false, d:0, t:"carro", n:"Volkswagen SpaceFox 1.6 Trend", g:"🚘 REVISADA E COM PORTA-MALAS GIGANTE!", a:"2012", km:"54.000 km", imgs:["Space 2012.jpeg"], galeria:["Space 2012.jpeg"], p:"R$ 39.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Veículo revisado, apenas 54.000 km, pneus bons, ideal para família e viagens.", it:["✅ Motor 1.6 Flex","✅ Câmbio manual","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Pneus bons","✅ Porta-malas grande"] },
+        { id:"cg20", vendido:false, d:0, t:"moto", n:"Honda CG 160 Fan Flex", g:"🔥 PRONTA PARA RODAR – MANUTENÇÃO EM DIA!", a:"2020", km:"A confirmar", imgs:["CG 160 2020.jpeg"], galeria:seqFotos("CG 160 2020.jpeg", "CG 160", 8), p:"R$ 14.490,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Moto muito bonita e bem cuidada, documentação em dia.", it:["✅ Motor 160cc Flex","✅ Partida elétrica","✅ Freio a disco dianteiro","✅ Rodas de liga leve","✅ 2 pneus novos","✅ Lona de freio e óleo novos"] },
+        { id:"strada", vendido:false, d:0, t:"carro", n:"Fiat Strada Working Hard 1.4 Cabine Dupla", g:"🛣️ APENAS 54.000 KM RODADOS!", a:"2019", km:"54.000 km", imgs:["Strada 2019.jpeg", "Strada 2019.jpeg.jpeg", "Fiat Strada 2019.jpeg", "Strada.jpeg"], galeria:seqFotos("Strada 2019.jpeg", "Strada", 9), p:"R$ 74.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Baixa quilometragem, possui manual, chave reserva e documentação em dia.", it:["✅ Motor 1.4 Fire 8V Flex","✅ Cabine dupla + Manual","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros e travas elétricas","✅ Alarme","✅ Manual e chave reserva","✅ Pneus em ótimo estado"] },
+        { id:"palio", vendido:false, d:0, t:"carro", n:"Fiat Palio ELX 1.4 Flex", g:"🚘 TODO REVISADO – PEGAR E RODAR!", a:"2008", km:"A confirmar", imgs:["Palio 2008.jpeg"], galeria:seqFotos("Palio 2008.jpeg", "Palio", 18), p:"R$ 33.990,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Todo revisado, nada para fazer, 5 pneus novos.", it:["✅ Motor 1.4 Flex","✅ 5 pneus novos","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Central multimídia","✅ Câmera de ré","✅ Todo revisado"] },
+        { id:"mobi", vendido:false, d:0, t:"carro", n:"Fiat Mobi 1.0 Flex", g:"🚗 BAIXA QUILOMETRAGEM – SEM LEILÃO E SEM SINISTRO!", a:"2017", km:"A confirmar", imgs:["Mobi 2017.jpeg"], galeria:seqFotos("Mobi 2017.jpeg", "Mobi", 17), p:"R$ 41.990,00", fipe:"", fin:1, tr:"🔄 Troco por veículo de menor valor", pr:"", al:"", obs:"Baixa quilometragem, sem sinistro e sem passagem por leilão.", it:["✅ Motor 1.0 Flex","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Airbag duplo","✅ Pneus novos"] },
+        { id:"byd", vendido:false, d:0, t:"carro", n:"BYD Song Plus Premium 1.5 DM-i Híbrido Plug-in", g:"⚡ HÍBRIDO PLUG-IN COM APENAS 19.800 KM!", a:"2025/2026", km:"19.800 km", imgs:["Song Plus 2026.jpeg"], galeria:seqFotos("Song Plus 2026.jpeg", "BYD", 20), p:"R$ 239.000,00", fipe:"", fin:1, tr:"", pr:"", al:"", obs:"Autonomia combinada de até 1.150 km, 240 cv combinados, 0-100 km/h em 8,1s. Inspeção rigorosa.", it:["✅ Híbrido Plug-in 240 cv","✅ Câmbio E-CVT","✅ Teto solar panorâmico","✅ Couro elétrico ventilado","✅ Tela giratória 12,8 pol","✅ Pacote ADAS completo","✅ Ar digital dual zone","✅ Rodas 19 pol + Keyless"] },
+        { id:"fielder", vendido:false, d:0, t:"carro", n:"Toyota Corolla Fielder 1.8 XEi Automática", g:"🚘 COMPLETA, REVISADA E ABAIXO DA FIPE!", a:"2005", km:"A confirmar", imgs:["Fielder 2005.jpeg"], galeria:seqFotos("Fielder 2005.jpeg", "Fielder", 18), p:"R$ 33.900,00", fipe:"Abaixo da Tabela FIPE", fin:0, tr:"", pr:"", al:"🚨 Consta sinistro.", obs:"Veículo revisado, bancos de couro, automática e completa.", it:["✅ Motor 1.8 Flex","✅ Câmbio automático","✅ Ar-condicionado","✅ Direção hidráulica","✅ Bancos de couro","✅ Vidros, travas e alarme","✅ Rodas de liga + Milha","✅ Som original + Rabicho"] },
+        { id:"uno08", vendido:false, d:0, t:"carro", n:"Fiat Uno 1.0 Flex 4 Portas Completo", g:"🚘 COMPLETO, PNEUS ZERO E DOC 2026 PAGO!", a:"2008", km:"126.000 km", imgs:["Uno 2008.jpeg"], galeria:seqFotos("Uno 2008.jpeg", "uno", 16), p:"R$ 20.990,00", fipe:"", fin:1, tr:"🚫 Não pego troca", pr:"🔒 Valor fixo, não abaixo o valor", al:"⚠️ TRANSPARÊNCIA TOTAL: ❌ Veículo remarcado e ❌ Passagem por leilão (por isso está nesse preço, sem surpresa na vistoria).", obs:"4 portas completo, apenas 126.000 km e documento 2026 pago.", it:["✅ Motor 1.0 Flex","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Pneus zero","✅ 4 portas","✅ Doc 2026 pago"] },
+        { id:"escort", vendido:false, d:0, t:"carro", n:"Ford Escort L 1.6 CHT", g:"🏆 RELÍQUIA PARA COLECIONADORES – ÚNICO DONO!", a:"1988", km:"57.000 km", imgs:["Escort 88.jpeg"], galeria:seqFotos("Escort 88.jpeg", "Escort", 14), p:"R$ 29.990,00", fipe:"", fin:0, tr:"", pr:"", al:"", obs:"👤 Único dono! Apenas 57.000 km originais comprovados. Cápsula do tempo com originalidade preservada, IPVA pago e tudo funcionando.", it:["✅ Motor CHT 1.6 Álcool","✅ Câmbio manual 5 marchas","✅ Único dono","✅ 57.000 km originais","✅ Tudo funcionando","✅ Documentação em dia"] },
+        { id:"cg24", vendido:false, d:0, t:"moto", n:"Honda CG 160 Start", g:"✅ APENAS 4 MIL KM – ÚNICO DONO!", a:"2024", km:"4.000 km", imgs:["CG 160 2024.jpeg"], galeria:seqFotos("CG 160 2024.jpeg", "CG 2024", 5), p:"R$ 13.990,00", fipe:"", fin:1, tr:"", pr:"", al:"⚠️ Consta média monta (possui laudos do INMETRO).", obs:"Único dono, nota fiscal de fábrica, laudos do INMETRO, manual e chave reserva.", it:["✅ Apenas 4.000 km","✅ Único dono","✅ Laudos do INMETRO","✅ Nota fiscal de fábrica","✅ Pneus novos","✅ Manual e chave reserva"] },
+        { id:"montana", vendido:false, d:0, t:"carro", n:"Chevrolet Montana Sport 1.8 Flex (Preparada)", g:"🔥 PROJETO FORJADO COM FT450 – FORTE E BEM MONTADO!", a:"2005", km:"A confirmar", imgs:["Montana 2005.jpeg"], galeria:seqFotos("Montana 2005.jpeg", "Montana", 20), p:"R$ 44.990,00", fipe:"", fin:0, tr:"", pr:"", al:"", obs:"Pickup preparada com peças de qualidade, ronco encorpado e muito desempenho.", it:["✅ Motor 1.8 Flex + FT450","✅ Pistões AFP + Bielas Powertech","✅ Coletor 4x1 + Inox 2,5 pol","✅ Freio a disco 4 rodas (Astra SS)","✅ Ar-condicionado e Direção","✅ Iluminação 100% LED","✅ Rodas 17 pol Vectra Millennium","✅ Polia billet + Bobinas Onix"] }
+      ];
+
+      let veiculos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || VEICULOS_ORIGINAIS;
+      let currentFilter = "todos";
+      let lbPhotos = [];
+      let lbIndex = 0;
+
+      function salvarStorage() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(veiculos));
+        const box = document.getElementById("exportBox");
+        if (box) box.value = "const VEICULOS_ORIGINAIS = " + JSON.stringify(veiculos, null, 2) + ";";
+      }
+
+      const lightbox = document.getElementById("photoLightbox");
+      const lbMainImg = document.getElementById("lbMainImg");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbThumbs = document.getElementById("lbThumbs");
+
+      function updateLightbox() {
+        if (!lbPhotos.length) return;
+        lbMainImg.src = encodeURI(lbPhotos[lbIndex]);
+        lbCounter.textContent = (lbIndex + 1) + " / " + lbPhotos.length;
+        lbThumbs.querySelectorAll("img").forEach(function (t, idx) {
+          if (idx === lbIndex) {
+            t.classList.add("active");
+            t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          } else {
+            t.classList.remove("active");
+          }
+        });
+      }
+
+      window.openGallery = function (vehicleId) {
+        const v = veiculos.find(function (item) { return item.id === vehicleId; });
+        if (!v || !v.galeria || !v.galeria.length) return;
+        lbPhotos = v.galeria;
+        lbIndex = 0;
+        lbTitle.textContent = v.n + " (" + v.a + ")";
+        lbThumbs.innerHTML = lbPhotos.map(function (src, idx) {
+          return '<img src="' + encodeURI(src) + '" data-gidx="' + idx + '" alt="Foto ' + (idx + 1) + '" onerror="this.style.display=\'none\'" />';
+        }).join("");
+        lbThumbs.querySelectorAll("img").forEach(function (thumb) {
+          thumb.addEventListener("click", function () {
+            lbIndex = parseInt(thumb.getAttribute("data-gidx"), 10);
+            updateLightbox();
+          });
+        });
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        updateLightbox();
+      };
+
+      function closeGallery() {
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("lbClose").addEventListener("click", closeGallery);
+      document.getElementById("lbPrev").addEventListener("click", function () {
+        lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length;
+        updateLightbox();
+      });
+      document.getElementById("lbNext").addEventListener("click", function () {
+        lbIndex = (lbIndex + 1) % lbPhotos.length;
+        updateLightbox();
+      });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeGallery();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeGallery();
+        if (e.key === "ArrowLeft") { lbIndex = (lbIndex - 1 + lbPhotos.length) % lbPhotos.length; updateLightbox(); }
+        if (e.key === "ArrowRight") { lbIndex = (lbIndex + 1) % lbPhotos.length; updateLightbox(); }
+      });
+
+      window.tryNextImg = function (imgEl) {
+        const list = JSON.parse(imgEl.getAttribute("data-imgs") || "[]");
+        const idx = parseInt(imgEl.getAttribute("data-idx") || "0", 10) + 1;
+        if (idx < list.length) {
+          imgEl.setAttribute("data-idx", String(idx));
+          imgEl.src = encodeURI(list[idx]);
         } else {
           imgEl.onerror = null;
-          if (onAllFail) onAllFail();
+          imgEl.src = "https://placehold.co/600x400/1e293b/ffffff?text=" + encodeURIComponent(imgEl.alt);
         }
       };
-      imgEl.src = listaUrls[0];
-    }
 
-    function gerarCandidatosFoto(base, num) {
-      const bases = [base];
-      const cap = base.charAt(0).toUpperCase() + base.slice(1);
-      const low = base.toLowerCase();
-      if (!bases.includes(cap)) bases.push(cap);
-      if (!bases.includes(low)) bases.push(low);
+      function buildWpp(v) {
+        return "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent("Olá Markinho! Vi o anúncio do *" + v.n + " (" + v.a + ")* por *" + v.p + "* na vitrine e tenho interesse.");
+      }
 
-      const exts = ["jpeg", "jpg", "JPG", "JPEG", "png"];
-      const urls = [];
-      bases.forEach(b => {
-        const nomeArquivo = num ? `${b} ${num}` : b;
-        exts.forEach(ext => {
-          urls.push(encodeURI(`${nomeArquivo}.${ext}`));
+      function renderRules(v) {
+        let h = '<div class="rules-box">';
+        if (v.fin) h += '<div>💳 <strong>Financio!</strong> (' + (v.t === "carro" ? "carro até 20 anos" : "moto até 10 anos") + ')</div>';
+        h += '<div>💳 Passo cartão com juros da maquininha</div>';
+        if (v.tr) h += '<div><strong>' + v.tr + '</strong></div>';
+        if (v.pr) h += '<div><strong>' + v.pr + '</strong></div>';
+        h += '<div>❌ Não faço na promissória</div>';
+        h += '<div>📌 <strong>Revenda no particular – Não somos loja</strong></div>';
+        h += '<div>📍 Jacarezinho - PR • 📲 (43) 98488-1330</div></div>';
+        return h;
+      }
+
+      function renderFeatured(v) {
+        const c = document.getElementById("featuredContainer");
+        if (!v) { c.innerHTML = ""; return; }
+        const dataImgs = JSON.stringify(v.imgs).replace(/"/g, "&quot;");
+        const soldHtml = v.vendido ? '<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>' : '';
+        const btnHtml = v.vendido
+          ? '<span class="btn-wpp disabled">Veículo Vendido</span>'
+          : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">📲 Falar direto com o proprietário no WhatsApp</a>';
+        c.innerHTML = '<div class="featured-card"><div class="featured-img-box" onclick="openGallery(\'' + v.id + '\')" title="Clique na foto para ver todas as fotos">' + soldHtml + '<img src="' + encodeURI(v.imgs[0]) + '" data-imgs="' + dataImgs + '" data-idx="0" onerror="tryNextImg(this)" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.5rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.85rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
+      }
+
+      function renderCards() {
+        const term = document.getElementById("searchInput").value.toLowerCase().trim();
+        const grid = document.getElementById("vehiclesGrid");
+        const filtered = veiculos.filter(function (v) {
+          const ok = v.n.toLowerCase().indexOf(term) !== -1 || v.a.indexOf(term) !== -1 || v.p.toLowerCase().indexOf(term) !== -1 || v.obs.toLowerCase().indexOf(term) !== -1 || v.it.some(function (i) { return i.toLowerCase().indexOf(term) !== -1; });
+          if (!ok) return false;
+          if (currentFilter === "carro") return v.t === "carro";
+          if (currentFilter === "moto") return v.t === "moto";
+          if (currentFilter === "financia") return v.fin === 1;
+          if (currentFilter === "troca") return v.tr.indexOf("Troco") !== -1;
+          return true;
+        });
+
+        const feat = filtered.find(function (v) { return v.d === 1; });
+        const norm = filtered.filter(function (v) { return v.d === 0; });
+        renderFeatured(feat);
+
+        if (norm.length === 0 && !feat) {
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:30px;">Nenhum veículo encontrado.</p>';
+          return;
+        }
+
+        grid.innerHTML = norm.map(function (v) {
+          const dataImgs = JSON.stringify(v.imgs).replace(/"/g, "&quot;");
+          const soldHtml = v.vendido ? '<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>' : '';
+          const btnHtml = v.vendido
+            ? '<span class="btn-wpp disabled">Veículo Vendido</span>'
+            : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">📲 Chamar no WhatsApp</a>';
+          return '<article class="card"><div class="card-img-wrap" onclick="openGallery(\'' + v.id + '\')" title="Clique na foto para abrir a galeria">' + soldHtml + '<img src="' + encodeURI(v.imgs[0]) + '" data-imgs="' + dataImgs + '" data-idx="0" onerror="tryNextImg(this)" alt="' + v.n + '" /></div><div class="card-body"><div class="hook">' + v.g + '</div><h2 class="title">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ KM: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.al ? '<div class="alert-box">' + v.al + '</div>' : '') + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '<div class="price-row">' + (v.fipe ? '<div class="fipe">' + v.fipe + '</div>' : '') + '<div class="price">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></article>';
+        }).join("");
+      }
+
+      // Funções Admin
+      window.abrirAdmin = function () {
+        const s = prompt("Senha do administrador:");
+        if (s === SENHA_ADMIN) {
+          document.getElementById("adminPanel").classList.add("open");
+          renderAdminList();
+          salvarStorage();
+          document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+        } else if (s !== null) {
+          alert("Senha incorreta!");
+        }
+      };
+
+      window.fecharAdmin = function () {
+        document.getElementById("adminPanel").classList.remove("open");
+      };
+
+      window.adicionarVeiculo = function () {
+        const n = document.getElementById("admNome").value.trim();
+        const t = document.getElementById("admTipo").value;
+        const a = document.getElementById("admAno").value.trim() || "A confirmar";
+        const km = document.getElementById("admKm").value.trim() || "A confirmar";
+        const p = document.getElementById("admPreco").value.trim() || "A consultar";
+        const capa = document.getElementById("admCapa").value.trim();
+        const galBase = document.getElementById("admGalBase").value.trim();
+        const galQtd = parseInt(document.getElementById("admGalQtd").value, 10) || 0;
+        const g = document.getElementById("admHook").value.trim() || "🚘 OPORTUNIDADE PARTICULAR!";
+        const obs = document.getElementById("admObs").value.trim();
+
+        if (!n || !capa) {
+          alert("Informe o Modelo e o Arquivo da Arte de Capa.");
+          return;
+        }
+
+        veiculos.unshift({
+          id: "v-" + Date.now(),
+          vendido: false,
+          d: 0,
+          t: t,
+          n: n,
+          g: g,
+          a: a,
+          km: km,
+          imgs: [capa],
+          galeria: seqFotos(capa, galBase, galQtd),
+          p: p,
+          fipe: "",
+          fin: 1,
+          tr: "",
+          pr: "",
+          al: "",
+          obs: obs,
+          it: ["✅ Documentação em dia", "✅ Revisado", "✅ Particular"]
+        });
+
+        salvarStorage();
+        renderCards();
+        renderAdminList();
+        alert("Veículo cadastrado!");
+      };
+
+      window.toggleVendido = function (id) {
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+        v.vendido = !v.vendido;
+        salvarStorage();
+        renderCards();
+        renderAdminList();
+      };
+
+      window.excluirVeiculo = function (id) {
+        if (!confirm("Remover este veículo?")) return;
+        veiculos = veiculos.filter(function (item) { return item.id !== id; });
+        salvarStorage();
+        renderCards();
+        renderAdminList();
+      };
+
+      function renderAdminList() {
+        const el = document.getElementById("adminList");
+        el.innerHTML = veiculos.map(function (v) {
+          return '<div class="admin-row"><div><strong>' + v.n + ' (' + v.a + ')</strong> — ' + v.p + '</div><div style="display:flex;gap:6px;"><button type="button" class="btn-sold-toggle" style="background:' + (v.vendido ? '#16a34a' : '#dc2626') + '" onclick="toggleVendido(\'' + v.id + '\')">' + (v.vendido ? 'Marcar Disponível' : 'Marcar VENDIDO') + '</button><button type="button" class="btn-sold-toggle" style="background:#64748b;" onclick="excluirVeiculo(\'' + v.id + '\')">Excluir</button></div></div>';
+        }).join("");
+      }
+
+      window.copiarListaGit = function () {
+        const box = document.getElementById("exportBox");
+        box.select();
+        navigator.clipboard.writeText(box.value);
+        alert("Código copiado! Cole no lugar de 'const VEICULOS_ORIGINAIS = [...]' no Vitrine.html do GitHub.");
+      };
+
+      window.resetarLista = function () {
+        if (!confirm("Restaurar os 21 veículos originais?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        veiculos = JSON.parse(JSON.stringify(VEICULOS_ORIGINAIS));
+        renderCards();
+        renderAdminList();
+      };
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderCards();
         });
       });
-      return urls;
-    }
 
-    // CONFIGURA LOGO 1 E BANNER LOGO 2 COM FALLBACK LIMPO
-    configurarBuscaImagem(
-      document.getElementById("headerLogoImg"),
-      ["logo%201.jpeg", "logo%201.jpg", "logo1.jpeg", "logo1.jpg", "Logo%201.jpeg", "Logo%201.jpg"],
-      function () {
-        document.getElementById("logoWrap").innerHTML = "MV";
-      }
-    );
-
-    configurarBuscaImagem(
-      document.getElementById("heroBannerImg"),
-      ["logo%202.jpeg", "logo%202.jpg", "logo2.jpeg", "logo2.jpg", "Logo%202.jpeg", "Logo%202.jpg"],
-      function () {
-        document.getElementById("heroBannerCard").innerHTML = `
-          <div class="hero-fallback">
-            <h2>MARKINHO'S VEÍCULOS</h2>
-            <span>REVENDA NO PARTICULAR • NÃO SOMOS LOJA</span>
-          </div>`;
-      }
-    );
-
-    const VEICULOS_INICIAIS = [
-      {
-        id: "corsa-2002",
-        titulo: "Chevrolet Corsa Hatch 1.0 Completo",
-        categoria: "carro",
-        ano: "2002",
-        km: "A consultar",
-        preco: "R$ 15.990,00",
-        baseFoto: "Corsa",
-        qtdFotos: 13,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 CHEVROLET CORSA HATCH 2002 – COMPLETO\n\nVeículo completo, motor 1.0, ótimo para quem procura economia, conforto e praticidade!\n\n✅ Motor 1.0\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros elétricos\n✅ Travas elétricos\n✅ Alarme\n✅ Som ambiente\n✅ Documentação em dia\n\n📍 Jacarezinho - PR\n• Revenda no particular, não somos loja!\n• Não aceito trocas • Não abaixo o valor • Não faço na promissória."
-      },
-      {
-        id: "argo-drive-2020",
-        titulo: "Fiat Argo Drive 1.0 Flex",
-        categoria: "carro",
-        ano: "2020",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Argo",
-        capaEspecial: "Argo 2020",
-        qtdFotos: 15,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 FIAT ARGO DRIVE 1.0 FLEX (2020) – COMPLETO E ECONÔMICO!\n\n✅ Motor 1.0 Flex\n✅ Ar-condicionado\n✅ Direção elétrica\n✅ Vidros e travas elétricas\n✅ Alarme\n✅ 4 Pneus novos\n✅ Multimídia\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "byd-dolphin",
-        titulo: "BYD Dolphin GS 100% Elétrico",
-        categoria: "carro",
-        ano: "2024",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "BYD",
-        qtdFotos: 20,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "⚡ BYD DOLPHIN GS – 100% ELÉTRICO\n\nTecnologia de ponta, altíssima economia e conforto superior.\n\n✅ Câmbio automático\n✅ Multimídia giratória com câmera 360°\n✅ Ar-condicionado digital\n✅ Chave presencial e partida por botão\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "toro-volcano-2019",
-        titulo: "Fiat Toro Volcano 2.0 Turbo Diesel 4x4 AT",
-        categoria: "utilitario",
-        ano: "2019",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Toro",
-        qtdFotos: 13,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🛻 FIAT TORO VOLCANO 2.0 TURBO DIESEL 4x4 (2019)\n\n✅ Motor 2.0 Turbo Diesel\n✅ Câmbio Automático\n✅ Tração 4x4\n✅ Completa de tudo, interior impecável\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "toro-freedom-2020",
-        titulo: "Fiat Toro Freedom 1.8 Flex AT (Vermelha)",
-        categoria: "utilitario",
-        ano: "2020",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Toro vermelha",
-        qtdFotos: 6,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🛻 FIAT TORO FREEDOM 1.8 FLEX AUTOMÁTICA (2020)\n\n✅ Motor 1.8 Flex\n✅ Câmbio Automático\n✅ Ar-condicionado digital dual zone\n✅ Direção elétrica, vidros e travas\n✅ Capota marítima e protetor de caçamba\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "strada-working-2019",
-        titulo: "Fiat Strada Working Hard 1.4 Cabine Dupla",
-        categoria: "utilitario",
-        ano: "2019",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Strada",
-        qtdFotos: 9,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🛻 FIAT STRADA WORKING HARD 1.4 CABINE DUPLA (2019)\n\n✅ Motor 1.4 Fire Flex\n✅ Cabine Dupla\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "montana",
-        titulo: "Chevrolet Montana 1.4 Econoflex",
-        categoria: "utilitario",
-        ano: "A consultar",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Montana",
-        qtdFotos: 20,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🛻 CHEVROLET MONTANA 1.4 ECONOFLEX\n\nÓtima opção para trabalho e dia a dia.\n\n✅ Motor 1.4 Econoflex\n✅ Caçamba espaçosa\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "hb20s-turbo",
-        titulo: "Hyundai HB20S Comfort Plus 1.0 Turbo AT",
-        categoria: "carro",
-        ano: "A consultar",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "HB20",
-        qtdFotos: 8,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 HYUNDAI HB20S COMFORT PLUS 1.0 TURBO AUTOMÁTICO\n\n✅ Motor 1.0 Turbo\n✅ Câmbio Automático\n✅ Ar-condicionado, direção hidráulica\n✅ Vidros e travas elétricas nas 4 portas\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "fielder-xei",
-        titulo: "Toyota Corolla Fielder XEi 1.8",
-        categoria: "carro",
-        ano: "A consultar",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Fielder",
-        qtdFotos: 18,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 TOYOTA COROLLA FIELDER XEi 1.8\n\nConforto, espaço e mecânica Toyota reconhecida.\n\n✅ Motor 1.8\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Trio elétrico\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "gol-g6-2013",
-        titulo: "Volkswagen Gol G6 1.0 Flex",
-        categoria: "carro",
-        ano: "2013",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "g6",
-        qtdFotos: 10,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 VOLKSWAGEN GOL G6 1.0 FLEX (2013)\n\n✅ Motor 1.0 Flex\n✅ Alarme e trava elétrica\n✅ Vidro elétrico\n✅ Farol de milha e engate\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "ecosport-xl-2010",
-        titulo: "Ford EcoSport XL 1.6 Flex",
-        categoria: "carro",
-        ano: "2010",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "EcoSport",
-        qtdFotos: 9,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚙 FORD ECOSPORT XL 1.6 FLEX (2010)\n\nRobustez, espaço e versatilidade!\n\n✅ Motor 1.6 Flex\n✅ Direção hidráulica\n✅ Ar-condicionado gelando\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "mobi-2017",
-        titulo: "Fiat Mobi 1.0 Flex",
-        categoria: "carro",
-        ano: "2017",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Mobi",
-        qtdFotos: 17,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 FIAT MOBI 1.0 FLEX (2017)\n\nCompacto, ágil e muito econômico para o dia a dia.\n\n✅ Motor 1.0 Flex\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "palio-elx-2008",
-        titulo: "Fiat Palio ELX 1.4 Flex",
-        categoria: "carro",
-        ano: "2008",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Palio",
-        qtdFotos: 18,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 FIAT PALIO ELX 1.4 FLEX (2008)\n\n✅ Motor 1.4 Fire Flex\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "weekend-trekking",
-        titulo: "Fiat Palio Weekend Trekking 1.6",
-        categoria: "carro",
-        ano: "A consultar",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Weekend",
-        qtdFotos: 8,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 FIAT PALIO WEEKEND TREKKING 1.6\n\n✅ Motor 1.6 16V\n✅ Suspensão elevada Trekking\n✅ Ar-condicionado e direção hidráulica\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "uno-mille-2013",
-        titulo: "Fiat Uno Mille 1.0 Fire Flex",
-        categoria: "carro",
-        ano: "2013",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "uno",
-        qtdFotos: 16,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 FIAT UNO MILLE 1.0 FLEX (2013)\n\nEconomia e manutenção barata.\n\n✅ Motor 1.0 Fire Flex\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "uno-vivace-2012",
-        titulo: "Fiat Uno Vivace 1.0 Flex",
-        categoria: "carro",
-        ano: "2012",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Uno 2012",
-        qtdFotos: 3,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 FIAT UNO VIVACE 1.0 FLEX (2012)\n\n✅ Motor 1.0 Flex\n✅ Ótimo estado de conservação\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "escort",
-        titulo: "Ford Escort",
-        categoria: "carro",
-        ano: "A consultar",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Escort",
-        qtdFotos: 14,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🚗 FORD ESCORT\n\n✅ Ótimo custo-benefício\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "cg-160-start-2024",
-        titulo: "Honda CG 160 Start",
-        categoria: "moto",
-        ano: "2024",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "CG 2024",
-        qtdFotos: 5,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🏍️ HONDA CG 160 START (2024)\n\n✅ Partida elétrica\n✅ Freios CBS\n✅ Seminovíssima, documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "cg-160-fan-2020",
-        titulo: "Honda CG 160 Fan Flex",
-        categoria: "moto",
-        ano: "2020",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "CG 160",
-        qtdFotos: 8,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🏍️ HONDA CG 160 FAN FLEX (2020)\n\n✅ Motor 160cc Flex\n✅ Partida elétrica\n✅ Rodas de liga leve e freio a disco\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "biz-125",
-        titulo: "Honda Biz 125",
-        categoria: "moto",
-        ano: "A consultar",
-        km: "A consultar",
-        preco: "A consultar",
-        baseFoto: "Biz",
-        qtdFotos: 8,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🏍️ HONDA BIZ 125\n\nPraticidade e economia para o dia a dia.\n\n✅ Câmbio semiautomático\n✅ Porta-objetos sob o banco\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
-      },
-      {
-        id: "intruder-125-2010",
-        titulo: "Suzuki Intruder 125",
-        categoria: "moto",
-        ano: "2010",
-        km: "46.000 km",
-        preco: "A consultar",
-        baseFoto: "intruder",
-        qtdFotos: 10,
-        ext: "jpeg",
-        vendido: false,
-        descricao: "🏍️ SUZUKI INTRUDER 125 (2009/2010)\n\nRelíquia! Apenas 46 mil km originais.\n\n✅ Partida elétrica\n✅ Freio a disco dianteiro\n✅ Excelente conservação\n\n📍 Jacarezinho - PR • Revenda no particular."
-      }
-    ];
-
-    let veiculos = JSON.parse(localStorage.getItem(VERSAO_STORAGE)) || VEICULOS_INICIAIS;
-    let filtroAtual = "todos";
-    let buscaAtual = "";
-    let modalVeiculoAtual = null;
-    let modalFotoIndex = 0;
-
-    function salvarLocal() {
-      localStorage.setItem(VERSAO_STORAGE, JSON.stringify(veiculos));
-      atualizarTextareaExport();
-    }
-
-    function gerarListaCandidatosVeiculo(v) {
-      const lista = [];
-      for (let i = 1; i <= v.qtdFotos; i++) {
-        if (i === 1 && v.capaEspecial) {
-          lista.push(gerarCandidatosFoto(v.capaEspecial, null));
-        } else {
-          lista.push(gerarCandidatosFoto(v.baseFoto, i));
-        }
-      }
-      return lista;
-    }
-
-    function renderizarVitrine() {
-      const grid = document.getElementById("vehiclesGrid");
-      grid.innerHTML = "";
-
-      const filtrados = veiculos.filter(v => {
-        const matchCat = filtroAtual === "todos" || v.categoria === filtroAtual;
-        const termo = buscaAtual.toLowerCase();
-        const matchBusca =
-          v.titulo.toLowerCase().includes(termo) ||
-          v.ano.toLowerCase().includes(termo) ||
-          v.descricao.toLowerCase().includes(termo);
-        return matchCat && matchBusca;
-      });
-
-      if (filtrados.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:40px 0;">Nenhum veículo encontrado com esse filtro.</p>`;
-        return;
-      }
-
-      filtrados.forEach(v => {
-        const candidatosCapa = v.capaEspecial
-          ? gerarCandidatosFoto(v.capaEspecial, null)
-          : gerarCandidatosFoto(v.baseFoto, 1);
-
-        const msgWhats = encodeURIComponent(`Olá! Vi o anúncio do *${v.titulo}* na vitrine da Markinho's Veículos e tenho interesse.`);
-        const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${msgWhats}`;
-
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-image-wrapper" onclick="abrirModal('${v.id}')" title="Clique na foto para abrir a galeria">
-            <img alt="${v.titulo}" loading="lazy" />
-            ${v.vendido ? `<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>` : ""}
-          </div>
-          <div class="card-body">
-            <div>
-              <h3 class="card-title">${v.titulo}</h3>
-              <div class="card-meta">Ano: ${v.ano} • KM: ${v.km} • ${v.qtdFotos} fotos</div>
-            </div>
-            <div>
-              <div class="card-price">${v.vendido ? "VENDIDO" : v.preco}</div>
-              ${
-                v.vendido
-                  ? `<span class="btn-whatsapp-full btn-disabled">Indisponível</span>`
-                  : `<a href="${linkWhats}" target="_blank" class="btn-whatsapp-full">📲 Chamar no WhatsApp</a>`
-              }
-            </div>
-          </div>
-        `;
-        const imgEl = card.querySelector(".card-image-wrapper img");
-        configurarBuscaImagem(imgEl, candidatosCapa);
-        grid.appendChild(card);
-      });
-    }
-
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        filtroAtual = btn.dataset.filter;
-        renderizarVitrine();
-      });
+      document.getElementById("searchInput").addEventListener("input", renderCards);
+      renderCards();
     });
-
-    document.getElementById("searchInput").addEventListener("input", e => {
-      buscaAtual = e.target.value;
-      renderizarVitrine();
-    });
-
-    function abrirModal(id) {
-      const v = veiculos.find(item => item.id === id);
-      if (!v) return;
-
-      modalVeiculoAtual = v;
-      modalFotoIndex = 0;
-
-      document.getElementById("modalTitle").textContent = v.titulo;
-      document.getElementById("modalPrice").textContent = v.vendido ? "VEÍCULO VENDIDO" : v.preco;
-      document.getElementById("modalDesc").textContent = v.descricao;
-
-      const whatsBtn = document.getElementById("modalWhatsBtn");
-      if (v.vendido) {
-        whatsBtn.style.display = "none";
-      } else {
-        whatsBtn.style.display = "block";
-        const msg = encodeURIComponent(`Olá! Tenho interesse no *${v.titulo}* (${v.preco}) anunciado na vitrine.`);
-        whatsBtn.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`;
-      }
-
-      const thumbsContainer = document.getElementById("galleryThumbs");
-      thumbsContainer.innerHTML = "";
-      const listasFotos = gerarListaCandidatosVeiculo(v);
-
-      listasFotos.forEach((cands, idx) => {
-        const thumb = document.createElement("img");
-        configurarBuscaImagem(thumb, cands);
-        thumb.onclick = () => selecionarFoto(idx);
-        thumbsContainer.appendChild(thumb);
-      });
-
-      selecionarFoto(0);
-      document.getElementById("vehicleModal").classList.add("open");
-    }
-
-    function selecionarFoto(idx) {
-      if (!modalVeiculoAtual) return;
-      const listasFotos = gerarListaCandidatosVeiculo(modalVeiculoAtual);
-      if (idx < 0) idx = listasFotos.length - 1;
-      if (idx >= listasFotos.length) idx = 0;
-      modalFotoIndex = idx;
-
-      const mainImg = document.getElementById("modalMainImg");
-      configurarBuscaImagem(mainImg, listasFotos[idx]);
-
-      document.getElementById("galleryCounter").textContent = `${idx + 1} / ${listasFotos.length}`;
-
-      const thumbs = document.querySelectorAll("#galleryThumbs img");
-      thumbs.forEach((t, i) => t.classList.toggle("active", i === idx));
-    }
-
-    function mudarFoto(delta) {
-      selecionarFoto(modalFotoIndex + delta);
-    }
-
-    function fecharModal() {
-      document.getElementById("vehicleModal").classList.remove("open");
-    }
-
-    document.getElementById("vehicleModal").addEventListener("click", e => {
-      if (e.target.id === "vehicleModal") fecharModal();
-    });
-
-    function abrirAdmin() {
-      const senha = prompt("Digite a senha de administrador:");
-      if (senha === SENHA_ADMIN) {
-        document.getElementById("adminPanel").classList.add("open");
-        renderizarListaAdmin();
-        atualizarTextareaExport();
-        document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
-      } else if (senha !== null) {
-        alert("Senha incorreta!");
-      }
-    }
-
-    function fecharAdmin() {
-      document.getElementById("adminPanel").classList.remove("open");
-    }
-
-    function adicionarVeiculoAdmin() {
-      const titulo = document.getElementById("admTitulo").value.trim();
-      const categoria = document.getElementById("admCategoria").value;
-      const ano = document.getElementById("admAno").value.trim() || "A consultar";
-      const km = document.getElementById("admKm").value.trim() || "A consultar";
-      const preco = document.getElementById("admPreco").value.trim() || "A consultar";
-      const baseFoto = document.getElementById("admBaseFoto").value.trim();
-      const qtdFotos = parseInt(document.getElementById("admQtdFotos").value, 10) || 1;
-      const ext = document.getElementById("admExt").value;
-      const descricao = document.getElementById("admDesc").value.trim() || "Entre em contato pelo WhatsApp para mais detalhes.";
-
-      if (!titulo || !baseFoto) {
-        alert("Preencha pelo menos o Título do Veículo e o Nome Base das Fotos.");
-        return;
-      }
-
-      const novo = {
-        id: "veic-" + Date.now(),
-        titulo,
-        categoria,
-        ano,
-        km,
-        preco,
-        baseFoto,
-        qtdFotos,
-        ext,
-        vendido: false,
-        descricao
-      };
-
-      veiculos.unshift(novo);
-      salvarLocal();
-      renderizarVitrine();
-      renderizarListaAdmin();
-
-      document.getElementById("admTitulo").value = "";
-      document.getElementById("admAno").value = "";
-      document.getElementById("admKm").value = "";
-      document.getElementById("admPreco").value = "";
-      document.getElementById("admBaseFoto").value = "";
-      document.getElementById("admDesc").value = "";
-
-      alert("Veículo adicionado na vitrine! Não esqueça de subir as fotos no GitHub com o nome base informado.");
-    }
-
-    function alternarVendido(id) {
-      const v = veiculos.find(item => item.id === id);
-      if (!v) return;
-      v.vendido = !v.vendido;
-      salvarLocal();
-      renderizarVitrine();
-      renderizarListaAdmin();
-    }
-
-    function removerVeiculo(id) {
-      if (!confirm("Tem certeza que deseja remover este veículo da lista?")) return;
-      veiculos = veiculos.filter(item => item.id !== id);
-      salvarLocal();
-      renderizarVitrine();
-      renderizarListaAdmin();
-    }
-
-    function renderizarListaAdmin() {
-      const list = document.getElementById("adminVehicleList");
-      list.innerHTML = "";
-
-      veiculos.forEach(v => {
-        const item = document.createElement("div");
-        item.className = "admin-item";
-        item.innerHTML = `
-          <div>
-            <strong>${v.titulo}</strong> <span style="color:#64748b;font-size:0.85rem;">(${v.baseFoto} 1..${v.qtdFotos}.${v.ext})</span>
-            <div style="font-size:0.82rem;color:${v.vendido ? '#dc2626' : '#16a34a'};font-weight:700;">
-              Status: ${v.vendido ? 'VENDIDO (Faixa ativa na arte)' : 'DISPONÍVEL'}
-            </div>
-          </div>
-          <div class="admin-item-actions">
-            <button class="btn-toggle-sold ${v.vendido ? 'btn-mark-avail' : 'btn-mark-sold'}" onclick="alternarVendido('${v.id}')">
-              ${v.vendido ? 'Marcar como Disponível' : 'Marcar como VENDIDO'}
-            </button>
-            <button class="btn-delete-item" onclick="removerVeiculo('${v.id}')">Excluir</button>
-          </div>
-        `;
-        list.appendChild(item);
-      });
-    }
-
-    function atualizarTextareaExport() {
-      const el = document.getElementById("exportTextarea");
-      if (el) {
-        el.value = `const VEICULOS_INICIAIS = ${JSON.stringify(veiculos, null, 2)};`;
-      }
-    }
-
-    function copiarCodigoAtualizado() {
-      const el = document.getElementById("exportTextarea");
-      el.select();
-      navigator.clipboard.writeText(el.value);
-      alert("Código copiado! Agora cole no lugar de 'const VEICULOS_INICIAIS = [...]' no seu Vitrine.html no GitHub.");
-    }
-
-    function resetarPadrao() {
-      if (!confirm("Isso vai restaurar a lista original definida no código HTML. Continuar?")) return;
-      localStorage.removeItem(VERSAO_STORAGE);
-      veiculos = [...VEICULOS_INICIAIS];
-      renderizarVitrine();
-      renderizarListaAdmin();
-      atualizarTextareaExport();
-    }
-
-    renderizarVitrine();
   </script>
 </body>
 </html>
