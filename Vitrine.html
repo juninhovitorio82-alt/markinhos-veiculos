@@ -771,30 +771,48 @@
       <h2>⚙️ Painel Administrativo — Estoque</h2>
       <button type="button" class="admin-btn" style="background:#64748b;" onclick="fecharAdmin()">Fechar</button>
     </div>
-    <h3 style="margin-top:14px;font-size:1rem;">➕ Cadastrar Novo Veículo</h3>
+    <div style="margin-top:14px;padding:14px;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <strong style="color:#15803d;">🚀 Publicação Automática no Site (GitHub)</strong>
+          <p style="font-size:0.8rem;color:#334155;margin-top:2px;">Cole seu Token do GitHub uma única vez. Depois, basta clicar em <strong>Publicar no Site</strong> sempre que alterar algo.</p>
+        </div>
+        <button type="button" id="btnPublicarGit" class="admin-btn" style="background:#16a34a;font-size:0.92rem;padding:11px 18px;" onclick="publicarNoGitHub()">🚀 Publicar Alterações no Site</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;">
+        <input type="password" id="ghTokenInput" placeholder="Cole aqui seu Token do GitHub (ghp_... ou github_pat_...)" style="flex:1;min-width:240px;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:0.85rem;" />
+        <button type="button" class="admin-btn" style="background:#0284c7;" onclick="salvarTokenGit()">💾 Salvar Token</button>
+      </div>
+      <div id="ghStatusMsg" style="font-size:0.82rem;font-weight:700;margin-top:8px;color:#0f172a;"></div>
+    </div>
+
+    <h3 style="margin-top:18px;font-size:1rem;">➕ Cadastrar Novo Veículo</h3>
     <div class="admin-grid">
       <input type="text" id="admNome" placeholder="Modelo (Ex: Honda Civic LXR 2.0)" />
       <select id="admTipo"><option value="carro">Carro</option><option value="moto">Moto</option></select>
       <input type="text" id="admAno" placeholder="Ano (Ex: 2015)" />
       <input type="text" id="admKm" placeholder="KM (Ex: A confirmar)" />
       <input type="text" id="admPreco" placeholder="Preço (Ex: R$ 58.990,00)" />
-      <input type="text" id="admCapa" placeholder="Arquivo da Arte de Capa (Ex: Civic 2015.jpeg)" />
-      <input type="text" id="admGalBase" placeholder="Prefixo das fotos extras (Ex: Civic)" />
-      <input type="number" id="admGalQtd" placeholder="Qtd fotos extras (Ex: 10)" min="0" max="40" />
       <input type="text" id="admHook" placeholder="Frase destaque (Ex: 🔥 COMPLETO E ECONÔMICO!)" />
       <input type="text" id="admObs" placeholder="Observação do veículo" />
     </div>
-    <button type="button" class="admin-btn" onclick="adicionarVeiculo()">Salvar Novo Veículo</button>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0;">
+      <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:10px;">
+        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">📸 Foto de Capa (Principal):</label>
+        <input type="file" id="admFileCapa" accept="image/*" style="font-size:0.82rem;width:100%;" />
+      </div>
+      <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:10px;">
+        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">🖼️ Fotos Extras da Galeria (selecione várias):</label>
+        <input type="file" id="admFileExtras" accept="image/*" multiple style="font-size:0.82rem;width:100%;" />
+      </div>
+    </div>
+    <button type="button" id="btnAddVeiculo" class="admin-btn" onclick="adicionarVeiculo()">Salvar Novo Veículo (e Enviar Fotos)</button>
 
     <h3 style="margin-top:20px;font-size:1rem;">📋 Marcar Vendido / Disponível</h3>
     <div id="adminList" class="admin-list"></div>
 
-    <div style="margin-top:20px;padding:12px;background:#f0f9ff;border:1px dashed #0ea5e9;border-radius:12px;">
-      <strong>📤 Salvar alterações permanentes no GitHub:</strong>
-      <p style="font-size:0.82rem;color:#475569;margin:4px 0 8px;">Clique abaixo para copiar a lista atualizada e colar no lugar de <code>const VEICULOS_ORIGINAIS = [...]</code> no seu <code>Vitrine.html</code>.</p>
-      <button type="button" class="admin-btn" onclick="copiarListaGit()">📋 Copiar Código Atualizado</button>
+    <div style="margin-top:20px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
       <button type="button" class="admin-btn" style="background:#64748b;" onclick="resetarLista()">Restaurar Padrão</button>
-      <textarea id="exportBox" readonly style="width:100%;height:110px;margin-top:8px;font-family:monospace;font-size:0.78rem;padding:8px;border-radius:8px;border:1px solid #cbd5e1;"></textarea>
     </div>
   </section>
 
@@ -1074,11 +1092,130 @@
       let featTimer = null;
       let featPaused = false;
 
+      const GH_OWNER = "juninhovitorio82-alt";
+      const GH_REPO = "markinhos-veiculos";
+      const GH_FILE = "Vitrine.html";
+      const GH_BRANCH = "main";
+      const TOKEN_KEY = "markinhos_gh_token";
+
       function salvarStorage() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(veiculos));
-        const box = document.getElementById("exportBox");
-        if (box) box.value = "const VEICULOS_ORIGINAIS = " + JSON.stringify(veiculos, null, 2) + ";";
       }
+
+      function setGhStatus(msg, isError) {
+        const el = document.getElementById("ghStatusMsg");
+        if (!el) return;
+        el.style.color = isError ? "#dc2626" : "#15803d";
+        el.textContent = msg;
+      }
+
+      window.salvarTokenGit = function () {
+        const val = (document.getElementById("ghTokenInput").value || "").trim();
+        if (!val) {
+          alert("Cole o Token do GitHub antes de salvar.");
+          return;
+        }
+        localStorage.setItem(TOKEN_KEY, val);
+        setGhStatus("✅ Token salvo neste navegador! Agora você pode publicar direto no site.", false);
+      };
+
+      function fileToBase64(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () {
+            const res = String(reader.result || "");
+            resolve(res.split(",")[1] || "");
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(b64) {
+        const bin = atob(b64.replace(/\n/g, ""));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      async function ghUploadFile(token, filePath, base64Content, commitMsg) {
+        const apiUrl = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + encodeURIComponent(filePath);
+        let sha = null;
+        const checkResp = await fetch(apiUrl + "?ref=" + GH_BRANCH, {
+          headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+        });
+        if (checkResp.ok) {
+          const info = await checkResp.json();
+          sha = info.sha;
+        }
+        const body = { message: commitMsg, content: base64Content, branch: GH_BRANCH };
+        if (sha) body.sha = sha;
+        const putResp = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+        if (!putResp.ok) {
+          const errData = await putResp.json().catch(function () { return {}; });
+          throw new Error(errData.message || ("Erro HTTP " + putResp.status));
+        }
+      }
+
+      window.publicarNoGitHub = async function () {
+        const token = (localStorage.getItem(TOKEN_KEY) || document.getElementById("ghTokenInput").value || "").trim();
+        if (!token) {
+          alert("Cole e salve seu Token do GitHub primeiro!");
+          return;
+        }
+        const btn = document.getElementById("btnPublicarGit");
+        if (btn) btn.disabled = true;
+        setGhStatus("⏳ Conectando ao GitHub e atualizando o site...", false);
+
+        try {
+          const apiUrl = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + GH_FILE;
+          const getResp = await fetch(apiUrl + "?ref=" + GH_BRANCH, {
+            headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+          });
+          if (!getResp.ok) {
+            throw new Error("Não foi possível ler " + GH_FILE + " no GitHub (verifique se o Token tem permissão Contents: Read & Write).");
+          }
+          const fileData = await getResp.json();
+          let currentHtml = base64ToUtf8(fileData.content);
+
+          const startTag = "const VEICULOS_ORIGINAIS = [";
+          const endTag = "\n      ];";
+          const sIdx = currentHtml.indexOf(startTag);
+          const eIdx = currentHtml.indexOf(endTag, sIdx);
+          if (sIdx === -1 || eIdx === -1) {
+            throw new Error("Bloco VEICULOS_ORIGINAIS não encontrado no Vitrine.html do GitHub.");
+          }
+
+          const novoBloco = "const VEICULOS_ORIGINAIS = " + JSON.stringify(veiculos, null, 2) + ";";
+          const updatedHtml = currentHtml.slice(0, sIdx) + novoBloco + currentHtml.slice(eIdx + endTag.length);
+
+          await ghUploadFile(token, GH_FILE, utf8ToBase64(updatedHtml), "Atualiza vitrine pelo Painel Admin");
+          setGhStatus("🎉 Publicado com sucesso! Em ~40 segundos todos os clientes já verão as alterações no site.", false);
+        } catch (err) {
+          setGhStatus("❌ Falha ao publicar: " + err.message, true);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      };
 
       const lightbox = document.getElementById("photoLightbox");
       const lbMainImg = document.getElementById("lbMainImg");
@@ -1408,6 +1545,12 @@
         if (s === null) return;
         if (u.trim() === USUARIO_ADMIN && s === SENHA_ADMIN) {
           document.getElementById("adminPanel").classList.add("open");
+          const savedTok = localStorage.getItem(TOKEN_KEY) || "";
+          const tokInput = document.getElementById("ghTokenInput");
+          if (tokInput && savedTok) {
+            tokInput.value = savedTok;
+            setGhStatus("✅ Token conectado. Pronto para publicar alterações no site!", false);
+          }
           renderAdminList();
           salvarStorage();
           document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
@@ -1433,48 +1576,82 @@
         document.getElementById("adminPanel").classList.remove("open");
       };
 
-      window.adicionarVeiculo = function () {
+      window.adicionarVeiculo = async function () {
         const n = document.getElementById("admNome").value.trim();
         const t = document.getElementById("admTipo").value;
         const a = document.getElementById("admAno").value.trim() || "A confirmar";
         const km = document.getElementById("admKm").value.trim() || "A confirmar";
         const p = document.getElementById("admPreco").value.trim() || "A consultar";
-        const capa = document.getElementById("admCapa").value.trim();
-        const galBase = document.getElementById("admGalBase").value.trim();
-        const galQtd = parseInt(document.getElementById("admGalQtd").value, 10) || 0;
         const g = document.getElementById("admHook").value.trim() || "🚘 OPORTUNIDADE PARTICULAR!";
         const obs = document.getElementById("admObs").value.trim();
+        const fileCapa = document.getElementById("admFileCapa").files[0];
+        const filesExtras = Array.from(document.getElementById("admFileExtras").files || []);
 
-        if (!n || !capa) {
-          alert("Informe o Modelo e o Arquivo da Arte de Capa.");
+        if (!n || !fileCapa) {
+          alert("Informe o Modelo e selecione a Foto de Capa.");
           return;
         }
 
-        veiculos.unshift({
-          id: "v-" + Date.now(),
-          vendido: false,
-          d: 0,
-          t: t,
-          n: n,
-          g: g,
-          a: a,
-          km: km,
-          imgs: [capa],
-          galeria: seq(capa, galBase || capa.replace(/\.[^.]+$/, ""), galQtd),
-          p: p,
-          fipe: "",
-          fin: 1,
-          tr: "",
-          pr: "",
-          al: "",
-          obs: obs,
-          it: ["✅ Documentação em dia", "✅ Revisado", "✅ Particular"]
-        });
+        const token = (localStorage.getItem(TOKEN_KEY) || document.getElementById("ghTokenInput").value || "").trim();
+        if (!token) {
+          alert("Cole e salve seu Token do GitHub no topo do painel antes de cadastrar com envio automático de fotos.");
+          return;
+        }
 
-        salvarStorage();
-        renderCards();
-        renderAdminList();
-        alert("Veículo cadastrado!");
+        const btn = document.getElementById("btnAddVeiculo");
+        if (btn) btn.disabled = true;
+
+        try {
+          const prefixo = "car-" + Date.now();
+          const extCapa = (fileCapa.name.split(".").pop() || "jpeg").toLowerCase();
+          const nomeCapa = prefixo + "-capa." + extCapa;
+
+          setGhStatus("⏳ Enviando foto de capa para o GitHub (1/" + (1 + filesExtras.length) + ")...", false);
+          const b64Capa = await fileToBase64(fileCapa);
+          await ghUploadFile(token, nomeCapa, b64Capa, "Adiciona foto de capa: " + n);
+
+          const galeriaNomes = [nomeCapa];
+          for (let i = 0; i < filesExtras.length; i++) {
+            const f = filesExtras[i];
+            const ext = (f.name.split(".").pop() || "jpeg").toLowerCase();
+            const nomeExtra = prefixo + "-" + (i + 1) + "." + ext;
+            setGhStatus("⏳ Enviando foto " + (i + 2) + " de " + (1 + filesExtras.length) + "...", false);
+            const b64 = await fileToBase64(f);
+            await ghUploadFile(token, nomeExtra, b64, "Adiciona foto extra: " + n);
+            galeriaNomes.push(nomeExtra);
+          }
+
+          veiculos.unshift({
+            id: prefixo,
+            vendido: false,
+            d: 0,
+            t: t,
+            n: n,
+            g: g,
+            a: a,
+            km: km,
+            imgs: [nomeCapa],
+            galeria: galeriaNomes,
+            p: p,
+            fipe: "",
+            fin: 1,
+            tr: "",
+            pr: "",
+            al: "",
+            obs: obs,
+            it: ["✅ Documentação em dia", "✅ Revisado", "✅ Particular"]
+          });
+
+          salvarStorage();
+          renderCards();
+          renderAdminList();
+          await publicarNoGitHub();
+          alert("✅ Veículo e fotos publicados automaticamente no site!");
+        } catch (err) {
+          setGhStatus("❌ Erro ao enviar veículo: " + err.message, true);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       };
 
       window.toggleVendido = function (id) {
@@ -1501,12 +1678,7 @@
         }).join("");
       }
 
-      window.copiarListaGit = function () {
-        const box = document.getElementById("exportBox");
-        box.select();
-        navigator.clipboard.writeText(box.value);
-        alert("Código copiado! Cole no lugar de 'const VEICULOS_ORIGINAIS = [...]' no Vitrine.html do GitHub.");
-      };
+
 
       window.resetarLista = function () {
         if (!confirm("Restaurar os 22 veículos originais?")) return;
