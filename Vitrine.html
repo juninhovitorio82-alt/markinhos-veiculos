@@ -37,7 +37,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Topbar Minimalista Fixa (Padrão Apple / Porsche / Rivian) */
+    /* Topbar Minimalista Fixa */
     .topbar {
       position: sticky;
       top: 0;
@@ -168,6 +168,7 @@
         display: flex !important;
         justify-content: center;
         gap: 16px;
+        margin-bottom: 10px;
       }
       .hero-logo-side { display: none !important; }
     }
@@ -253,7 +254,7 @@
       padding: 28px 20px 68px;
     }
 
-    /* Barra de Controle (Busca + Filtros estilo Tesla/Rivian) */
+    /* Barra de Controle */
     .control-bar {
       background: #ffffff;
       border: 1px solid var(--border);
@@ -334,7 +335,7 @@
       color: var(--ink-muted);
     }
 
-    /* Card Destaque (Flagship) */
+    /* Card Destaque */
     .featured-wrapper { margin-bottom: 34px; }
     .featured-card {
       background: #ffffff;
@@ -375,7 +376,7 @@
       background: linear-gradient(180deg, #fffdf9 0%, #ffffff 40%);
     }
 
-    /* Grid de Anúncios (Padrão Mantido com Acabamento Glass/Showroom) */
+    /* Grid de Anúncios */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -657,13 +658,50 @@
     .admin-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; }
     .btn-sold-toggle { padding: 6px 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: #fff; }
   </style>
+  <script>
+    window.tryLogo = function(imgEl, num) {
+      const candidates = [
+        "logo " + num + ".jpeg",
+        "Logo " + num + ".jpeg",
+        "logo " + num + ".jpg",
+        "Logo " + num + ".jpg",
+        "logo" + num + ".jpeg",
+        "Logo" + num + ".jpeg",
+        "logo" + num + ".jpg",
+        "Logo" + num + ".jpg",
+        "logo " + num + ".png",
+        "Logo " + num + ".png",
+        "logo" + num + ".png",
+        "Logo" + num + ".png",
+        "logo_" + num + ".jpeg",
+        "logo_" + num + ".jpg",
+        "logo_" + num + ".png",
+        "LOGO " + num + ".JPEG",
+        "LOGO " + num + ".JPG",
+        "LOGO" + num + ".JPEG",
+        "LOGO" + num + ".JPG"
+      ];
+      let idx = parseInt(imgEl.getAttribute("data-lidx") || "0", 10) + 1;
+      if (idx < candidates.length) {
+        imgEl.setAttribute("data-lidx", String(idx));
+        imgEl.src = encodeURI(candidates[idx]);
+      } else {
+        imgEl.onerror = null;
+        if (imgEl.parentElement && imgEl.parentElement.classList.contains("logo-card")) {
+          imgEl.parentElement.style.display = "none";
+        } else {
+          imgEl.style.display = "none";
+        }
+      }
+    };
+  </script>
 </head>
 <body>
   <!-- Barra Superior Fixa -->
   <nav class="topbar">
     <div class="topbar-inner">
       <a href="#" class="brand-mini">
-        <img src="logo%201.jpeg" alt="Logo Markinho's Veículos" onerror="this.style.display='none'" />
+        <img src="logo%201.jpeg" data-lidx="0" alt="Logo Markinho's Veículos" onerror="tryLogo(this, 1)" />
         <div>
           <div class="brand-mini-title">Markinho's Veículos</div>
           <div class="brand-mini-sub">Revenda no Particular • Jacarezinho - PR</div>
@@ -680,16 +718,16 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="logo-card hero-logo-side">
-        <img src="logo%201.jpeg" alt="Logo 1 Markinho's Veículos" onerror="this.parentElement.style.display='none'" />
+        <img src="logo%201.jpeg" data-lidx="0" alt="Logo 1 Markinho's Veículos" onerror="tryLogo(this, 1)" />
       </div>
 
       <div>
         <div class="hero-logos-mobile">
           <div class="logo-card">
-            <img src="logo%201.jpeg" alt="Logo 1" onerror="this.parentElement.style.display='none'" />
+            <img src="logo%201.jpeg" data-lidx="0" alt="Logo 1" onerror="tryLogo(this, 1)" />
           </div>
           <div class="logo-card">
-            <img src="logo%202.jpeg" alt="Logo 2" onerror="this.parentElement.style.display='none'" />
+            <img src="logo%202.jpeg" data-lidx="0" alt="Logo 2" onerror="tryLogo(this, 2)" />
           </div>
         </div>
         <span class="hero-kicker">Vitrine Digital • Atendimento Direto</span>
@@ -703,7 +741,7 @@
       </div>
 
       <div class="logo-card hero-logo-side">
-        <img src="logo%202.jpeg" alt="Logo 2 Markinho's Veículos" onerror="this.parentElement.style.display='none'" />
+        <img src="logo%202.jpeg" data-lidx="0" alt="Logo 2 Markinho's Veículos" onerror="tryLogo(this, 2)" />
       </div>
     </div>
   </header>
@@ -765,8 +803,8 @@
 
   <footer>
     <div class="footer-logos">
-      <img src="logo%201.jpeg" alt="Logo 1" onerror="this.style.display='none'" />
-      <img src="logo%202.jpeg" alt="Logo 2" onerror="this.style.display='none'" />
+      <img src="logo%201.jpeg" data-lidx="0" alt="Logo 1" onerror="tryLogo(this, 1)" />
+      <img src="logo%202.jpeg" data-lidx="0" alt="Logo 2" onerror="tryLogo(this, 2)" />
     </div><br />
     <strong>Markinho's Veículos – Revenda no Particular (Não somos loja)</strong><br />
     Jacarezinho - PR • WhatsApp: (43) 98488-1330 • Não fazemos na promissória.<br />
@@ -794,7 +832,7 @@
     window.addEventListener("DOMContentLoaded", function () {
       const WHATSAPP_NUM = "5543984881330";
       const SENHA_ADMIN = "markinhos2026";
-      const STORAGE_KEY = "markinhos_vitrine_v13";
+      const STORAGE_KEY = "markinhos_vitrine_v14";
 
       function seq(capa, base, qtd) {
         const arr = [capa];
