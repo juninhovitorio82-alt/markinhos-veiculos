@@ -884,7 +884,7 @@
       }
       const WHATSAPP_NUM = "5543984881330";
       const USUARIO_ADMIN = "Markinhos";
-      const SENHA_PADRAO = "#Alice";
+      const SENHA_PADRAO = "#Alice2014";
       const PASS_KEY = "markinhos_admin_pass";
       const STORAGE_KEY = "markinhos_vitrine_v17";
 
@@ -901,210 +901,990 @@
       }
 
       const VEICULOS_ORIGINAIS = [
-        {
-          id:"argo", vendido:false, d:1, t:"carro", n:"Fiat Argo Drive 1.0 Flex",
-          g:"⭐ OPORTUNIDADE PARTICULAR – CARRO DO PROPRIETÁRIO", a:"2020", km:"A confirmar",
-          imgs:["Argo 2020.jpeg"],
-          galeria:seq("Argo 2020.jpeg", "Argo", 15),
-          p:"R$ 52.990,00", fipe:"", fin:1, tr:"🔄 Troco por veículo de menor valor com volta", pr:"", al:"",
-          obs:"Veículo particular do proprietário, muito bem cuidado, 4 pneus novos e documentação 100% em dia.",
-          it:["✅ Motor 1.0 Flex","✅ Direção hidráulica","✅ Ar-condicionado","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Central multimídia","✅ Sensor de ré","✅ 4 pneus novos","✅ Engate"]
-        },
-        {
-          id:"corsa", vendido:false, d:0, t:"carro", n:"Chevrolet Corsa Hatch 1.0 Completo",
-          g:"🔥 COMPLETO POR APENAS R$ 15.990!", a:"2002", km:"187.000 km",
-          imgs:["Corsa.jpeg", "Corsa.jpg"],
-          galeria:seq("Corsa.jpeg", "Corsa", 13),
-          p:"R$ 15.990,00", fipe:"", fin:0, tr:"🚫 Não aceito trocas", pr:"🔒 Não abaixo o valor", al:"",
-          obs:"Veículo completo, motor 1.0, ótimo para quem procura economia, conforto e praticidade! Documentação em dia.",
-          it:["✅ Motor 1.0","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricos","✅ Alarme","✅ Som ambiente","✅ Documentação em dia"]
-        },
-        {
-          id:"intruder", vendido:false, d:0, t:"moto", n:"Suzuki Intruder 125",
-          g:"🏆 RELÍQUIA PARA QUEM GOSTA DE ORIGINALIDADE!", a:"2010", km:"46.000 km",
-          imgs:["Suzuki Intruder 2010.jpeg"],
-          galeria:seq("Suzuki Intruder 2010.jpeg", "Intruder", 10),
-          p:"R$ 9.990,00", fipe:"", fin:0, tr:"", pr:"", al:"",
-          obs:"💎 Apenas 46 mil km originais! Uma verdadeira relíquia para quem aprecia motos clássicas, com personalidade e estilo atemporal.",
-          it:["✅ Motor 125cc Gasolina","✅ Partida elétrica","✅ Refrigeração a ar","✅ Carburador","✅ Freio dianteiro a disco","✅ Freio traseiro a tambor","✅ Transmissão por corrente","✅ Estilo Custom clássico"]
-        },
-        {
-          id:"gol", vendido:false, d:0, t:"carro", n:"Volkswagen Gol G6 1.0 Flex",
-          g:"🔥 ECONÔMICO E ABAIXO DA TABELA FIPE!", a:"2013", km:"A confirmar",
-          imgs:["Gol G6 2013.jpeg"],
-          galeria:seq("Gol G6 2013.jpeg", "G6", 9),
-          p:"R$ 26.990,00", fipe:"Tabela FIPE: R$ 31.989,00", fin:1, tr:"", pr:"",
-          al:"⚠️ Passagem por leilão de financeira (não consta no documento). ❌ Não possui ar-condicionado.",
-          obs:"📄 Documento em dia. Ótima opção abaixo da FIPE para o dia a dia.",
-          it:["✅ Motor 1.0 Flex","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Farol de milha","✅ Engate","✅ Som ambiente","❌ Sem ar-condicionado"]
-        },
-        {
-          id:"ecosport", vendido:false, d:0, t:"carro", n:"Ford EcoSport XL 1.6 Flex",
-          g:"🔥 MAIS DE R$ 6 MIL ABAIXO DA TABELA FIPE!", a:"2010", km:"169.000 km",
-          imgs:["EcoSport 2010.jpeg", "Ecosport 2010.jpeg", "EcoSport.jpeg", "Ecosport.jpeg"],
-          galeria:["EcoSport 2010.jpeg", "EcoSport 1.jpeg", "EcoSport 2.jpeg", "EcoSport 3.jpeg", "EcoSport 4.jpeg", "EcoSport 5.jpeg", "EcoSport 6.jpeg", "EcoSport 7.jpeg", "EcoSport 8.jpeg", "EcoSport 9.jpeg"],
-          p:"R$ 27.490,00", fipe:"Tabela FIPE: R$ 33.896,00", fin:1, tr:"", pr:"",
-          al:"⚠️ Consta passagem por leilão de frota.",
-          obs:"Espaço, conforto e robustez por um preço especial!",
-          it:["✅ Motor 1.6 Flex","✅ Direção hidráulica","✅ Ar-condicionado gelando","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Som ambiente","✅ Pneus bons"]
-        },
-        {
-          id:"biz", vendido:false, d:0, t:"moto", n:"Honda Biz 125",
-          g:"🔴 MUITO CONSERVADA E PRONTA PARA RODAR!", a:"2012", km:"A confirmar",
-          imgs:["Biz 2012.jpeg"],
-          galeria:seq("Biz 2012.jpeg", "Biz", 8),
-          p:"R$ 10.500,00", fipe:"", fin:0, tr:"", pr:"", al:"",
-          obs:"Moto econômica, prática e ideal para o dia a dia. Documentação OK.",
-          it:["✅ Partida elétrica","✅ Pedal de partida","✅ Pneus novos","✅ Óleo recém-trocado","✅ Muito conservada","✅ Documentação OK"]
-        },
-        {
-          id:"uno12", vendido:false, d:0, t:"carro", n:"Fiat Uno Vivace 1.0 Fire Flex",
-          g:"🚘 SIMPLES, ECONÔMICO E ABAIXO DA FIPE!", a:"2012", km:"A confirmar",
-          imgs:["Uno 2012.jpeg"],
-          galeria:seq("Uno 2012.jpeg", "Uno 2012", 3),
-          p:"R$ 22.990,00", fipe:"Tabela FIPE: R$ 25.000,00", fin:1, tr:"", pr:"", al:"",
-          obs:"Carro básico, simples e muito econômico. Manutenção barata e peças fáceis de achar.",
-          it:["✅ Motor 1.0 Fire Flex","✅ Câmbio manual","✅ Bagageiro de teto","✅ Engate","✅ Manutenção barata","✅ Econômico"]
-        },
-        {
-          id:"toro20", vendido:false, d:0, t:"carro", n:"Fiat Toro Freedom 1.8 AT6 Flex",
-          g:"🚨 OPORTUNIDADE! ABAIXO DA TABELA FIPE!", a:"2020", km:"A confirmar",
-          imgs:["Toro 2020.jpeg"],
-          galeria:seq("Toro 2020.jpeg", "Toro vermelha", 6),
-          p:"R$ 84.990,00", fipe:"Tabela FIPE: R$ 86.979,00", fin:1, tr:"", pr:"", al:"",
-          obs:"Cor vermelha, design moderno e imponente, 5 lugares, excelente estado.",
-          it:["✅ Motor 1.8 Flex 16V","✅ Câmbio automático 6 marchas","✅ Direção elétrica","✅ Ar-condicionado","✅ Vidros elétricos","✅ 5 lugares"]
-        },
-        {
-          id:"weekend", vendido:false, d:0, t:"carro", n:"Fiat Palio Weekend Trekking 1.6 Flex",
-          g:"🚙 ESPAÇOSA, CONFORTÁVEL E PRONTA PARA RODAR!", a:"2013", km:"A confirmar",
-          imgs:["Palio Wekend 2013.jpeg"],
-          galeria:seq("Palio Wekend 2013.jpeg", "Weekend", 8),
-          p:"R$ 35.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
-          obs:"Cor cinza, 5 lugares, excelente espaço interno e porta-malas.",
-          it:["✅ Motor 1.6 Flex 16V","✅ Câmbio manual","✅ Direção hidráulica","✅ Ar-condicionado","✅ Vidros elétricos","✅ Travas elétricas"]
-        },
-        {
-          id:"hb20", vendido:false, d:0, t:"carro", n:"Hyundai HB20S Comfort Plus 1.0 Turbo AT",
-          g:"🚘 SEMINOVO COMPLETO E TECNOLÓGICO!", a:"2025", km:"A confirmar",
-          imgs:["Hb20 2025.jpeg"],
-          galeria:seq("Hb20 2025.jpeg", "HB20", 8),
-          p:"R$ 90.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
-          obs:"Sedã completo com pacote de segurança e conforto de última geração.",
-          it:["✅ Motor 1.0 Turbo Flex","✅ Câmbio automático","✅ Direção elétrica e Ar","✅ Multimídia + Câmera de ré","✅ 6 airbags + Controle tração","✅ Piloto automático","✅ Rodas de liga leve","✅ Assistente de rampa"]
-        },
-        {
-          id:"toro19", vendido:false, d:0, t:"carro", n:"Fiat Toro Volcano 2.0 Turbo Diesel 4x4 AT",
-          g:"🔥 A MAIS PROCURADA – DIESEL FORTE E ECONÔMICA!", a:"2019", km:"A confirmar",
-          imgs:["Toro 2019.jpeg"],
-          galeria:seq("Toro 2019.jpeg", "Toro", 13),
-          p:"R$ 96.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
-          obs:"Picape toda revisada, de procedência, sem detalhes. 170cv com tração 4x4.",
-          it:["✅ Motor 2.0 Turbo Diesel 170cv","✅ Tração 4x4 + Câmbio AT","✅ Bancos em couro","✅ Ar-condicionado digital","✅ Multimídia + Câmera de ré","✅ Rodas aro 18 originais","✅ 4 pneus NOVOS","✅ Controles no volante"]
-        },
-        {
-          id:"spacefox", vendido:false, d:0, t:"carro", n:"Volkswagen SpaceFox 1.6 Trend",
-          g:"🚘 REVISADA E COM PORTA-MALAS GIGANTE!", a:"2012", km:"54.000 km",
-          imgs:["Space 2012.jpeg"],
-          galeria:seq("Space 2012.jpeg", "Space", 15),
-          p:"R$ 39.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
-          obs:"Veículo revisado, apenas 54.000 km, pneus bons, ideal para família e viagens.",
-          it:["✅ Motor 1.6 Flex","✅ Câmbio manual","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Pneus bons","✅ Porta-malas grande"]
-        },
-        {
-          id:"cg20", vendido:false, d:0, t:"moto", n:"Honda CG 160 Fan Flex",
-          g:"🔥 PRONTA PARA RODAR – MANUTENÇÃO EM DIA!", a:"2020", km:"A confirmar",
-          imgs:["CG 160 2020.jpeg"],
-          galeria:seq("CG 160 2020.jpeg", "CG 160", 8),
-          p:"R$ 14.490,00", fipe:"", fin:1, tr:"", pr:"", al:"",
-          obs:"Moto muito bonita e bem cuidada, documentação em dia.",
-          it:["✅ Motor 160cc Flex","✅ Partida elétrica","✅ Freio a disco dianteiro","✅ Rodas de liga leve","✅ 2 pneus novos","✅ Lona de freio e óleo novos"]
-        },
-        {
-          id:"strada", vendido:false, d:0, t:"carro", n:"Fiat Strada Working Hard 1.4 Cabine Dupla",
-          g:"🛣️ APENAS 54.000 KM RODADOS!", a:"2019", km:"54.000 km",
-          imgs:["Strada 2019.jpeg", "Strada 2019.jpeg.jpeg", "Fiat Strada 2019.jpeg", "Strada.jpeg"],
-          galeria:seq("Strada 2019.jpeg", "Strada", 9),
-          p:"R$ 74.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
-          obs:"Baixa quilometragem, possui manual, chave reserva e documentação em dia.",
-          it:["✅ Motor 1.4 Fire 8V Flex","✅ Cabine dupla + Manual","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros e travas elétricas","✅ Alarme","✅ Manual e chave reserva","✅ Pneus em ótimo estado"]
-        },
-        {
-          id:"palio", vendido:false, d:0, t:"carro", n:"Fiat Palio ELX 1.4 Flex",
-          g:"🚘 TODO REVISADO – PEGAR E RODAR!", a:"2008", km:"A confirmar",
-          imgs:["Palio 2008.jpeg"],
-          galeria:seq("Palio 2008.jpeg", "Palio", 18),
-          p:"R$ 33.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
-          obs:"Todo revisado, nada para fazer, 5 pneus novos.",
-          it:["✅ Motor 1.4 Flex","✅ 5 pneus novos","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Central multimídia","✅ Câmera de ré","✅ Todo revisado"]
-        },
-        {
-          id:"mobi", vendido:false, d:0, t:"carro", n:"Fiat Mobi 1.0 Flex",
-          g:"🚗 BAIXA QUILOMETRAGEM – SEM LEILÃO E SEM SINISTRO!", a:"2017", km:"A confirmar",
-          imgs:["Mobi 2017.jpeg"],
-          galeria:seq("Mobi 2017.jpeg", "Mobi", 17),
-          p:"R$ 41.990,00", fipe:"", fin:1, tr:"🔄 Troco por veículo de menor valor", pr:"", al:"",
-          obs:"Baixa quilometragem, sem sinistro e sem passagem por leilão.",
-          it:["✅ Motor 1.0 Flex","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Airbag duplo","✅ Pneus novos"]
-        },
-        {
-          id:"byd", vendido:false, d:0, t:"carro", n:"BYD Song Plus Premium 1.5 DM-i Híbrido Plug-in",
-          g:"⚡ HÍBRIDO PLUG-IN COM APENAS 19.800 KM!", a:"2025/2026", km:"19.800 km",
-          imgs:["Song Plus 2026.jpeg"],
-          galeria:seq("Song Plus 2026.jpeg", "BYD", 20),
-          p:"R$ 239.000,00", fipe:"", fin:1, tr:"", pr:"", al:"",
-          obs:"Autonomia combinada de até 1.150 km, 240 cv combinados, 0-100 km/h em 8,1s. Inspeção rigorosa.",
-          it:["✅ Híbrido Plug-in 240 cv","✅ Câmbio E-CVT","✅ Teto solar panorâmico","✅ Couro elétrico ventilado","✅ Tela giratória 12,8 pol","✅ Pacote ADAS completo","✅ Ar digital dual zone","✅ Rodas 19 pol + Keyless"]
-        },
-        {
-          id:"fielder", vendido:false, d:0, t:"carro", n:"Toyota Corolla Fielder 1.8 XEi Automática",
-          g:"🚘 COMPLETA, REVISADA E ABAIXO DA FIPE!", a:"2005", km:"A confirmar",
-          imgs:["Fielder 2005.jpeg"],
-          galeria:seq("Fielder 2005.jpeg", "Fielder", 18),
-          p:"R$ 30.990,00", fipe:"Abaixo da Tabela FIPE", fin:0, tr:"", pr:"",
-          al:"🚨 Consta sinistro.",
-          obs:"Veículo revisado, bancos de couro, automática e completa.",
-          it:["✅ Motor 1.8 Flex","✅ Câmbio automático","✅ Ar-condicionado","✅ Direção hidráulica","✅ Bancos de couro","✅ Vidros, travas e alarme","✅ Rodas de liga + Milha","✅ Som original + Rabicho"]
-        },
-        {
-          id:"uno08", vendido:false, d:0, t:"carro", n:"Fiat Uno 1.0 Flex 4 Portas Completo",
-          g:"🚘 COMPLETO, PNEUS ZERO E DOC 2026 PAGO!", a:"2008", km:"126.000 km",
-          imgs:["Uno 2008.jpeg"],
-          galeria:seq("Uno 2008.jpeg", "Uno", 16),
-          p:"R$ 19.990,00", fipe:"", fin:1, tr:"🚫 Não pego troca", pr:"🔒 Valor fixo, não abaixo o valor",
-          al:"⚠️ TRANSPARÊNCIA TOTAL: ❌ Veículo remarcado e ❌ Passagem por leilão (por isso está nesse preço, sem surpresa na vistoria).",
-          obs:"4 portas completo, apenas 126.000 km e documento 2026 pago.",
-          it:["✅ Motor 1.0 Flex","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Pneus zero","✅ 4 portas","✅ Doc 2026 pago"]
-        },
-        {
-          id:"escort", vendido:false, d:0, t:"carro", n:"Ford Escort L 1.6 CHT",
-          g:"🏆 RELÍQUIA PARA COLECIONADORES – ÚNICO DONO!", a:"1988", km:"57.000 km",
-          imgs:["Escort 88.jpeg"],
-          galeria:seq("Escort 88.jpeg", "Escort", 14),
-          p:"R$ 27.990,00", fipe:"", fin:0, tr:"", pr:"", al:"",
-          obs:"👤 Único dono! Apenas 57.000 km originais comprovados. Cápsula do tempo com originalidade preservada, IPVA pago e tudo funcionando.",
-          it:["✅ Motor CHT 1.6 Álcool","✅ Câmbio manual 5 marchas","✅ Único dono","✅ 57.000 km originais","✅ Tudo funcionando","✅ Documentação em dia"]
-        },
-        {
-          id:"cg24", vendido:false, d:0, t:"moto", n:"Honda CG 160 Start",
-          g:"✅ APENAS 4 MIL KM – ÚNICO DONO!", a:"2024", km:"4.000 km",
-          imgs:["CG 160 2024.jpeg"],
-          galeria:seq("CG 160 2024.jpeg", "CG 2024", 5),
-          p:"R$ 13.990,00", fipe:"", fin:1, tr:"", pr:"",
-          al:"⚠️ Consta média monta (possui laudos do INMETRO).",
-          obs:"Único dono, nota fiscal de fábrica, laudos do INMETRO, manual e chave reserva.",
-          it:["✅ Apenas 4.000 km","✅ Único dono","✅ Laudos do INMETRO","✅ Nota fiscal de fábrica","✅ Pneus novos","✅ Manual e chave reserva"]
-        },
-        {
-          id:"montana", vendido:false, d:0, t:"carro", n:"Chevrolet Montana Sport 1.8 Flex (Preparada)",
-          g:"🔥 PROJETO FORJADO COM FT450 – FORTE E BEM MONTADO!", a:"2005", km:"A confirmar",
-          imgs:["Montana 2005.jpeg"],
-          galeria:seq("Montana 2005.jpeg", "Montana", 20),
-          p:"R$ 44.990,00", fipe:"", fin:0, tr:"", pr:"", al:"",
-          obs:"Pickup preparada com peças de qualidade, ronco encorpado e muito desempenho.",
-          it:["✅ Motor 1.8 Flex + FT450","✅ Pistões AFP + Bielas Powertech","✅ Coletor 4x1 + Inox 2,5 pol","✅ Freio a disco 4 rodas (Astra SS)","✅ Ar-condicionado e Direção","✅ Iluminação 100% LED","✅ Rodas 17 pol Vectra Millennium","✅ Polia billet + Bobinas Onix"]
-        }
-      ];
+  {
+    "id": "argo",
+    "vendido": false,
+    "d": 1,
+    "t": "carro",
+    "n": "Fiat Argo Drive 1.0 Flex",
+    "g": "⭐ OPORTUNIDADE PARTICULAR – CARRO DO PROPRIETÁRIO",
+    "a": "2020",
+    "km": "A confirmar",
+    "imgs": [
+      "Argo 2020.jpeg"
+    ],
+    "galeria": [
+      "Argo 2020.jpeg",
+      "Argo 1.jpeg",
+      "Argo 2.jpeg",
+      "Argo 3.jpeg",
+      "Argo 4.jpeg",
+      "Argo 5.jpeg",
+      "Argo 6.jpeg",
+      "Argo 7.jpeg",
+      "Argo 8.jpeg",
+      "Argo 9.jpeg",
+      "Argo 10.jpeg",
+      "Argo 11.jpeg",
+      "Argo 12.jpeg",
+      "Argo 13.jpeg",
+      "Argo 14.jpeg",
+      "Argo 15.jpeg"
+    ],
+    "p": "R$ 52.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "🔄 Troco por veículo de menor valor com volta",
+    "pr": "",
+    "al": "",
+    "obs": "Veículo particular do proprietário, muito bem cuidado, 4 pneus novos e documentação 100% em dia.",
+    "it": [
+      "✅ Motor 1.0 Flex",
+      "✅ Direção hidráulica",
+      "✅ Ar-condicionado",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricas",
+      "✅ Alarme",
+      "✅ Central multimídia",
+      "✅ Sensor de ré",
+      "✅ 4 pneus novos",
+      "✅ Engate"
+    ]
+  },
+  {
+    "id": "corsa",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Chevrolet Corsa Hatch 1.0 Completo",
+    "g": "🔥 COMPLETO POR APENAS R$ 15.990!",
+    "a": "2002",
+    "km": "187.000 km",
+    "imgs": [
+      "Corsa.jpeg",
+      "Corsa.jpg"
+    ],
+    "galeria": [
+      "Corsa.jpeg",
+      "Corsa 1.jpeg",
+      "Corsa 2.jpeg",
+      "Corsa 3.jpeg",
+      "Corsa 4.jpeg",
+      "Corsa 5.jpeg",
+      "Corsa 6.jpeg",
+      "Corsa 7.jpeg",
+      "Corsa 8.jpeg",
+      "Corsa 9.jpeg",
+      "Corsa 10.jpeg",
+      "Corsa 11.jpeg",
+      "Corsa 12.jpeg",
+      "Corsa 13.jpeg"
+    ],
+    "p": "R$ 15.990,00",
+    "fipe": "",
+    "fin": 0,
+    "tr": "🚫 Não aceito trocas",
+    "pr": "🔒 Não abaixo o valor",
+    "al": "",
+    "obs": "Veículo completo, motor 1.0, ótimo para quem procura economia, conforto e praticidade! Documentação em dia.",
+    "it": [
+      "✅ Motor 1.0",
+      "✅ Ar-condicionado",
+      "✅ Direção hidráulica",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricos",
+      "✅ Alarme",
+      "✅ Som ambiente",
+      "✅ Documentação em dia"
+    ]
+  },
+  {
+    "id": "intruder",
+    "vendido": false,
+    "d": 0,
+    "t": "moto",
+    "n": "Suzuki Intruder 125",
+    "g": "🏆 RELÍQUIA PARA QUEM GOSTA DE ORIGINALIDADE!",
+    "a": "2010",
+    "km": "46.000 km",
+    "imgs": [
+      "Suzuki Intruder 2010.jpeg"
+    ],
+    "galeria": [
+      "Suzuki Intruder 2010.jpeg",
+      "Intruder 1.jpeg",
+      "Intruder 2.jpeg",
+      "Intruder 3.jpeg",
+      "Intruder 4.jpeg",
+      "Intruder 5.jpeg",
+      "Intruder 6.jpeg",
+      "Intruder 7.jpeg",
+      "Intruder 8.jpeg",
+      "Intruder 9.jpeg",
+      "Intruder 10.jpeg"
+    ],
+    "p": "R$ 9.990,00",
+    "fipe": "",
+    "fin": 0,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "💎 Apenas 46 mil km originais! Uma verdadeira relíquia para quem aprecia motos clássicas, com personalidade e estilo atemporal.",
+    "it": [
+      "✅ Motor 125cc Gasolina",
+      "✅ Partida elétrica",
+      "✅ Refrigeração a ar",
+      "✅ Carburador",
+      "✅ Freio dianteiro a disco",
+      "✅ Freio traseiro a tambor",
+      "✅ Transmissão por corrente",
+      "✅ Estilo Custom clássico"
+    ]
+  },
+  {
+    "id": "gol",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Volkswagen Gol G6 1.0 Flex",
+    "g": "🔥 ECONÔMICO E ABAIXO DA TABELA FIPE!",
+    "a": "2013",
+    "km": "A confirmar",
+    "imgs": [
+      "Gol G6 2013.jpeg"
+    ],
+    "galeria": [
+      "Gol G6 2013.jpeg",
+      "G6 1.jpeg",
+      "G6 2.jpeg",
+      "G6 3.jpeg",
+      "G6 4.jpeg",
+      "G6 5.jpeg",
+      "G6 6.jpeg",
+      "G6 7.jpeg",
+      "G6 8.jpeg",
+      "G6 9.jpeg"
+    ],
+    "p": "R$ 26.990,00",
+    "fipe": "Tabela FIPE: R$ 31.989,00",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "⚠️ Passagem por leilão de financeira (não consta no documento). ❌ Não possui ar-condicionado.",
+    "obs": "📄 Documento em dia. Ótima opção abaixo da FIPE para o dia a dia.",
+    "it": [
+      "✅ Motor 1.0 Flex",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricas",
+      "✅ Alarme",
+      "✅ Farol de milha",
+      "✅ Engate",
+      "✅ Som ambiente",
+      "❌ Sem ar-condicionado"
+    ]
+  },
+  {
+    "id": "ecosport",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Ford EcoSport XL 1.6 Flex",
+    "g": "🔥 MAIS DE R$ 6 MIL ABAIXO DA TABELA FIPE!",
+    "a": "2010",
+    "km": "169.000 km",
+    "imgs": [
+      "EcoSport 2010.jpeg",
+      "Ecosport 2010.jpeg",
+      "EcoSport.jpeg",
+      "Ecosport.jpeg"
+    ],
+    "galeria": [
+      "EcoSport 2010.jpeg",
+      "EcoSport 1.jpeg",
+      "EcoSport 2.jpeg",
+      "EcoSport 3.jpeg",
+      "EcoSport 4.jpeg",
+      "EcoSport 5.jpeg",
+      "EcoSport 6.jpeg",
+      "EcoSport 7.jpeg",
+      "EcoSport 8.jpeg",
+      "EcoSport 9.jpeg"
+    ],
+    "p": "R$ 27.490,00",
+    "fipe": "Tabela FIPE: R$ 33.896,00",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "⚠️ Consta passagem por leilão de frota.",
+    "obs": "Espaço, conforto e robustez por um preço especial!",
+    "it": [
+      "✅ Motor 1.6 Flex",
+      "✅ Direção hidráulica",
+      "✅ Ar-condicionado gelando",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricas",
+      "✅ Alarme",
+      "✅ Som ambiente",
+      "✅ Pneus bons"
+    ]
+  },
+  {
+    "id": "biz",
+    "vendido": false,
+    "d": 0,
+    "t": "moto",
+    "n": "Honda Biz 125",
+    "g": "🔴 MUITO CONSERVADA E PRONTA PARA RODAR!",
+    "a": "2012",
+    "km": "A confirmar",
+    "imgs": [
+      "Biz 2012.jpeg"
+    ],
+    "galeria": [
+      "Biz 2012.jpeg",
+      "Biz 1.jpeg",
+      "Biz 2.jpeg",
+      "Biz 3.jpeg",
+      "Biz 4.jpeg",
+      "Biz 5.jpeg",
+      "Biz 6.jpeg",
+      "Biz 7.jpeg",
+      "Biz 8.jpeg"
+    ],
+    "p": "R$ 10.500,00",
+    "fipe": "",
+    "fin": 0,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Moto econômica, prática e ideal para o dia a dia. Documentação OK.",
+    "it": [
+      "✅ Partida elétrica",
+      "✅ Pedal de partida",
+      "✅ Pneus novos",
+      "✅ Óleo recém-trocado",
+      "✅ Muito conservada",
+      "✅ Documentação OK"
+    ]
+  },
+  {
+    "id": "uno12",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Fiat Uno Vivace 1.0 Fire Flex",
+    "g": "🚘 SIMPLES, ECONÔMICO E ABAIXO DA FIPE!",
+    "a": "2012",
+    "km": "A confirmar",
+    "imgs": [
+      "Uno 2012.jpeg"
+    ],
+    "galeria": [
+      "Uno 2012.jpeg",
+      "Uno 2012 1.jpeg",
+      "Uno 2012 2.jpeg",
+      "Uno 2012 3.jpeg"
+    ],
+    "p": "R$ 22.990,00",
+    "fipe": "Tabela FIPE: R$ 25.000,00",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Carro básico, simples e muito econômico. Manutenção barata e peças fáceis de achar.",
+    "it": [
+      "✅ Motor 1.0 Fire Flex",
+      "✅ Câmbio manual",
+      "✅ Bagageiro de teto",
+      "✅ Engate",
+      "✅ Manutenção barata",
+      "✅ Econômico"
+    ]
+  },
+  {
+    "id": "toro20",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Fiat Toro Freedom 1.8 AT6 Flex",
+    "g": "🚨 OPORTUNIDADE! ABAIXO DA TABELA FIPE!",
+    "a": "2020",
+    "km": "A confirmar",
+    "imgs": [
+      "Toro 2020.jpeg"
+    ],
+    "galeria": [
+      "Toro 2020.jpeg",
+      "Toro vermelha 1.jpeg",
+      "Toro vermelha 2.jpeg",
+      "Toro vermelha 3.jpeg",
+      "Toro vermelha 4.jpeg",
+      "Toro vermelha 5.jpeg",
+      "Toro vermelha 6.jpeg"
+    ],
+    "p": "R$ 84.990,00",
+    "fipe": "Tabela FIPE: R$ 86.979,00",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Cor vermelha, design moderno e imponente, 5 lugares, excelente estado.",
+    "it": [
+      "✅ Motor 1.8 Flex 16V",
+      "✅ Câmbio automático 6 marchas",
+      "✅ Direção elétrica",
+      "✅ Ar-condicionado",
+      "✅ Vidros elétricos",
+      "✅ 5 lugares"
+    ]
+  },
+  {
+    "id": "weekend",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Fiat Palio Weekend Trekking 1.6 Flex",
+    "g": "🚙 ESPAÇOSA, CONFORTÁVEL E PRONTA PARA RODAR!",
+    "a": "2013",
+    "km": "A confirmar",
+    "imgs": [
+      "Palio Wekend 2013.jpeg"
+    ],
+    "galeria": [
+      "Palio Wekend 2013.jpeg",
+      "Weekend 1.jpeg",
+      "Weekend 2.jpeg",
+      "Weekend 3.jpeg",
+      "Weekend 4.jpeg",
+      "Weekend 5.jpeg",
+      "Weekend 6.jpeg",
+      "Weekend 7.jpeg",
+      "Weekend 8.jpeg"
+    ],
+    "p": "R$ 35.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Cor cinza, 5 lugares, excelente espaço interno e porta-malas.",
+    "it": [
+      "✅ Motor 1.6 Flex 16V",
+      "✅ Câmbio manual",
+      "✅ Direção hidráulica",
+      "✅ Ar-condicionado",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricas"
+    ]
+  },
+  {
+    "id": "hb20",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Hyundai HB20S Comfort Plus 1.0 Turbo AT",
+    "g": "🚘 SEMINOVO COMPLETO E TECNOLÓGICO!",
+    "a": "2025",
+    "km": "A confirmar",
+    "imgs": [
+      "Hb20 2025.jpeg"
+    ],
+    "galeria": [
+      "Hb20 2025.jpeg",
+      "HB20 1.jpeg",
+      "HB20 2.jpeg",
+      "HB20 3.jpeg",
+      "HB20 4.jpeg",
+      "HB20 5.jpeg",
+      "HB20 6.jpeg",
+      "HB20 7.jpeg",
+      "HB20 8.jpeg"
+    ],
+    "p": "R$ 90.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Sedã completo com pacote de segurança e conforto de última geração.",
+    "it": [
+      "✅ Motor 1.0 Turbo Flex",
+      "✅ Câmbio automático",
+      "✅ Direção elétrica e Ar",
+      "✅ Multimídia + Câmera de ré",
+      "✅ 6 airbags + Controle tração",
+      "✅ Piloto automático",
+      "✅ Rodas de liga leve",
+      "✅ Assistente de rampa"
+    ]
+  },
+  {
+    "id": "toro19",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Fiat Toro Volcano 2.0 Turbo Diesel 4x4 AT",
+    "g": "🔥 A MAIS PROCURADA – DIESEL FORTE E ECONÔMICA!",
+    "a": "2019",
+    "km": "A confirmar",
+    "imgs": [
+      "Toro 2019.jpeg"
+    ],
+    "galeria": [
+      "Toro 2019.jpeg",
+      "Toro 1.jpeg",
+      "Toro 2.jpeg",
+      "Toro 3.jpeg",
+      "Toro 4.jpeg",
+      "Toro 5.jpeg",
+      "Toro 6.jpeg",
+      "Toro 7.jpeg",
+      "Toro 8.jpeg",
+      "Toro 9.jpeg",
+      "Toro 10.jpeg",
+      "Toro 11.jpeg",
+      "Toro 12.jpeg",
+      "Toro 13.jpeg"
+    ],
+    "p": "R$ 96.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Picape toda revisada, de procedência, sem detalhes. 170cv com tração 4x4.",
+    "it": [
+      "✅ Motor 2.0 Turbo Diesel 170cv",
+      "✅ Tração 4x4 + Câmbio AT",
+      "✅ Bancos em couro",
+      "✅ Ar-condicionado digital",
+      "✅ Multimídia + Câmera de ré",
+      "✅ Rodas aro 18 originais",
+      "✅ 4 pneus NOVOS",
+      "✅ Controles no volante"
+    ]
+  },
+  {
+    "id": "spacefox",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Volkswagen SpaceFox 1.6 Trend",
+    "g": "🚘 REVISADA E COM PORTA-MALAS GIGANTE!",
+    "a": "2012",
+    "km": "54.000 km",
+    "imgs": [
+      "Space 2012.jpeg"
+    ],
+    "galeria": [
+      "Space 2012.jpeg",
+      "Space 1.jpeg",
+      "Space 2.jpeg",
+      "Space 3.jpeg",
+      "Space 4.jpeg",
+      "Space 5.jpeg",
+      "Space 6.jpeg",
+      "Space 7.jpeg",
+      "Space 8.jpeg",
+      "Space 9.jpeg",
+      "Space 10.jpeg",
+      "Space 11.jpeg",
+      "Space 12.jpeg",
+      "Space 13.jpeg",
+      "Space 14.jpeg",
+      "Space 15.jpeg"
+    ],
+    "p": "R$ 39.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Veículo revisado, apenas 54.000 km, pneus bons, ideal para família e viagens.",
+    "it": [
+      "✅ Motor 1.6 Flex",
+      "✅ Câmbio manual",
+      "✅ Ar-condicionado",
+      "✅ Direção hidráulica",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricas",
+      "✅ Pneus bons",
+      "✅ Porta-malas grande"
+    ]
+  },
+  {
+    "id": "cg20",
+    "vendido": false,
+    "d": 0,
+    "t": "moto",
+    "n": "Honda CG 160 Fan Flex",
+    "g": "🔥 PRONTA PARA RODAR – MANUTENÇÃO EM DIA!",
+    "a": "2020",
+    "km": "A confirmar",
+    "imgs": [
+      "CG 160 2020.jpeg"
+    ],
+    "galeria": [
+      "CG 160 2020.jpeg",
+      "CG 160 1.jpeg",
+      "CG 160 2.jpeg",
+      "CG 160 3.jpeg",
+      "CG 160 4.jpeg",
+      "CG 160 5.jpeg",
+      "CG 160 6.jpeg",
+      "CG 160 7.jpeg",
+      "CG 160 8.jpeg"
+    ],
+    "p": "R$ 14.490,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Moto muito bonita e bem cuidada, documentação em dia.",
+    "it": [
+      "✅ Motor 160cc Flex",
+      "✅ Partida elétrica",
+      "✅ Freio a disco dianteiro",
+      "✅ Rodas de liga leve",
+      "✅ 2 pneus novos",
+      "✅ Lona de freio e óleo novos"
+    ]
+  },
+  {
+    "id": "strada",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Fiat Strada Working Hard 1.4 Cabine Dupla",
+    "g": "🛣️ APENAS 54.000 KM RODADOS!",
+    "a": "2019",
+    "km": "54.000 km",
+    "imgs": [
+      "Strada 2019.jpeg",
+      "Strada 2019.jpeg.jpeg",
+      "Fiat Strada 2019.jpeg",
+      "Strada.jpeg"
+    ],
+    "galeria": [
+      "Strada 2019.jpeg",
+      "Strada 1.jpeg",
+      "Strada 2.jpeg",
+      "Strada 3.jpeg",
+      "Strada 4.jpeg",
+      "Strada 5.jpeg",
+      "Strada 6.jpeg",
+      "Strada 7.jpeg",
+      "Strada 8.jpeg",
+      "Strada 9.jpeg"
+    ],
+    "p": "R$ 74.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Baixa quilometragem, possui manual, chave reserva e documentação em dia.",
+    "it": [
+      "✅ Motor 1.4 Fire 8V Flex",
+      "✅ Cabine dupla + Manual",
+      "✅ Ar-condicionado",
+      "✅ Direção hidráulica",
+      "✅ Vidros e travas elétricas",
+      "✅ Alarme",
+      "✅ Manual e chave reserva",
+      "✅ Pneus em ótimo estado"
+    ]
+  },
+  {
+    "id": "palio",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Fiat Palio ELX 1.4 Flex",
+    "g": "🚘 TODO REVISADO – PEGAR E RODAR!",
+    "a": "2008",
+    "km": "A confirmar",
+    "imgs": [
+      "Palio 2008.jpeg"
+    ],
+    "galeria": [
+      "Palio 2008.jpeg",
+      "Palio 1.jpeg",
+      "Palio 2.jpeg",
+      "Palio 3.jpeg",
+      "Palio 4.jpeg",
+      "Palio 5.jpeg",
+      "Palio 6.jpeg",
+      "Palio 7.jpeg",
+      "Palio 8.jpeg",
+      "Palio 9.jpeg",
+      "Palio 10.jpeg",
+      "Palio 11.jpeg",
+      "Palio 12.jpeg",
+      "Palio 13.jpeg",
+      "Palio 14.jpeg",
+      "Palio 15.jpeg",
+      "Palio 16.jpeg",
+      "Palio 17.jpeg",
+      "Palio 18.jpeg"
+    ],
+    "p": "R$ 33.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Todo revisado, nada para fazer, 5 pneus novos.",
+    "it": [
+      "✅ Motor 1.4 Flex",
+      "✅ 5 pneus novos",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricas",
+      "✅ Alarme",
+      "✅ Central multimídia",
+      "✅ Câmera de ré",
+      "✅ Todo revisado"
+    ]
+  },
+  {
+    "id": "mobi",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Fiat Mobi 1.0 Flex",
+    "g": "🚗 BAIXA QUILOMETRAGEM – SEM LEILÃO E SEM SINISTRO!",
+    "a": "2017",
+    "km": "A confirmar",
+    "imgs": [
+      "Mobi 2017.jpeg"
+    ],
+    "galeria": [
+      "Mobi 2017.jpeg",
+      "Mobi 1.jpeg",
+      "Mobi 2.jpeg",
+      "Mobi 3.jpeg",
+      "Mobi 4.jpeg",
+      "Mobi 5.jpeg",
+      "Mobi 6.jpeg",
+      "Mobi 7.jpeg",
+      "Mobi 8.jpeg",
+      "Mobi 9.jpeg",
+      "Mobi 10.jpeg",
+      "Mobi 11.jpeg",
+      "Mobi 12.jpeg",
+      "Mobi 13.jpeg",
+      "Mobi 14.jpeg",
+      "Mobi 15.jpeg",
+      "Mobi 16.jpeg",
+      "Mobi 17.jpeg"
+    ],
+    "p": "R$ 41.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "🔄 Troco por veículo de menor valor",
+    "pr": "",
+    "al": "",
+    "obs": "Baixa quilometragem, sem sinistro e sem passagem por leilão.",
+    "it": [
+      "✅ Motor 1.0 Flex",
+      "✅ Ar-condicionado",
+      "✅ Direção hidráulica",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricas",
+      "✅ Alarme",
+      "✅ Airbag duplo",
+      "✅ Pneus novos"
+    ]
+  },
+  {
+    "id": "byd",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "BYD Song Plus Premium 1.5 DM-i Híbrido Plug-in",
+    "g": "⚡ HÍBRIDO PLUG-IN COM APENAS 19.800 KM!",
+    "a": "2025/2026",
+    "km": "19.800 km",
+    "imgs": [
+      "Song Plus 2026.jpeg"
+    ],
+    "galeria": [
+      "Song Plus 2026.jpeg",
+      "BYD 1.jpeg",
+      "BYD 2.jpeg",
+      "BYD 3.jpeg",
+      "BYD 4.jpeg",
+      "BYD 5.jpeg",
+      "BYD 6.jpeg",
+      "BYD 7.jpeg",
+      "BYD 8.jpeg",
+      "BYD 9.jpeg",
+      "BYD 10.jpeg",
+      "BYD 11.jpeg",
+      "BYD 12.jpeg",
+      "BYD 13.jpeg",
+      "BYD 14.jpeg",
+      "BYD 15.jpeg",
+      "BYD 16.jpeg",
+      "BYD 17.jpeg",
+      "BYD 18.jpeg",
+      "BYD 19.jpeg",
+      "BYD 20.jpeg"
+    ],
+    "p": "R$ 239.000,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Autonomia combinada de até 1.150 km, 240 cv combinados, 0-100 km/h em 8,1s. Inspeção rigorosa.",
+    "it": [
+      "✅ Híbrido Plug-in 240 cv",
+      "✅ Câmbio E-CVT",
+      "✅ Teto solar panorâmico",
+      "✅ Couro elétrico ventilado",
+      "✅ Tela giratória 12,8 pol",
+      "✅ Pacote ADAS completo",
+      "✅ Ar digital dual zone",
+      "✅ Rodas 19 pol + Keyless"
+    ]
+  },
+  {
+    "id": "fielder",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Toyota Corolla Fielder 1.8 XEi Automática",
+    "g": "🚘 COMPLETA, REVISADA E ABAIXO DA FIPE!",
+    "a": "2005",
+    "km": "A confirmar",
+    "imgs": [
+      "Fielder 2005.jpeg"
+    ],
+    "galeria": [
+      "Fielder 2005.jpeg",
+      "Fielder 1.jpeg",
+      "Fielder 2.jpeg",
+      "Fielder 3.jpeg",
+      "Fielder 4.jpeg",
+      "Fielder 5.jpeg",
+      "Fielder 6.jpeg",
+      "Fielder 7.jpeg",
+      "Fielder 8.jpeg",
+      "Fielder 9.jpeg",
+      "Fielder 10.jpeg",
+      "Fielder 11.jpeg",
+      "Fielder 12.jpeg",
+      "Fielder 13.jpeg",
+      "Fielder 14.jpeg",
+      "Fielder 15.jpeg",
+      "Fielder 16.jpeg",
+      "Fielder 17.jpeg",
+      "Fielder 18.jpeg"
+    ],
+    "p": "R$ 30.990,00",
+    "fipe": "Abaixo da Tabela FIPE",
+    "fin": 0,
+    "tr": "",
+    "pr": "",
+    "al": "🚨 Consta sinistro.",
+    "obs": "Veículo revisado, bancos de couro, automática e completa.",
+    "it": [
+      "✅ Motor 1.8 Flex",
+      "✅ Câmbio automático",
+      "✅ Ar-condicionado",
+      "✅ Direção hidráulica",
+      "✅ Bancos de couro",
+      "✅ Vidros, travas e alarme",
+      "✅ Rodas de liga + Milha",
+      "✅ Som original + Rabicho"
+    ]
+  },
+  {
+    "id": "uno08",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Fiat Uno 1.0 Flex 4 Portas Completo",
+    "g": "🚘 COMPLETO, PNEUS ZERO E DOC 2026 PAGO!",
+    "a": "2008",
+    "km": "126.000 km",
+    "imgs": [
+      "Uno 2008.jpeg"
+    ],
+    "galeria": [
+      "Uno 2008.jpeg",
+      "Uno 1.jpeg",
+      "Uno 2.jpeg",
+      "Uno 3.jpeg",
+      "Uno 4.jpeg",
+      "Uno 5.jpeg",
+      "Uno 6.jpeg",
+      "Uno 7.jpeg",
+      "Uno 8.jpeg",
+      "Uno 9.jpeg",
+      "Uno 10.jpeg",
+      "Uno 11.jpeg",
+      "Uno 12.jpeg",
+      "Uno 13.jpeg",
+      "Uno 14.jpeg",
+      "Uno 15.jpeg",
+      "Uno 16.jpeg"
+    ],
+    "p": "R$ 19.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "🚫 Não pego troca",
+    "pr": "🔒 Valor fixo, não abaixo o valor",
+    "al": "⚠️ TRANSPARÊNCIA TOTAL: ❌ Veículo remarcado e ❌ Passagem por leilão (por isso está nesse preço, sem surpresa na vistoria).",
+    "obs": "4 portas completo, apenas 126.000 km e documento 2026 pago.",
+    "it": [
+      "✅ Motor 1.0 Flex",
+      "✅ Ar-condicionado",
+      "✅ Direção hidráulica",
+      "✅ Vidros elétricos",
+      "✅ Travas elétricas",
+      "✅ Pneus zero",
+      "✅ 4 portas",
+      "✅ Doc 2026 pago"
+    ]
+  },
+  {
+    "id": "escort",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Ford Escort L 1.6 CHT",
+    "g": "🏆 RELÍQUIA PARA COLECIONADORES – ÚNICO DONO!",
+    "a": "1988",
+    "km": "57.000 km",
+    "imgs": [
+      "Escort 88.jpeg"
+    ],
+    "galeria": [
+      "Escort 88.jpeg",
+      "Escort 1.jpeg",
+      "Escort 2.jpeg",
+      "Escort 3.jpeg",
+      "Escort 4.jpeg",
+      "Escort 5.jpeg",
+      "Escort 6.jpeg",
+      "Escort 7.jpeg",
+      "Escort 8.jpeg",
+      "Escort 9.jpeg",
+      "Escort 10.jpeg",
+      "Escort 11.jpeg",
+      "Escort 12.jpeg",
+      "Escort 13.jpeg",
+      "Escort 14.jpeg"
+    ],
+    "p": "R$ 27.990,00",
+    "fipe": "",
+    "fin": 0,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "👤 Único dono! Apenas 57.000 km originais comprovados. Cápsula do tempo com originalidade preservada, IPVA pago e tudo funcionando.",
+    "it": [
+      "✅ Motor CHT 1.6 Álcool",
+      "✅ Câmbio manual 5 marchas",
+      "✅ Único dono",
+      "✅ 57.000 km originais",
+      "✅ Tudo funcionando",
+      "✅ Documentação em dia"
+    ]
+  },
+  {
+    "id": "cg24",
+    "vendido": false,
+    "d": 0,
+    "t": "moto",
+    "n": "Honda CG 160 Start",
+    "g": "✅ APENAS 4 MIL KM – ÚNICO DONO!",
+    "a": "2024",
+    "km": "4.000 km",
+    "imgs": [
+      "CG 160 2024.jpeg"
+    ],
+    "galeria": [
+      "CG 160 2024.jpeg",
+      "CG 2024 1.jpeg",
+      "CG 2024 2.jpeg",
+      "CG 2024 3.jpeg",
+      "CG 2024 4.jpeg",
+      "CG 2024 5.jpeg"
+    ],
+    "p": "R$ 13.990,00",
+    "fipe": "",
+    "fin": 1,
+    "tr": "",
+    "pr": "",
+    "al": "⚠️ Consta média monta (possui laudos do INMETRO).",
+    "obs": "Único dono, nota fiscal de fábrica, laudos do INMETRO, manual e chave reserva.",
+    "it": [
+      "✅ Apenas 4.000 km",
+      "✅ Único dono",
+      "✅ Laudos do INMETRO",
+      "✅ Nota fiscal de fábrica",
+      "✅ Pneus novos",
+      "✅ Manual e chave reserva"
+    ]
+  },
+  {
+    "id": "montana",
+    "vendido": false,
+    "d": 0,
+    "t": "carro",
+    "n": "Chevrolet Montana Sport 1.8 Flex (Preparada)",
+    "g": "🔥 PROJETO FORJADO COM FT450 – FORTE E BEM MONTADO!",
+    "a": "2005",
+    "km": "A confirmar",
+    "imgs": [
+      "Montana 2005.jpeg"
+    ],
+    "galeria": [
+      "Montana 2005.jpeg",
+      "Montana 1.jpeg",
+      "Montana 2.jpeg",
+      "Montana 3.jpeg",
+      "Montana 4.jpeg",
+      "Montana 5.jpeg",
+      "Montana 6.jpeg",
+      "Montana 7.jpeg",
+      "Montana 8.jpeg",
+      "Montana 9.jpeg",
+      "Montana 10.jpeg",
+      "Montana 11.jpeg",
+      "Montana 12.jpeg",
+      "Montana 13.jpeg",
+      "Montana 14.jpeg",
+      "Montana 15.jpeg",
+      "Montana 16.jpeg",
+      "Montana 17.jpeg",
+      "Montana 18.jpeg",
+      "Montana 19.jpeg",
+      "Montana 20.jpeg"
+    ],
+    "p": "R$ 44.990,00",
+    "fipe": "",
+    "fin": 0,
+    "tr": "",
+    "pr": "",
+    "al": "",
+    "obs": "Pickup preparada com peças de qualidade, ronco encorpado e muito desempenho.",
+    "it": [
+      "✅ Motor 1.8 Flex + FT450",
+      "✅ Pistões AFP + Bielas Powertech",
+      "✅ Coletor 4x1 + Inox 2,5 pol",
+      "✅ Freio a disco 4 rodas (Astra SS)",
+      "✅ Ar-condicionado e Direção",
+      "✅ Iluminação 100% LED",
+      "✅ Rodas 17 pol Vectra Millennium",
+      "✅ Polia billet + Bobinas Onix"
+    ]
+  }
+];
 
       let veiculos = VEICULOS_ORIGINAIS;
       try {
