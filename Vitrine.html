@@ -642,7 +642,7 @@
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
-        <img src="logo 1.jpeg" alt="Markinho's Veículos" onerror="this.src='logo 1.jpg'" />
+        <img src="logo%201.jpeg" alt="Markinho's Veículos" data-base="logo 1" onerror="tentarProximaExt(this)" />
         <div class="brand-text">
           <h1>Markinho's Veículos</h1>
           <span>REVENDA NO PARTICULAR • NÃO SOMOS LOJA</span>
@@ -658,7 +658,7 @@
 
   <!-- BANNER PRINCIPAL -->
   <section class="hero-banner">
-    <img src="logo 2.jpeg" alt="Revenda no Particular - Não Somos Loja" onerror="this.src='logo 2.jpg'" />
+    <img src="logo%202.jpeg" alt="Revenda no Particular - Não Somos Loja" data-base="logo 2" onerror="tentarProximaExt(this)" />
   </section>
 
   <!-- FILTROS E BUSCA -->
@@ -726,8 +726,8 @@
       <div class="admin-field">
         <label>Extensão das Fotos</label>
         <select id="admExt">
-          <option value="jpg">.jpg</option>
           <option value="jpeg">.jpeg</option>
+          <option value="jpg">.jpg</option>
           <option value="png">.png</option>
         </select>
       </div>
@@ -758,7 +758,7 @@
       <button class="modal-close" onclick="fecharModal()">✕</button>
       <div class="gallery-main">
         <button class="gallery-nav gallery-prev" onclick="mudarFoto(-1)">‹</button>
-        <img id="modalMainImg" src="" alt="Foto do veículo" />
+        <img id="modalMainImg" src="" alt="Foto do veículo" onerror="tentarProximaExt(this)" />
         <button class="gallery-nav gallery-next" onclick="mudarFoto(1)">›</button>
         <div class="gallery-counter" id="galleryCounter">1 / 1</div>
       </div>
@@ -784,6 +784,19 @@
   <script>
     const WHATSAPP_NUMERO = "5543984881330";
     const SENHA_ADMIN = "markinhos2026";
+    const VERSAO_STORAGE = "markinhos_veiculos_v2";
+
+    // FUNÇÃO INTELIGENTE QUE TESTA AUTOMATICAMENTE .jpeg, .jpg, .JPG, .JPEG, .png
+    const EXTENSOES_TESTE = ["jpeg", "jpg", "JPG", "JPEG", "png"];
+    function tentarProximaExt(imgEl) {
+      const base = imgEl.dataset.base;
+      if (!base) return;
+      let tentativa = parseInt(imgEl.dataset.try || "0", 10) + 1;
+      if (tentativa < EXTENSOES_TESTE.length) {
+        imgEl.dataset.try = tentativa;
+        imgEl.src = encodeURI(`${base}.${EXTENSOES_TESTE[tentativa]}`);
+      }
+    }
 
     const VEICULOS_INICIAIS = [
       {
@@ -795,9 +808,23 @@
         preco: "R$ 15.990,00",
         baseFoto: "Corsa",
         qtdFotos: 13,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 CHEVROLET CORSA HATCH 2002 – COMPLETO\n\nVeículo completo, motor 1.0, ótimo para quem procura economia, conforto e praticidade!\n\n✅ Motor 1.0\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros elétricos\n✅ Travas elétricas\n✅ Alarme\n✅ Som ambiente\n✅ Documentação em dia\n\n📍 Jacarezinho - PR\n• Revenda no particular, não somos loja!\n• Não aceito trocas • Não abaixo o valor • Não faço na promissória."
+      },
+      {
+        id: "argo-drive-2020",
+        titulo: "Fiat Argo Drive 1.0 Flex",
+        categoria: "carro",
+        ano: "2020",
+        km: "A consultar",
+        preco: "A consultar",
+        baseFoto: "Argo",
+        capaEspecial: "Argo 2020",
+        qtdFotos: 15,
+        ext: "jpeg",
+        vendido: false,
+        descricao: "🚗 FIAT ARGO DRIVE 1.0 FLEX (2020) – COMPLETO E ECONÔMICO!\n\n✅ Motor 1.0 Flex\n✅ Ar-condicionado\n✅ Direção elétrica\n✅ Vidros e travas elétricas\n✅ Alarme\n✅ 4 Pneus novos\n✅ Multimídia\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "byd-dolphin",
@@ -808,7 +835,7 @@
         preco: "A consultar",
         baseFoto: "BYD",
         qtdFotos: 20,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "⚡ BYD DOLPHIN GS – 100% ELÉTRICO\n\nTecnologia de ponta, altíssima economia e conforto superior.\n\n✅ Câmbio automático\n✅ Multimídia giratória com câmera 360°\n✅ Ar-condicionado digital\n✅ Chave presencial e partida por botão\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -821,7 +848,7 @@
         preco: "A consultar",
         baseFoto: "Toro",
         qtdFotos: 13,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🛻 FIAT TORO VOLCANO 2.0 TURBO DIESEL 4x4 (2019)\n\n✅ Motor 2.0 Turbo Diesel\n✅ Câmbio Automático\n✅ Tração 4x4\n✅ Completa de tudo, interior impecável\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -834,7 +861,7 @@
         preco: "A consultar",
         baseFoto: "Toro vermelha",
         qtdFotos: 6,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🛻 FIAT TORO FREEDOM 1.8 FLEX AUTOMÁTICA (2020)\n\n✅ Motor 1.8 Flex\n✅ Câmbio Automático\n✅ Ar-condicionado digital dual zone\n✅ Direção elétrica, vidros e travas\n✅ Capota marítima e protetor de caçamba\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -847,7 +874,7 @@
         preco: "A consultar",
         baseFoto: "Strada",
         qtdFotos: 9,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🛻 FIAT STRADA WORKING HARD 1.4 CABINE DUPLA (2019)\n\n✅ Motor 1.4 Fire Flex\n✅ Cabine Dupla\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -860,7 +887,7 @@
         preco: "A consultar",
         baseFoto: "Montana",
         qtdFotos: 20,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🛻 CHEVROLET MONTANA 1.4 ECONOFLEX\n\nÓtima opção para trabalho e dia a dia.\n\n✅ Motor 1.4 Econoflex\n✅ Caçamba espaçosa\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -873,7 +900,7 @@
         preco: "A consultar",
         baseFoto: "HB20",
         qtdFotos: 8,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 HYUNDAI HB20S COMFORT PLUS 1.0 TURBO AUTOMÁTICO\n\n✅ Motor 1.0 Turbo\n✅ Câmbio Automático\n✅ Ar-condicionado, direção hidráulica\n✅ Vidros e travas elétricas nas 4 portas\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -886,7 +913,7 @@
         preco: "A consultar",
         baseFoto: "Fielder",
         qtdFotos: 18,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 TOYOTA COROLLA FIELDER XEi 1.8\n\nConforto, espaço e mecânica Toyota reconhecida.\n\n✅ Motor 1.8\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Trio elétrico\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -899,7 +926,7 @@
         preco: "A consultar",
         baseFoto: "g6",
         qtdFotos: 10,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 VOLKSWAGEN GOL G6 1.0 FLEX (2013)\n\n✅ Motor 1.0 Flex\n✅ Alarme e trava elétrica\n✅ Vidro elétrico\n✅ Farol de milha e engate\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -912,7 +939,7 @@
         preco: "A consultar",
         baseFoto: "EcoSport",
         qtdFotos: 9,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚙 FORD ECOSPORT XL 1.6 FLEX (2010)\n\nRobustez, espaço e versatilidade!\n\n✅ Motor 1.6 Flex\n✅ Direção hidráulica\n✅ Ar-condicionado gelando\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -925,7 +952,7 @@
         preco: "A consultar",
         baseFoto: "Mobi",
         qtdFotos: 17,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 FIAT MOBI 1.0 FLEX (2017)\n\nCompacto, ágil e muito econômico para o dia a dia.\n\n✅ Motor 1.0 Flex\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -938,7 +965,7 @@
         preco: "A consultar",
         baseFoto: "Palio",
         qtdFotos: 18,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 FIAT PALIO ELX 1.4 FLEX (2008)\n\n✅ Motor 1.4 Fire Flex\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -951,7 +978,7 @@
         preco: "A consultar",
         baseFoto: "Weekend",
         qtdFotos: 8,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 FIAT PALIO WEEKEND TREKKING 1.6\n\n✅ Motor 1.6 16V\n✅ Suspensão elevada Trekking\n✅ Ar-condicionado e direção hidráulica\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -964,7 +991,7 @@
         preco: "A consultar",
         baseFoto: "uno",
         qtdFotos: 16,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 FIAT UNO MILLE 1.0 FLEX (2013)\n\nEconomia e manutenção barata.\n\n✅ Motor 1.0 Fire Flex\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -977,7 +1004,7 @@
         preco: "A consultar",
         baseFoto: "Uno 2012",
         qtdFotos: 3,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 FIAT UNO VIVACE 1.0 FLEX (2012)\n\n✅ Motor 1.0 Flex\n✅ Ótimo estado de conservação\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -990,7 +1017,7 @@
         preco: "A consultar",
         baseFoto: "Escort",
         qtdFotos: 14,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🚗 FORD ESCORT\n\n✅ Ótimo custo-benefício\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -1003,7 +1030,7 @@
         preco: "A consultar",
         baseFoto: "CG 2024",
         qtdFotos: 5,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🏍️ HONDA CG 160 START (2024)\n\n✅ Partida elétrica\n✅ Freios CBS\n✅ Seminovíssima, documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -1016,7 +1043,7 @@
         preco: "A consultar",
         baseFoto: "CG 160",
         qtdFotos: 8,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🏍️ HONDA CG 160 FAN FLEX (2020)\n\n✅ Motor 160cc Flex\n✅ Partida elétrica\n✅ Rodas de liga leve e freio a disco\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -1029,7 +1056,7 @@
         preco: "A consultar",
         baseFoto: "Biz",
         qtdFotos: 8,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🏍️ HONDA BIZ 125\n\nPraticidade e economia para o dia a dia.\n\n✅ Câmbio semiautomático\n✅ Porta-objetos sob o banco\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
       },
@@ -1042,29 +1069,33 @@
         preco: "A consultar",
         baseFoto: "intruder",
         qtdFotos: 10,
-        ext: "jpg",
+        ext: "jpeg",
         vendido: false,
         descricao: "🏍️ SUZUKI INTRUDER 125 (2009/2010)\n\nRelíquia! Apenas 46 mil km originais.\n\n✅ Partida elétrica\n✅ Freio a disco dianteiro\n✅ Excelente conservação\n\n📍 Jacarezinho - PR • Revenda no particular."
       }
     ];
 
-    let veiculos = JSON.parse(localStorage.getItem("markinhos_veiculos_v1")) || VEICULOS_INICIAIS;
+    let veiculos = JSON.parse(localStorage.getItem(VERSAO_STORAGE)) || VEICULOS_INICIAIS;
     let filtroAtual = "todos";
     let buscaAtual = "";
     let modalVeiculoAtual = null;
     let modalFotoIndex = 0;
 
     function salvarLocal() {
-      localStorage.setItem("markinhos_veiculos_v1", JSON.stringify(veiculos));
+      localStorage.setItem(VERSAO_STORAGE, JSON.stringify(veiculos));
       atualizarTextareaExport();
     }
 
     function gerarListaFotos(v) {
-      const fotos = [];
+      const bases = [];
       for (let i = 1; i <= v.qtdFotos; i++) {
-        fotos.push(`${v.baseFoto} ${i}.${v.ext}`);
+        if (i === 1 && v.capaEspecial) {
+          bases.push(v.capaEspecial);
+        } else {
+          bases.push(`${v.baseFoto} ${i}`);
+        }
       }
-      return fotos;
+      return bases;
     }
 
     function renderizarVitrine() {
@@ -1087,7 +1118,8 @@
       }
 
       filtrados.forEach(v => {
-        const capa = `${v.baseFoto} 1.${v.ext}`;
+        const baseCapa = v.capaEspecial ? v.capaEspecial : `${v.baseFoto} 1`;
+        const capaUrl = encodeURI(`${baseCapa}.${v.ext}`);
         const msgWhats = encodeURIComponent(`Olá! Vi o anúncio do *${v.titulo}* na vitrine da Markinho's Veículos e tenho interesse.`);
         const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${msgWhats}`;
 
@@ -1095,7 +1127,7 @@
         card.className = "card";
         card.innerHTML = `
           <div class="card-image-wrapper" onclick="abrirModal('${v.id}')">
-            <img src="${capa}" alt="${v.titulo}" loading="lazy" />
+            <img src="${capaUrl}" data-base="${baseCapa}" alt="${v.titulo}" loading="lazy" onerror="tentarProximaExt(this)" />
             ${v.vendido ? `<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>` : ""}
           </div>
           <div class="card-body">
@@ -1156,11 +1188,13 @@
 
       const thumbsContainer = document.getElementById("galleryThumbs");
       thumbsContainer.innerHTML = "";
-      const fotos = gerarListaFotos(v);
+      const bases = gerarListaFotos(v);
 
-      fotos.forEach((src, idx) => {
+      bases.forEach((base, idx) => {
         const thumb = document.createElement("img");
-        thumb.src = src;
+        thumb.src = encodeURI(`${base}.${v.ext}`);
+        thumb.dataset.base = base;
+        thumb.onerror = function () { tentarProximaExt(this); };
         thumb.onclick = () => selecionarFoto(idx);
         thumbsContainer.appendChild(thumb);
       });
@@ -1171,13 +1205,17 @@
 
     function selecionarFoto(idx) {
       if (!modalVeiculoAtual) return;
-      const fotos = gerarListaFotos(modalVeiculoAtual);
-      if (idx < 0) idx = fotos.length - 1;
-      if (idx >= fotos.length) idx = 0;
+      const bases = gerarListaFotos(modalVeiculoAtual);
+      if (idx < 0) idx = bases.length - 1;
+      if (idx >= bases.length) idx = 0;
       modalFotoIndex = idx;
 
-      document.getElementById("modalMainImg").src = fotos[idx];
-      document.getElementById("galleryCounter").textContent = `${idx + 1} / ${fotos.length}`;
+      const mainImg = document.getElementById("modalMainImg");
+      mainImg.dataset.try = "0";
+      mainImg.dataset.base = bases[idx];
+      mainImg.src = encodeURI(`${bases[idx]}.${modalVeiculoAtual.ext}`);
+
+      document.getElementById("galleryCounter").textContent = `${idx + 1} / ${bases.length}`;
 
       const thumbs = document.querySelectorAll("#galleryThumbs img");
       thumbs.forEach((t, i) => t.classList.toggle("active", i === idx));
@@ -1314,7 +1352,7 @@
 
     function resetarPadrao() {
       if (!confirm("Isso vai restaurar a lista original definida no código HTML. Continuar?")) return;
-      localStorage.removeItem("markinhos_veiculos_v1");
+      localStorage.removeItem(VERSAO_STORAGE);
       veiculos = [...VEICULOS_INICIAIS];
       renderizarVitrine();
       renderizarListaAdmin();
