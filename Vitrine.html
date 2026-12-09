@@ -303,14 +303,73 @@
       justify-content: center;
       cursor: pointer;
       overflow: hidden;
+      min-height: 360px;
     }
     .featured-img-box img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      max-height: 520px;
+      object-fit: cover;
       display: block;
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.45s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .featured-img-box:hover img { transform: scale(1.025); }
+    .feat-carousel-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 6;
+      background: rgba(15, 23, 42, 0.72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .feat-carousel-nav:hover {
+      background: var(--accent);
+      border-color: #ffffff;
+    }
+    .feat-prev { left: 12px; }
+    .feat-next { right: 12px; }
+    .feat-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      padding: 6px 10px;
+      border-radius: 999px;
+      max-width: 90%;
+      overflow: hidden;
+    }
+    .feat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+    .feat-dot.active {
+      background: #f59e0b;
+      width: 18px;
+      border-radius: 999px;
+    }
     .featured-body {
       padding: 26px;
       display: flex;
@@ -547,18 +606,25 @@
     .footer-logos {
       display: inline-flex;
       align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
+      justify-content: center;
+      margin-bottom: 18px;
     }
     .footer-logos img {
-      height: 68px;
-      width: auto;
-      border-radius: 14px;
-      object-fit: contain;
-      background: #ffffff;
-      border: 2px solid rgba(255, 255, 255, 0.2);
-      padding: 3px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0b1120;
+      border: 3px solid #f59e0b;
+      padding: 0;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+    .wpp-no-call {
+      margin-top: 7px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #b91c1c;
     }
     .admin-btn-open {
       margin-top: 18px;
@@ -597,7 +663,9 @@
     .lb-close { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); color: #fff; font-size: 1.2rem; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; font-weight: 700; }
     .lb-close:hover { background: #dc2626; border-color: #dc2626; }
     .lb-stage { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; max-width: 1120px; width: 100%; margin: 8px auto; min-height: 0; }
-    .lb-stage img { max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: 14px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7); }
+    .lb-stage img { max-width: 100%; max-height: 72vh; object-fit: contain; border-radius: 14px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7); transition: opacity 0.3s ease; }
+    .lb-timer-bar { max-width: 1120px; width: 100%; height: 4px; background: rgba(255,255,255,0.14); border-radius: 999px; overflow: hidden; margin: 2px auto 0; }
+    .lb-timer-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #0ea5e9, #f59e0b); }
     .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(15, 23, 42, 0.85); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); width: 46px; height: 46px; border-radius: 50%; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .lb-nav:hover { background: var(--accent); color: #ffffff; border-color: var(--accent); }
     .lb-prev { left: 10px; }
@@ -732,11 +800,10 @@
 
   <footer>
     <div class="footer-logos">
-      <img src="logo%201.jpeg" data-lidx="0" alt="Logo 1" onerror="tryLogo(this, 1)" />
-      <img src="Logo%202.jpeg" data-lidx="1" alt="Logo 2" onerror="tryLogo(this, 2)" />
+      <img src="logo%201.jpeg" data-lidx="0" alt="Markinho's Veículos" onerror="tryLogo(this, 1)" />
     </div><br />
     <strong>Markinho's Veículos – Revenda no Particular (Não somos loja)</strong>
-    <div class="footer-sub">Jacarezinho - PR • WhatsApp: (43) 98488-1330 • Não fazemos na promissória.</div>
+    <div class="footer-sub">Jacarezinho - PR • WhatsApp: (43) 98488-1330 (Não atendemos ligações) • Não fazemos na promissória.</div>
     <button type="button" class="admin-btn-open" onclick="abrirAdmin()">🔒 Área Admin</button>
   </footer>
 
@@ -749,6 +816,7 @@
       </div>
       <button type="button" id="lbClose" class="lb-close" title="Fechar (ESC)">✕</button>
     </div>
+    <div class="lb-timer-bar"><div id="lbTimerFill" class="lb-timer-fill"></div></div>
     <div class="lb-stage">
       <button type="button" id="lbPrev" class="lb-nav lb-prev" title="Anterior">‹</button>
       <img id="lbMainImg" src="" alt="Foto do veículo" />
@@ -761,7 +829,7 @@
     window.addEventListener("DOMContentLoaded", function () {
       const WHATSAPP_NUM = "5543984881330";
       const SENHA_ADMIN = "markinhos2026";
-      const STORAGE_KEY = "markinhos_vitrine_v16";
+      const STORAGE_KEY = "markinhos_vitrine_v17";
 
       function seq(capa, base, qtd) {
         const arr = [capa];
@@ -981,6 +1049,10 @@
       let currentFilter = "todos";
       let lbPhotos = [];
       let lbIndex = 0;
+      let lbTimer = null;
+      let featPhotos = [];
+      let featIndex = 0;
+      let featTimer = null;
 
       function salvarStorage() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(veiculos));
@@ -1000,6 +1072,23 @@
         });
       }
 
+      function reiniciarTimerLightbox() {
+        if (lbTimer) clearInterval(lbTimer);
+        const fill = document.getElementById("lbTimerFill");
+        if (fill) {
+          fill.style.transition = "none";
+          fill.style.width = "0%";
+          void fill.offsetWidth;
+          fill.style.transition = "width 10s linear";
+          fill.style.width = "100%";
+        }
+        lbTimer = setInterval(function () {
+          if (lightbox.classList.contains("open")) {
+            navegarGaleria(1);
+          }
+        }, 10000);
+      }
+
       function updateLightbox() {
         if (!lbPhotos.length) return;
         lbMainImg.src = encodeURI(lbPhotos[lbIndex]);
@@ -1016,6 +1105,7 @@
         const vis = getVisibleThumbs();
         const pos = vis.findIndex(function (t) { return parseInt(t.getAttribute("data-gidx"), 10) === lbIndex; });
         lbCounter.textContent = (pos >= 0 ? pos + 1 : 1) + " / " + (vis.length || 1);
+        reiniciarTimerLightbox();
       }
 
       function navegarGaleria(delta) {
@@ -1028,11 +1118,11 @@
         updateLightbox();
       }
 
-      window.openGallery = function (vehicleId) {
+      window.openGallery = function (vehicleId, startIndex) {
         const v = veiculos.find(function (item) { return item.id === vehicleId; });
         if (!v || !v.galeria || !v.galeria.length) return;
         lbPhotos = v.galeria;
-        lbIndex = 0;
+        lbIndex = typeof startIndex === "number" ? startIndex : 0;
         lbTitle.textContent = v.n + " (" + v.a + ")";
         lbThumbs.innerHTML = lbPhotos.map(function (src, idx) {
           return '<img src="' + encodeURI(src) + '" data-gidx="' + idx + '" alt="Foto ' + (idx + 1) + '" onerror="this.style.display=\'none\'; updateCounterSafe();" />';
@@ -1053,6 +1143,7 @@
       };
 
       function closeGallery() {
+        if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
         lightbox.classList.remove("open");
         document.body.style.overflow = "";
       }
@@ -1115,19 +1206,63 @@
         h += '<div>❌ Não faço na promissória</div>';
         h += '<div>📌 <strong>Revenda no particular – Não somos loja</strong></div>';
         h += '<div>📍 Jacarezinho - PR • WhatsApp: (43) 98488-1330</div>';
-        h += '<div style="margin-top:5px;color:#0284c7;"><strong>Entre em contato pelo WhatsApp e agende sua visita!</strong></div></div>';
+        h += '<div style="margin-top:5px;color:#0284c7;"><strong>Entre em contato pelo WhatsApp e agende sua visita!</strong></div>';
+        h += '<div style="color:#b91c1c;"><strong>⚠️ Não atendemos ligações</strong></div></div>';
         return h;
+      }
+
+      function updateFeaturedSlide() {
+        const imgEl = document.getElementById("featSlideImg");
+        if (!imgEl || !featPhotos.length) return;
+        imgEl.style.opacity = "0.25";
+        setTimeout(function () {
+          imgEl.src = encodeURI(featPhotos[featIndex]);
+          imgEl.style.opacity = "1";
+        }, 140);
+        document.querySelectorAll(".feat-dot").forEach(function (dot, idx) {
+          dot.classList.toggle("active", idx === featIndex);
+        });
+      }
+
+      window.stepFeaturedSlide = function (delta, ev) {
+        if (ev) ev.stopPropagation();
+        if (!featPhotos.length) return;
+        featIndex = (featIndex + delta + featPhotos.length) % featPhotos.length;
+        updateFeaturedSlide();
+        reiniciarTimerDestaque();
+      };
+
+      window.goFeaturedSlide = function (idx, ev) {
+        if (ev) ev.stopPropagation();
+        featIndex = idx;
+        updateFeaturedSlide();
+        reiniciarTimerDestaque();
+      };
+
+      function reiniciarTimerDestaque() {
+        if (featTimer) clearInterval(featTimer);
+        if (featPhotos.length <= 1) return;
+        featTimer = setInterval(function () {
+          featIndex = (featIndex + 1) % featPhotos.length;
+          updateFeaturedSlide();
+        }, 4500);
       }
 
       function renderFeatured(v) {
         const c = document.getElementById("featuredContainer");
+        if (featTimer) { clearInterval(featTimer); featTimer = null; }
         if (!v) { c.innerHTML = ""; return; }
-        const dataImgs = JSON.stringify(v.imgs).replace(/"/g, "&quot;");
+        featPhotos = (v.galeria && v.galeria.length) ? v.galeria : v.imgs;
+        featIndex = 0;
         const soldHtml = v.vendido ? '<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>' : '';
         const btnHtml = v.vendido
           ? '<span class="btn-wpp disabled">Veículo Vendido</span>'
-          : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">Falar direto com o proprietário no WhatsApp</a>';
-        c.innerHTML = '<div class="featured-card"><div class="featured-img-box" onclick="openGallery(\'' + v.id + '\')" title="Clique na foto para abrir a galeria">' + soldHtml + '<img src="' + encodeURI(v.imgs[0]) + '" data-imgs="' + dataImgs + '" data-idx="0" onerror="tryNextImg(this)" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.55rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.9rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
+          : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">Falar direto com o proprietário no WhatsApp</a><div class="wpp-no-call">⚠️ Não atendemos ligações — somente mensagens no WhatsApp</div>';
+        const navHtml = featPhotos.length > 1
+          ? '<button type="button" class="feat-carousel-nav feat-prev" onclick="stepFeaturedSlide(-1, event)" title="Foto anterior">‹</button><button type="button" class="feat-carousel-nav feat-next" onclick="stepFeaturedSlide(1, event)" title="Próxima foto">›</button><div class="feat-dots">' + featPhotos.map(function (_, i) { return '<button type="button" class="feat-dot' + (i === 0 ? ' active' : '') + '" onclick="goFeaturedSlide(' + i + ', event)"></button>'; }).join("") + '</div>'
+          : '';
+        c.innerHTML = '<div class="featured-card"><div class="featured-img-box" onclick="openGallery(\'' + v.id + '\', featIndex)" title="Clique na foto para ampliar">' + soldHtml + navHtml + '<img id="featSlideImg" src="' + encodeURI(featPhotos[0]) + '" onerror="stepFeaturedSlide(1)" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.55rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.9rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
+        reiniciarTimerDestaque();
       }
 
       function renderCards() {
@@ -1162,7 +1297,7 @@
           const soldHtml = v.vendido ? '<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>' : '';
           const btnHtml = v.vendido
             ? '<span class="btn-wpp disabled">Veículo Vendido</span>'
-            : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">Chamar no WhatsApp</a>';
+            : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">Chamar no WhatsApp</a><div class="wpp-no-call">⚠️ Não atendemos ligações</div>';
           return '<article class="card"><div class="card-img-wrap" onclick="openGallery(\'' + v.id + '\')" title="Clique na foto para abrir a galeria">' + soldHtml + '<img src="' + encodeURI(v.imgs[0]) + '" data-imgs="' + dataImgs + '" data-idx="0" onerror="tryNextImg(this)" alt="' + v.n + '" /></div><div class="card-body"><div class="hook">' + v.g + '</div><h2 class="title">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ KM: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.al ? '<div class="alert-box">' + v.al + '</div>' : '') + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '<div class="price-row">' + (v.fipe ? '<div class="fipe">' + v.fipe + '</div>' : '') + '<div class="price">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></article>';
         }).join("");
       }
