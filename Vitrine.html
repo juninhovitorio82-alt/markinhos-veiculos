@@ -1346,7 +1346,7 @@
           imgEl.style.opacity = "1";
           imgEl.src = encodeURI(list[featIndex]);
         } else {
-          imgEl.style.opacity = "0.75";
+          imgEl.style.opacity = "0.78";
           setTimeout(function () {
             imgEl.src = encodeURI(list[featIndex]);
             imgEl.style.opacity = "1";
@@ -1393,11 +1393,11 @@
             featIndex = (featIndex + 1) % list.length;
             updateFeaturedSlide(false);
           }
-        }, 1800);
+        }, 2000);
       }
 
       function bindFeatured360(box, vehicleId) {
-        const sensitivity = 18; // pixels por frame para giro suave 360°
+        const sensitivity = 18;
 
         function onStart(clientX) {
           featDragActive = true;
@@ -1451,12 +1451,8 @@
             onMove(e.touches[0].clientX);
           }
         }, { passive: true });
-        box.addEventListener("touchend", function () {
-          onEnd();
-        });
-        box.addEventListener("touchcancel", function () {
-          onEnd();
-        });
+        box.addEventListener("touchend", onEnd);
+        box.addEventListener("touchcancel", onEnd);
 
         box.addEventListener("click", function (e) {
           if (e.target.closest("button")) return;
@@ -1480,7 +1476,6 @@
         featValidPhotos = featPhotos.slice();
         featIndex = 0;
 
-        // Pré-carrega todas as fotos do 360° e filtra as existentes para giro instantâneo sem falha
         const loadedList = new Array(featPhotos.length).fill(null);
         featPhotos.forEach(function (src, i) {
           const pre = new Image();
@@ -1508,7 +1503,7 @@
           ? '<span class="btn-wpp disabled">Veículo Vendido</span>'
           : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">Falar direto com o proprietário no WhatsApp</a><div class="wpp-no-call">⚠️ NÃO ATENDEMOS LIGAÇÕES</div>';
         const badge360Html = featPhotos.length > 1
-          ? '<div class="badge-360">🔄 <span>360°</span> Arraste para girar</div><button type="button" class="btn-360-expand" onclick="openGallery(\'' + v.id + '\', 0); event.stopPropagation();" title="Abrir em tela cheia">🔍 Ampliar</button>'
+          ? '<div class="badge-360">🔄 <span>360°</span> Arraste para girar</div><button type="button" id="btn360Expand" class="btn-360-expand" title="Abrir em tela cheia">🔍 Ampliar</button>'
           : '';
         const navHtml = featPhotos.length > 1
           ? '<button type="button" class="feat-carousel-nav feat-prev" onclick="stepFeaturedSlide(-1, event)" title="Girar à esquerda">‹</button><button type="button" class="feat-carousel-nav feat-next" onclick="stepFeaturedSlide(1, event)" title="Girar à direita">›</button><div id="featDotsBar" class="feat-dots">' + featPhotos.map(function (_, i) { return '<button type="button" class="feat-dot' + (i === 0 ? ' active' : '') + '" onclick="goFeaturedSlide(' + i + ', event)"></button>'; }).join("") + '</div>'
@@ -1516,6 +1511,16 @@
         c.innerHTML = '<div class="featured-card"><div id="feat360Box" class="featured-img-box" onmouseenter="pausarDestaque()" onmouseleave="retomarDestaque()" title="Arraste para os lados para girar 360° ou clique para ampliar">' + soldHtml + badge360Html + navHtml + '<img id="featSlideImg" src="' + encodeURI(featPhotos[0]) + '" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.55rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.9rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
         const boxEl = document.getElementById("feat360Box");
         if (boxEl) bindFeatured360(boxEl, v.id);
+        const expandBtn = document.getElementById("btn360Expand");
+        if (expandBtn) {
+          expandBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            const list = featValidPhotos.length ? featValidPhotos : featPhotos;
+            const currentSrc = list[featIndex] || featPhotos[0];
+            const origIdx = Math.max(0, featPhotos.indexOf(currentSrc));
+            openGallery(v.id, origIdx);
+          });
+        }
         reiniciarTimerDestaque();
       }
 
