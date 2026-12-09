@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Markinho's Veículos | Revenda no Particular</title>
-  <link rel="icon" type="image/jpeg" href="logo 1.jpeg" />
+  <link rel="icon" type="image/jpeg" href="logo%201.jpeg" />
   <style>
     :root {
-      --bg-dark: #0b1120;
-      --bg-card: #131c31;
-      --bg-card-hover: #19243e;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --navy-brand: #0f172a;
+      --navy-light: #1e293b;
       --accent-orange: #f97316;
       --accent-orange-hover: #ea580c;
-      --accent-green: #22c55e;
-      --accent-red: #ef4444;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border-color: #1e293b;
+      --accent-green: #16a34a;
+      --accent-green-hover: #15803d;
+      --accent-red: #dc2626;
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
     }
 
     * {
@@ -27,19 +29,19 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg-page);
+      color: var(--text-dark);
       line-height: 1.5;
     }
 
-    /* HEADER / NAVBAR */
+    /* CABEÇALHO CLARO E PROFISSIONAL */
     header {
-      background: rgba(11, 17, 32, 0.95);
-      border-bottom: 1px solid var(--border-color);
+      background: #ffffff;
+      border-bottom: 3px solid var(--accent-orange);
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
     }
 
     .nav-container {
@@ -58,22 +60,35 @@
       align-items: center;
       gap: 14px;
       text-decoration: none;
-      color: var(--text-main);
+      color: var(--text-dark);
     }
 
-    .brand img {
-      width: 56px;
-      height: 56px;
+    .brand-logo-wrap {
+      width: 60px;
+      height: 60px;
       border-radius: 50%;
-      object-fit: cover;
       border: 2px solid var(--accent-orange);
+      background: var(--navy-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .brand-text h1 {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
+      color: var(--navy-brand);
     }
 
     .brand-text span {
@@ -81,16 +96,10 @@
       background: var(--accent-red);
       color: #fff;
       font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 4px;
-      letter-spacing: 0.4px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
     }
 
     .btn-whats-top {
@@ -98,39 +107,69 @@
       color: #fff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.9rem;
-      padding: 10px 16px;
-      border-radius: 8px;
+      font-size: 0.92rem;
+      padding: 11px 18px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: opacity 0.2s;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+      transition: background 0.2s, transform 0.15s;
     }
 
     .btn-whats-top:hover {
-      opacity: 0.9;
+      background: var(--accent-green-hover);
+      transform: translateY(-1px);
     }
 
-    /* BANNER PRINCIPAL (LOGO 2) */
+    /* BANNER PRINCIPAL */
     .hero-banner {
       max-width: 1280px;
-      margin: 20px auto 10px;
+      margin: 22px auto 10px;
       padding: 0 20px;
     }
 
-    .hero-banner img {
+    .hero-banner-card {
       width: 100%;
-      max-height: 380px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(15, 23, 42, 0.12);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    }
+
+    .hero-banner-card img {
+      width: 100%;
+      max-height: 360px;
       object-fit: cover;
-      border-radius: 14px;
-      border: 1px solid var(--border-color);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: block;
+    }
+
+    .hero-fallback {
+      padding: 36px 24px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-fallback h2 {
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .hero-fallback span {
+      display: inline-block;
+      background: var(--accent-red);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
     }
 
     /* FILTROS E BUSCA */
     .filters-bar {
       max-width: 1280px;
-      margin: 20px auto;
+      margin: 22px auto;
       padding: 0 20px;
       display: flex;
       flex-wrap: wrap;
@@ -146,14 +185,15 @@
     }
 
     .filter-btn {
-      background: var(--bg-card);
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
-      padding: 8px 16px;
-      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 1px solid var(--border-light);
+      padding: 9px 18px;
+      border-radius: 10px;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
       transition: all 0.2s;
     }
 
@@ -162,6 +202,7 @@
       background: var(--accent-orange);
       color: #fff;
       border-color: var(--accent-orange);
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.28);
     }
 
     .search-box {
@@ -172,12 +213,13 @@
 
     .search-box input {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-card);
-      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-dark);
       font-size: 0.92rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
 
     .search-box input:focus {
@@ -195,30 +237,32 @@
     .vehicles-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 22px;
+      gap: 24px;
     }
 
     .card {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
     .card:hover {
       transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
       border-color: var(--accent-orange);
     }
 
-    /* ÁREA DA ARTE LIMPA (SEM ETIQUETAS EM CIMA QUANDO DISPONÍVEL) */
+    /* ÁREA DA ARTE LIMPA — CLICÁVEL PARA ABRIR AS FOTOS */
     .card-image-wrapper {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #090e1a;
+      background: #e2e8f0;
       cursor: pointer;
       overflow: hidden;
     }
@@ -228,7 +272,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.3s;
+      transition: transform 0.35s ease;
     }
 
     .card:hover .card-image-wrapper img {
@@ -239,7 +283,7 @@
     .sold-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(11, 17, 32, 0.58);
+      background: rgba(15, 23, 42, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -256,78 +300,63 @@
       padding: 10px 44px;
       transform: rotate(-16deg);
       border: 3px solid #fff;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
       text-transform: uppercase;
     }
 
     .card-body {
-      padding: 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .card-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text-main);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy-brand);
     }
 
     .card-meta {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
       margin-top: 4px;
+      font-weight: 500;
     }
 
     .card-price {
-      font-size: 1.35rem;
-      font-weight: 800;
+      font-size: 1.4rem;
+      font-weight: 900;
       color: var(--accent-orange);
+      margin-bottom: 10px;
     }
 
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
-    }
-
-    .btn-details,
-    .btn-whatsapp {
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 700;
+    .btn-whatsapp-full {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 800;
       text-align: center;
-      cursor: pointer;
-      border: none;
       text-decoration: none;
-      transition: opacity 0.2s;
-    }
-
-    .btn-details {
-      background: #1e293b;
-      color: #fff;
-    }
-
-    .btn-details:hover {
-      background: #334155;
-    }
-
-    .btn-whatsapp {
       background: var(--accent-green);
       color: #fff;
+      box-shadow: 0 4px 10px rgba(22, 163, 74, 0.22);
+      transition: background 0.2s, transform 0.15s;
     }
 
-    .btn-whatsapp:hover {
-      opacity: 0.9;
+    .btn-whatsapp-full:hover {
+      background: var(--accent-green-hover);
+      transform: translateY(-1px);
     }
 
     .btn-disabled {
-      background: #334155;
-      color: #94a3b8;
+      background: #cbd5e1;
+      color: #475569;
+      box-shadow: none;
       cursor: not-allowed;
       pointer-events: none;
     }
@@ -337,7 +366,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(4px);
       z-index: 999;
       padding: 20px;
       overflow-y: auto;
@@ -350,14 +380,14 @@
     }
 
     .modal-content {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
+      background: #ffffff;
+      border-radius: 18px;
       max-width: 900px;
       width: 100%;
       overflow: hidden;
       position: relative;
       margin: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
 
     .modal-close {
@@ -366,9 +396,9 @@
       right: 14px;
       background: rgba(15, 23, 42, 0.85);
       color: #fff;
-      border: 1px solid #334155;
-      width: 36px;
-      height: 36px;
+      border: none;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       font-size: 1.2rem;
       cursor: pointer;
@@ -377,11 +407,11 @@
 
     .gallery-main {
       position: relative;
-      background: #050811;
+      background: #0f172a;
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 440px;
+      height: 450px;
     }
 
     .gallery-main img {
@@ -394,45 +424,51 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(15, 23, 42, 0.8);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy-brand);
       border: none;
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      font-size: 1.3rem;
+      font-size: 1.5rem;
+      font-weight: bold;
       cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
     }
 
-    .gallery-prev { left: 12px; }
-    .gallery-next { right: 12px; }
+    .gallery-prev { left: 14px; }
+    .gallery-next { right: 14px; }
 
     .gallery-counter {
       position: absolute;
       bottom: 12px;
       right: 14px;
-      background: rgba(0, 0, 0, 0.75);
-      padding: 4px 10px;
-      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
       font-size: 0.82rem;
+      font-weight: 700;
     }
 
     .gallery-thumbs {
       display: flex;
       gap: 8px;
-      padding: 10px 16px;
+      padding: 12px 16px;
       overflow-x: auto;
-      background: #0b1120;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-light);
     }
 
     .gallery-thumbs img {
-      width: 68px;
-      height: 52px;
+      width: 70px;
+      height: 54px;
       object-fit: cover;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
       opacity: 0.55;
       border: 2px solid transparent;
+      transition: opacity 0.2s;
     }
 
     .gallery-thumbs img.active {
@@ -441,54 +477,56 @@
     }
 
     .modal-info {
-      padding: 20px;
+      padding: 22px;
     }
 
     .modal-info h2 {
-      font-size: 1.4rem;
-      margin-bottom: 6px;
+      font-size: 1.45rem;
+      color: var(--navy-brand);
+      margin-bottom: 4px;
     }
 
     .modal-info .modal-price {
-      font-size: 1.5rem;
-      font-weight: 800;
+      font-size: 1.55rem;
+      font-weight: 900;
       color: var(--accent-orange);
       margin-bottom: 14px;
     }
 
     .modal-desc {
       white-space: pre-line;
-      color: #cbd5e1;
+      color: #334155;
       font-size: 0.95rem;
-      background: #0b1120;
-      padding: 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
       margin-bottom: 16px;
     }
 
-    /* FOOTER E ACESSO ADMIN */
+    /* RODAPÉ */
     footer {
-      border-top: 1px solid var(--border-color);
+      background: #ffffff;
+      border-top: 1px solid var(--border-light);
       padding: 28px 20px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .admin-trigger {
       margin-top: 12px;
-      background: transparent;
-      border: 1px solid #334155;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
       color: var(--text-muted);
       padding: 6px 14px;
-      border-radius: 6px;
+      border-radius: 8px;
       font-size: 0.8rem;
       cursor: pointer;
     }
 
     .admin-trigger:hover {
-      color: #fff;
+      color: var(--navy-brand);
       border-color: var(--accent-orange);
     }
 
@@ -498,9 +536,10 @@
       max-width: 1100px;
       margin: 20px auto 50px;
       padding: 24px;
-      background: var(--bg-card);
+      background: #ffffff;
       border: 2px solid var(--accent-orange);
       border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
 
     .admin-panel.open {
@@ -513,7 +552,7 @@
       align-items: center;
       margin-bottom: 20px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .admin-grid {
@@ -532,7 +571,7 @@
     .admin-field label {
       font-size: 0.82rem;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .admin-field input,
@@ -540,9 +579,9 @@
     .admin-field textarea {
       padding: 9px 12px;
       border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0b1120;
-      color: #fff;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-dark);
       font-size: 0.9rem;
     }
 
@@ -569,10 +608,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #0b1120;
+      background: #f8fafc;
       padding: 12px 16px;
       border-radius: 10px;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-light);
     }
 
     .admin-item-actions {
@@ -600,7 +639,7 @@
     }
 
     .btn-delete-item {
-      background: #334155;
+      background: #64748b;
       color: #fff;
       padding: 6px 10px;
       border-radius: 6px;
@@ -612,7 +651,7 @@
     .export-box {
       margin-top: 24px;
       padding: 16px;
-      background: #0b1120;
+      background: #fff7ed;
       border-radius: 10px;
       border: 1px dashed var(--accent-orange);
     }
@@ -621,18 +660,18 @@
       width: 100%;
       height: 130px;
       margin-top: 10px;
-      background: #050811;
-      color: #22c55e;
+      background: #0f172a;
+      color: #4ade80;
       font-family: monospace;
       font-size: 0.8rem;
       padding: 10px;
       border-radius: 8px;
-      border: 1px solid #1e293b;
+      border: 1px solid #334155;
     }
 
     @media (max-width: 640px) {
-      .gallery-main { height: 280px; }
-      .brand-text h1 { font-size: 1.1rem; }
+      .gallery-main { height: 290px; }
+      .brand-text h1 { font-size: 1.12rem; }
     }
   </style>
 </head>
@@ -642,7 +681,9 @@
   <header>
     <div class="nav-container">
       <a href="#" class="brand">
-        <img src="logo%201.jpeg" alt="Markinho's Veículos" data-base="logo 1" onerror="tentarProximaExt(this)" />
+        <div class="brand-logo-wrap">
+          <img id="headerLogoImg" src="logo%201.jpeg" alt="Markinho's Veículos" onerror="tentarLogo(this, ['logo 1.jpeg','logo 1.jpg','logo1.jpeg','logo1.jpg','Logo 1.jpeg','Logo 1.jpg'])" />
+        </div>
         <div class="brand-text">
           <h1>Markinho's Veículos</h1>
           <span>REVENDA NO PARTICULAR • NÃO SOMOS LOJA</span>
@@ -658,7 +699,9 @@
 
   <!-- BANNER PRINCIPAL -->
   <section class="hero-banner">
-    <img src="logo%202.jpeg" alt="Revenda no Particular - Não Somos Loja" data-base="logo 2" onerror="tentarProximaExt(this)" />
+    <div class="hero-banner-card" id="heroBannerCard">
+      <img src="logo%202.jpeg" alt="Revenda no Particular - Não Somos Loja" onerror="tentarBanner(this, ['logo 2.jpeg','logo 2.jpg','logo2.jpeg','logo2.jpg','Logo 2.jpeg','Logo 2.jpg'])" />
+    </div>
   </section>
 
   <!-- FILTROS E BUSCA -->
@@ -684,9 +727,9 @@
     <div class="admin-header">
       <div>
         <h2>⚙️ Painel Administrativo — Markinho's Veículos</h2>
-        <p style="font-size:0.85rem;color:#94a3b8;">Cadastre novos veículos ou marque como VENDIDO para exibir a faixa sobre a arte.</p>
+        <p style="font-size:0.85rem;color:#64748b;">Cadastre novos veículos ou marque como VENDIDO para exibir a faixa sobre a arte.</p>
       </div>
-      <button class="admin-btn" style="background:#334155;" onclick="fecharAdmin()">Fechar Painel</button>
+      <button class="admin-btn" style="background:#475569;" onclick="fecharAdmin()">Fechar Painel</button>
     </div>
 
     <h3 style="margin-bottom:10px;font-size:1rem;">➕ Lançar Novo Veículo</h3>
@@ -743,11 +786,11 @@
 
     <div class="export-box">
       <strong>📤 Atualizar Código Oficial no GitHub:</strong>
-      <p style="font-size:0.83rem;color:#94a3b8;margin-top:4px;">
+      <p style="font-size:0.83rem;color:#475569;margin-top:4px;">
         As alterações acima já ficam salvas neste navegador. Para publicar para todos os clientes no GitHub Pages, clique em <strong>Copiar Lista Atualizada</strong> e substitua o bloco <code>const VEICULOS_INICIAIS = [...]</code> no arquivo <code>Vitrine.html</code>.
       </p>
       <button class="admin-btn" style="margin-top:10px;" onclick="copiarCodigoAtualizado()">📋 Copiar Lista Atualizada para o GitHub</button>
-      <button class="admin-btn" style="margin-top:10px;background:#334155;" onclick="resetarPadrao()">Restaurar Padrão do Código</button>
+      <button class="admin-btn" style="margin-top:10px;background:#475569;" onclick="resetarPadrao()">Restaurar Padrão do Código</button>
       <textarea id="exportTextarea" readonly></textarea>
     </div>
   </section>
@@ -758,7 +801,7 @@
       <button class="modal-close" onclick="fecharModal()">✕</button>
       <div class="gallery-main">
         <button class="gallery-nav gallery-prev" onclick="mudarFoto(-1)">‹</button>
-        <img id="modalMainImg" src="" alt="Foto do veículo" onerror="tentarProximaExt(this)" />
+        <img id="modalMainImg" src="" alt="Foto do veículo" onerror="tentarProximaFoto(this)" />
         <button class="gallery-nav gallery-next" onclick="mudarFoto(1)">›</button>
         <div class="gallery-counter" id="galleryCounter">1 / 1</div>
       </div>
@@ -767,7 +810,7 @@
         <h2 id="modalTitle"></h2>
         <div class="modal-price" id="modalPrice"></div>
         <div class="modal-desc" id="modalDesc"></div>
-        <a id="modalWhatsBtn" href="#" target="_blank" class="btn-whatsapp" style="display:block;padding:14px;font-size:1rem;">
+        <a id="modalWhatsBtn" href="#" target="_blank" class="btn-whatsapp-full" style="padding:14px;font-size:1rem;">
           📲 Tenho Interesse — Chamar no WhatsApp
         </a>
       </div>
@@ -784,17 +827,58 @@
   <script>
     const WHATSAPP_NUMERO = "5543984881330";
     const SENHA_ADMIN = "markinhos2026";
-    const VERSAO_STORAGE = "markinhos_veiculos_v2";
+    const VERSAO_STORAGE = "markinhos_veiculos_v3";
 
-    // FUNÇÃO INTELIGENTE QUE TESTA AUTOMATICAMENTE .jpeg, .jpg, .JPG, .JPEG, .png
-    const EXTENSOES_TESTE = ["jpeg", "jpg", "JPG", "JPEG", "png"];
-    function tentarProximaExt(imgEl) {
-      const base = imgEl.dataset.base;
-      if (!base) return;
-      let tentativa = parseInt(imgEl.dataset.try || "0", 10) + 1;
-      if (tentativa < EXTENSOES_TESTE.length) {
-        imgEl.dataset.try = tentativa;
-        imgEl.src = encodeURI(`${base}.${EXTENSOES_TESTE[tentativa]}`);
+    // FALLBACK INTELIGENTE PARA LOGOS
+    function tentarLogo(img, candidatos) {
+      let idx = parseInt(img.dataset.idx || "0", 10) + 1;
+      if (idx < candidatos.length) {
+        img.dataset.idx = idx;
+        img.src = encodeURI(candidatos[idx]);
+      } else {
+        img.parentElement.innerHTML = `<span style="color:#f97316;font-weight:900;font-size:1.1rem;">MV</span>`;
+      }
+    }
+
+    function tentarBanner(img, candidatos) {
+      let idx = parseInt(img.dataset.idx || "0", 10) + 1;
+      if (idx < candidatos.length) {
+        img.dataset.idx = idx;
+        img.src = encodeURI(candidatos[idx]);
+      } else {
+        document.getElementById("heroBannerCard").innerHTML = `
+          <div class="hero-fallback">
+            <h2>MARKINHO'S VEÍCULOS</h2>
+            <span>REVENDA NO PARTICULAR • NÃO SOMOS LOJA</span>
+          </div>`;
+      }
+    }
+
+    // GERA LISTA DE VARIAÇÕES DE NOME (MAIÚSCULA, MINÚSCULA E EXTENSÕES) PARA NENHUMA FOTO QUEBRAR
+    function gerarCandidatosFoto(base, num) {
+      const bases = [base];
+      const cap = base.charAt(0).toUpperCase() + base.slice(1);
+      const low = base.toLowerCase();
+      if (!bases.includes(cap)) bases.push(cap);
+      if (!bases.includes(low)) bases.push(low);
+
+      const exts = ["jpeg", "jpg", "JPG", "JPEG", "png"];
+      const urls = [];
+      bases.forEach(b => {
+        const nomeArquivo = num ? `${b} ${num}` : b;
+        exts.forEach(ext => {
+          urls.push(encodeURI(`${nomeArquivo}.${ext}`));
+        });
+      });
+      return urls;
+    }
+
+    function tentarProximaFoto(imgEl) {
+      const lista = JSON.parse(imgEl.dataset.candidatos || "[]");
+      let idx = parseInt(imgEl.dataset.idx || "0", 10) + 1;
+      if (idx < lista.length) {
+        imgEl.dataset.idx = idx;
+        imgEl.src = lista[idx];
       }
     }
 
@@ -810,7 +894,22 @@
         qtdFotos: 13,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 CHEVROLET CORSA HATCH 2002 – COMPLETO\n\nVeículo completo, motor 1.0, ótimo para quem procura economia, conforto e praticidade!\n\n✅ Motor 1.0\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros elétricos\n✅ Travas elétricas\n✅ Alarme\n✅ Som ambiente\n✅ Documentação em dia\n\n📍 Jacarezinho - PR\n• Revenda no particular, não somos loja!\n• Não aceito trocas • Não abaixo o valor • Não faço na promissória."
+        descricao: "🚗 CHEVROLET CORSA HATCH 2002 – COMPLETO
+
+Veículo completo, motor 1.0, ótimo para quem procura economia, conforto e praticidade!
+
+✅ Motor 1.0
+✅ Ar-condicionado
+✅ Direção hidráulica
+✅ Vidros elétricos
+✅ Travas elétricos
+✅ Alarme
+✅ Som ambiente
+✅ Documentação em dia
+
+📍 Jacarezinho - PR
+• Revenda no particular, não somos loja!
+• Não aceito trocas • Não abaixo o valor • Não faço na promissória."
       },
       {
         id: "argo-drive-2020",
@@ -824,7 +923,18 @@
         qtdFotos: 15,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 FIAT ARGO DRIVE 1.0 FLEX (2020) – COMPLETO E ECONÔMICO!\n\n✅ Motor 1.0 Flex\n✅ Ar-condicionado\n✅ Direção elétrica\n✅ Vidros e travas elétricas\n✅ Alarme\n✅ 4 Pneus novos\n✅ Multimídia\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 FIAT ARGO DRIVE 1.0 FLEX (2020) – COMPLETO E ECONÔMICO!
+
+✅ Motor 1.0 Flex
+✅ Ar-condicionado
+✅ Direção elétrica
+✅ Vidros e travas elétricas
+✅ Alarme
+✅ 4 Pneus novos
+✅ Multimídia
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "byd-dolphin",
@@ -837,7 +947,17 @@
         qtdFotos: 20,
         ext: "jpeg",
         vendido: false,
-        descricao: "⚡ BYD DOLPHIN GS – 100% ELÉTRICO\n\nTecnologia de ponta, altíssima economia e conforto superior.\n\n✅ Câmbio automático\n✅ Multimídia giratória com câmera 360°\n✅ Ar-condicionado digital\n✅ Chave presencial e partida por botão\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "⚡ BYD DOLPHIN GS – 100% ELÉTRICO
+
+Tecnologia de ponta, altíssima economia e conforto superior.
+
+✅ Câmbio automático
+✅ Multimídia giratória com câmera 360°
+✅ Ar-condicionado digital
+✅ Chave presencial e partida por botão
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "toro-volcano-2019",
@@ -850,7 +970,15 @@
         qtdFotos: 13,
         ext: "jpeg",
         vendido: false,
-        descricao: "🛻 FIAT TORO VOLCANO 2.0 TURBO DIESEL 4x4 (2019)\n\n✅ Motor 2.0 Turbo Diesel\n✅ Câmbio Automático\n✅ Tração 4x4\n✅ Completa de tudo, interior impecável\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🛻 FIAT TORO VOLCANO 2.0 TURBO DIESEL 4x4 (2019)
+
+✅ Motor 2.0 Turbo Diesel
+✅ Câmbio Automático
+✅ Tração 4x4
+✅ Completa de tudo, interior impecável
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "toro-freedom-2020",
@@ -863,7 +991,15 @@
         qtdFotos: 6,
         ext: "jpeg",
         vendido: false,
-        descricao: "🛻 FIAT TORO FREEDOM 1.8 FLEX AUTOMÁTICA (2020)\n\n✅ Motor 1.8 Flex\n✅ Câmbio Automático\n✅ Ar-condicionado digital dual zone\n✅ Direção elétrica, vidros e travas\n✅ Capota marítima e protetor de caçamba\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🛻 FIAT TORO FREEDOM 1.8 FLEX AUTOMÁTICA (2020)
+
+✅ Motor 1.8 Flex
+✅ Câmbio Automático
+✅ Ar-condicionado digital dual zone
+✅ Direção elétrica, vidros e travas
+✅ Capota marítima e protetor de caçamba
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "strada-working-2019",
@@ -876,7 +1012,15 @@
         qtdFotos: 9,
         ext: "jpeg",
         vendido: false,
-        descricao: "🛻 FIAT STRADA WORKING HARD 1.4 CABINE DUPLA (2019)\n\n✅ Motor 1.4 Fire Flex\n✅ Cabine Dupla\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🛻 FIAT STRADA WORKING HARD 1.4 CABINE DUPLA (2019)
+
+✅ Motor 1.4 Fire Flex
+✅ Cabine Dupla
+✅ Ar-condicionado
+✅ Direção hidráulica
+✅ Vidros e travas elétricas
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "montana",
@@ -889,7 +1033,15 @@
         qtdFotos: 20,
         ext: "jpeg",
         vendido: false,
-        descricao: "🛻 CHEVROLET MONTANA 1.4 ECONOFLEX\n\nÓtima opção para trabalho e dia a dia.\n\n✅ Motor 1.4 Econoflex\n✅ Caçamba espaçosa\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🛻 CHEVROLET MONTANA 1.4 ECONOFLEX
+
+Ótima opção para trabalho e dia a dia.
+
+✅ Motor 1.4 Econoflex
+✅ Caçamba espaçosa
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "hb20s-turbo",
@@ -902,7 +1054,15 @@
         qtdFotos: 8,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 HYUNDAI HB20S COMFORT PLUS 1.0 TURBO AUTOMÁTICO\n\n✅ Motor 1.0 Turbo\n✅ Câmbio Automático\n✅ Ar-condicionado, direção hidráulica\n✅ Vidros e travas elétricas nas 4 portas\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 HYUNDAI HB20S COMFORT PLUS 1.0 TURBO AUTOMÁTICO
+
+✅ Motor 1.0 Turbo
+✅ Câmbio Automático
+✅ Ar-condicionado, direção hidráulica
+✅ Vidros e travas elétricas nas 4 portas
+✅ Amplo porta-malas
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "fielder-xei",
@@ -915,7 +1075,17 @@
         qtdFotos: 18,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 TOYOTA COROLLA FIELDER XEi 1.8\n\nConforto, espaço e mecânica Toyota reconhecida.\n\n✅ Motor 1.8\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Trio elétrico\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 TOYOTA COROLLA FIELDER XEi 1.8
+
+Conforto, espaço e mecânica Toyota reconhecida.
+
+✅ Motor 1.8
+✅ Ar-condicionado
+✅ Direção hidráulica
+✅ Trio elétrico
+✅ Amplo porta-malas
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "gol-g6-2013",
@@ -928,7 +1098,15 @@
         qtdFotos: 10,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 VOLKSWAGEN GOL G6 1.0 FLEX (2013)\n\n✅ Motor 1.0 Flex\n✅ Alarme e trava elétrica\n✅ Vidro elétrico\n✅ Farol de milha e engate\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 VOLKSWAGEN GOL G6 1.0 FLEX (2013)
+
+✅ Motor 1.0 Flex
+✅ Alarme e trava elétrica
+✅ Vidro elétrico
+✅ Farol de milha e engate
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "ecosport-xl-2010",
@@ -941,7 +1119,16 @@
         qtdFotos: 9,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚙 FORD ECOSPORT XL 1.6 FLEX (2010)\n\nRobustez, espaço e versatilidade!\n\n✅ Motor 1.6 Flex\n✅ Direção hidráulica\n✅ Ar-condicionado gelando\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚙 FORD ECOSPORT XL 1.6 FLEX (2010)
+
+Robustez, espaço e versatilidade!
+
+✅ Motor 1.6 Flex
+✅ Direção hidráulica
+✅ Ar-condicionado gelando
+✅ Vidros e travas elétricas
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "mobi-2017",
@@ -954,7 +1141,16 @@
         qtdFotos: 17,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 FIAT MOBI 1.0 FLEX (2017)\n\nCompacto, ágil e muito econômico para o dia a dia.\n\n✅ Motor 1.0 Flex\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 FIAT MOBI 1.0 FLEX (2017)
+
+Compacto, ágil e muito econômico para o dia a dia.
+
+✅ Motor 1.0 Flex
+✅ Ar-condicionado
+✅ Direção hidráulica
+✅ Vidros e travas elétricas
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "palio-elx-2008",
@@ -967,7 +1163,14 @@
         qtdFotos: 18,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 FIAT PALIO ELX 1.4 FLEX (2008)\n\n✅ Motor 1.4 Fire Flex\n✅ Ar-condicionado\n✅ Direção hidráulica\n✅ Vidros e travas elétricas\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 FIAT PALIO ELX 1.4 FLEX (2008)
+
+✅ Motor 1.4 Fire Flex
+✅ Ar-condicionado
+✅ Direção hidráulica
+✅ Vidros e travas elétricas
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "weekend-trekking",
@@ -980,7 +1183,14 @@
         qtdFotos: 8,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 FIAT PALIO WEEKEND TREKKING 1.6\n\n✅ Motor 1.6 16V\n✅ Suspensão elevada Trekking\n✅ Ar-condicionado e direção hidráulica\n✅ Amplo porta-malas\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 FIAT PALIO WEEKEND TREKKING 1.6
+
+✅ Motor 1.6 16V
+✅ Suspensão elevada Trekking
+✅ Ar-condicionado e direção hidráulica
+✅ Amplo porta-malas
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "uno-mille-2013",
@@ -993,7 +1203,14 @@
         qtdFotos: 16,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 FIAT UNO MILLE 1.0 FLEX (2013)\n\nEconomia e manutenção barata.\n\n✅ Motor 1.0 Fire Flex\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 FIAT UNO MILLE 1.0 FLEX (2013)
+
+Economia e manutenção barata.
+
+✅ Motor 1.0 Fire Flex
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "uno-vivace-2012",
@@ -1006,7 +1223,13 @@
         qtdFotos: 3,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 FIAT UNO VIVACE 1.0 FLEX (2012)\n\n✅ Motor 1.0 Flex\n✅ Ótimo estado de conservação\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 FIAT UNO VIVACE 1.0 FLEX (2012)
+
+✅ Motor 1.0 Flex
+✅ Ótimo estado de conservação
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "escort",
@@ -1019,7 +1242,12 @@
         qtdFotos: 14,
         ext: "jpeg",
         vendido: false,
-        descricao: "🚗 FORD ESCORT\n\n✅ Ótimo custo-benefício\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🚗 FORD ESCORT
+
+✅ Ótimo custo-benefício
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "cg-160-start-2024",
@@ -1032,7 +1260,13 @@
         qtdFotos: 5,
         ext: "jpeg",
         vendido: false,
-        descricao: "🏍️ HONDA CG 160 START (2024)\n\n✅ Partida elétrica\n✅ Freios CBS\n✅ Seminovíssima, documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🏍️ HONDA CG 160 START (2024)
+
+✅ Partida elétrica
+✅ Freios CBS
+✅ Seminovíssima, documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "cg-160-fan-2020",
@@ -1045,7 +1279,14 @@
         qtdFotos: 8,
         ext: "jpeg",
         vendido: false,
-        descricao: "🏍️ HONDA CG 160 FAN FLEX (2020)\n\n✅ Motor 160cc Flex\n✅ Partida elétrica\n✅ Rodas de liga leve e freio a disco\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🏍️ HONDA CG 160 FAN FLEX (2020)
+
+✅ Motor 160cc Flex
+✅ Partida elétrica
+✅ Rodas de liga leve e freio a disco
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "biz-125",
@@ -1058,7 +1299,15 @@
         qtdFotos: 8,
         ext: "jpeg",
         vendido: false,
-        descricao: "🏍️ HONDA BIZ 125\n\nPraticidade e economia para o dia a dia.\n\n✅ Câmbio semiautomático\n✅ Porta-objetos sob o banco\n✅ Documentação em dia\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🏍️ HONDA BIZ 125
+
+Praticidade e economia para o dia a dia.
+
+✅ Câmbio semiautomático
+✅ Porta-objetos sob o banco
+✅ Documentação em dia
+
+📍 Jacarezinho - PR • Revenda no particular."
       },
       {
         id: "intruder-125-2010",
@@ -1071,7 +1320,15 @@
         qtdFotos: 10,
         ext: "jpeg",
         vendido: false,
-        descricao: "🏍️ SUZUKI INTRUDER 125 (2009/2010)\n\nRelíquia! Apenas 46 mil km originais.\n\n✅ Partida elétrica\n✅ Freio a disco dianteiro\n✅ Excelente conservação\n\n📍 Jacarezinho - PR • Revenda no particular."
+        descricao: "🏍️ SUZUKI INTRUDER 125 (2009/2010)
+
+Relíquia! Apenas 46 mil km originais.
+
+✅ Partida elétrica
+✅ Freio a disco dianteiro
+✅ Excelente conservação
+
+📍 Jacarezinho - PR • Revenda no particular."
       }
     ];
 
@@ -1086,16 +1343,16 @@
       atualizarTextareaExport();
     }
 
-    function gerarListaFotos(v) {
-      const bases = [];
+    function gerarListaCandidatosVeiculo(v) {
+      const lista = [];
       for (let i = 1; i <= v.qtdFotos; i++) {
         if (i === 1 && v.capaEspecial) {
-          bases.push(v.capaEspecial);
+          lista.push(gerarCandidatosFoto(v.capaEspecial, null));
         } else {
-          bases.push(`${v.baseFoto} ${i}`);
+          lista.push(gerarCandidatosFoto(v.baseFoto, i));
         }
       }
-      return bases;
+      return lista;
     }
 
     function renderizarVitrine() {
@@ -1113,38 +1370,37 @@
       });
 
       if (filtrados.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#94a3b8;padding:40px 0;">Nenhum veículo encontrado com esse filtro.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:40px 0;">Nenhum veículo encontrado com esse filtro.</p>`;
         return;
       }
 
       filtrados.forEach(v => {
-        const baseCapa = v.capaEspecial ? v.capaEspecial : `${v.baseFoto} 1`;
-        const capaUrl = encodeURI(`${baseCapa}.${v.ext}`);
+        const candidatosCapa = v.capaEspecial
+          ? gerarCandidatosFoto(v.capaEspecial, null)
+          : gerarCandidatosFoto(v.baseFoto, 1);
+
         const msgWhats = encodeURIComponent(`Olá! Vi o anúncio do *${v.titulo}* na vitrine da Markinho's Veículos e tenho interesse.`);
         const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${msgWhats}`;
 
         const card = document.createElement("article");
         card.className = "card";
         card.innerHTML = `
-          <div class="card-image-wrapper" onclick="abrirModal('${v.id}')">
-            <img src="${capaUrl}" data-base="${baseCapa}" alt="${v.titulo}" loading="lazy" onerror="tentarProximaExt(this)" />
+          <div class="card-image-wrapper" onclick="abrirModal('${v.id}')" title="Clique para ver todas as ${v.qtdFotos} fotos">
+            <img src="${candidatosCapa[0]}" data-candidatos='${JSON.stringify(candidatosCapa)}' alt="${v.titulo}" loading="lazy" onerror="tentarProximaFoto(this)" />
             ${v.vendido ? `<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>` : ""}
           </div>
           <div class="card-body">
             <div>
               <h3 class="card-title">${v.titulo}</h3>
-              <div class="card-meta">Ano: ${v.ano} • KM: ${v.km} • 📸 ${v.qtdFotos} fotos</div>
+              <div class="card-meta">Ano: ${v.ano} • KM: ${v.km} • ${v.qtdFotos} fotos</div>
             </div>
             <div>
               <div class="card-price">${v.vendido ? "VENDIDO" : v.preco}</div>
-              <div class="card-actions">
-                <button class="btn-details" onclick="abrirModal('${v.id}')">Ver Fotos (${v.qtdFotos})</button>
-                ${
-                  v.vendido
-                    ? `<span class="btn-whatsapp btn-disabled">Indisponível</span>`
-                    : `<a href="${linkWhats}" target="_blank" class="btn-whatsapp">WhatsApp</a>`
-                }
-              </div>
+              ${
+                v.vendido
+                  ? `<span class="btn-whatsapp-full btn-disabled">Indisponível</span>`
+                  : `<a href="${linkWhats}" target="_blank" class="btn-whatsapp-full">📲 Chamar no WhatsApp</a>`
+              }
             </div>
           </div>
         `;
@@ -1188,13 +1444,13 @@
 
       const thumbsContainer = document.getElementById("galleryThumbs");
       thumbsContainer.innerHTML = "";
-      const bases = gerarListaFotos(v);
+      const listasFotos = gerarListaCandidatosVeiculo(v);
 
-      bases.forEach((base, idx) => {
+      listasFotos.forEach((cands, idx) => {
         const thumb = document.createElement("img");
-        thumb.src = encodeURI(`${base}.${v.ext}`);
-        thumb.dataset.base = base;
-        thumb.onerror = function () { tentarProximaExt(this); };
+        thumb.src = cands[0];
+        thumb.dataset.candidatos = JSON.stringify(cands);
+        thumb.onerror = function () { tentarProximaFoto(this); };
         thumb.onclick = () => selecionarFoto(idx);
         thumbsContainer.appendChild(thumb);
       });
@@ -1205,17 +1461,18 @@
 
     function selecionarFoto(idx) {
       if (!modalVeiculoAtual) return;
-      const bases = gerarListaFotos(modalVeiculoAtual);
-      if (idx < 0) idx = bases.length - 1;
-      if (idx >= bases.length) idx = 0;
+      const listasFotos = gerarListaCandidatosVeiculo(modalVeiculoAtual);
+      if (idx < 0) idx = listasFotos.length - 1;
+      if (idx >= listasFotos.length) idx = 0;
       modalFotoIndex = idx;
 
       const mainImg = document.getElementById("modalMainImg");
-      mainImg.dataset.try = "0";
-      mainImg.dataset.base = bases[idx];
-      mainImg.src = encodeURI(`${bases[idx]}.${modalVeiculoAtual.ext}`);
+      const cands = listasFotos[idx];
+      mainImg.dataset.idx = "0";
+      mainImg.dataset.candidatos = JSON.stringify(cands);
+      mainImg.src = cands[0];
 
-      document.getElementById("galleryCounter").textContent = `${idx + 1} / ${bases.length}`;
+      document.getElementById("galleryCounter").textContent = `${idx + 1} / ${listasFotos.length}`;
 
       const thumbs = document.querySelectorAll("#galleryThumbs img");
       thumbs.forEach((t, i) => t.classList.toggle("active", i === idx));
@@ -1320,8 +1577,8 @@
         item.className = "admin-item";
         item.innerHTML = `
           <div>
-            <strong>${v.titulo}</strong> <span style="color:#94a3b8;font-size:0.85rem;">(${v.baseFoto} 1..${v.qtdFotos}.${v.ext})</span>
-            <div style="font-size:0.82rem;color:${v.vendido ? '#ef4444' : '#22c55e'};font-weight:700;">
+            <strong>${v.titulo}</strong> <span style="color:#64748b;font-size:0.85rem;">(${v.baseFoto} 1..${v.qtdFotos}.${v.ext})</span>
+            <div style="font-size:0.82rem;color:${v.vendido ? '#dc2626' : '#16a34a'};font-weight:700;">
               Status: ${v.vendido ? 'VENDIDO (Faixa ativa na arte)' : 'DISPONÍVEL'}
             </div>
           </div>
