@@ -31,7 +31,11 @@
 
     body {
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #ffffff;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(14, 165, 233, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 28%, rgba(245, 158, 11, 0.07), transparent 36%),
+        linear-gradient(180deg, #e2e8f0 0%, #edf2f7 35%, #e6ecf5 100%);
+      background-attachment: fixed;
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -59,44 +63,63 @@
       object-position: center 80%;
       display: block;
     }
-    .floating-wpp {
+    .floating-search {
       position: absolute;
       top: 16px;
       right: 20px;
       z-index: 10;
-      display: inline-flex;
+      width: min(390px, calc(100% - 32px));
+      display: flex;
       align-items: center;
-      gap: 7px;
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 800;
-      padding: 9px 18px;
+    }
+    .floating-search-icon {
+      position: absolute;
+      left: 15px;
+      color: #475569;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .floating-search input {
+      width: 100%;
+      padding: 10px 16px 10px 40px;
       border-radius: 999px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #0f172a;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       transition: all 0.2s ease;
     }
-    .floating-wpp:hover {
-      background: var(--green);
-      border-color: #ffffff;
-      transform: translateY(-1px);
+    .floating-search input::placeholder {
+      color: #64748b;
+      font-weight: 500;
+    }
+    .floating-search input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(14, 165, 233, 0.28);
     }
     @media (max-width: 760px) {
       .hero-banner-full {
-        height: 210px;
+        height: 220px;
       }
       .hero-banner-full img {
         object-position: center 84%;
       }
-      .floating-wpp {
+      .floating-search {
         top: 10px;
-        right: 10px;
-        font-size: 0.78rem;
-        padding: 7px 13px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+      }
+      .floating-search input {
+        padding: 8px 14px 8px 36px;
+        font-size: 0.82rem;
       }
     }
     .sr-only-title {
@@ -198,46 +221,19 @@
       padding: 28px 20px 68px;
     }
 
-    /* Barra de Controle */
+    /* Barra de Controle (Filtros) */
     .control-bar {
-      background: #ffffff;
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.9);
       border-radius: var(--radius-lg);
-      padding: 16px;
+      padding: 14px 18px;
       margin-bottom: 28px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.035);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .search-icon {
-      position: absolute;
-      left: 16px;
-      color: #94a3b8;
-      font-size: 1rem;
-      pointer-events: none;
-    }
-    .search-wrap input {
-      width: 100%;
-      padding: 13px 16px 13px 42px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      font-family: inherit;
-      font-size: 0.96rem;
-      color: var(--ink);
-      transition: all 0.2s ease;
-    }
-    .search-wrap input:focus {
-      outline: none;
-      background: #ffffff;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.12);
+      gap: 12px;
     }
     .filters-row {
       display: flex;
@@ -644,7 +640,10 @@
   <!-- Hero Showroom Full-Width desde o topo (sem barra superior) -->
   <header class="hero">
     <div class="hero-banner-full">
-      <a href="https://wa.me/5543984881330" target="_blank" class="floating-wpp">📲 (43) 98488-1330</a>
+      <div class="floating-search">
+        <span class="floating-search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar modelo, ano, motor ou valor..." />
+      </div>
       <img src="Logo%202.jpeg" data-lidx="1" alt="Markinho's Veículos - Showroom" onerror="tryLogo(this, 2)" />
     </div>
     <div class="hero-highlight-strip">
@@ -664,10 +663,6 @@
 
   <main class="container">
     <div class="control-bar">
-      <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" placeholder="Buscar por modelo, ano, motor ou valor (ex: Argo, Corsa, Toro, Biz, 2020)..." />
-      </div>
       <div class="filters-row">
         <div class="filters" id="filterBar">
           <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
@@ -1069,15 +1064,35 @@
         }
       };
 
+      function podeFinanciar(v) {
+        const anoAtual = 2026;
+        const anos = String(v.a || "").match(/\d{4}/g);
+        if (!anos || !anos.length) return Boolean(v.fin);
+        const anoVeiculo = Math.max.apply(null, anos.map(Number));
+        const limite = v.t === "moto" ? 10 : 20;
+        return (anoAtual - anoVeiculo) <= limite;
+      }
+
+      function textoTroca(v) {
+        const tr = (v.tr || "").trim();
+        if (tr) return tr;
+        return "🔄 Aceito troca mediante avaliação";
+      }
+
+      function aceitaTroca(v) {
+        const tr = textoTroca(v).toLowerCase();
+        return tr.indexOf("não aceito") === -1 && tr.indexOf("não pego") === -1;
+      }
+
       function buildWpp(v) {
         return "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent("Olá Markinho! Vi o anúncio do *" + v.n + " (" + v.a + ")* por *" + v.p + "* na vitrine e tenho interesse.");
       }
 
       function renderRules(v) {
         let h = '<div class="rules-box">';
-        if (v.fin) h += '<div>💳 <strong>Financio!</strong> (' + (v.t === "carro" ? "carro até 20 anos" : "moto até 10 anos") + ')</div>';
+        if (podeFinanciar(v)) h += '<div>💳 <strong>Aceita financiamento</strong></div>';
         h += '<div>💳 Passo cartão com juros da maquininha</div>';
-        if (v.tr) h += '<div><strong>' + v.tr + '</strong></div>';
+        h += '<div><strong>' + textoTroca(v) + '</strong></div>';
         if (v.pr) h += '<div><strong>' + v.pr + '</strong></div>';
         h += '<div>❌ Não faço na promissória</div>';
         h += '<div>📌 <strong>Revenda no particular – Não somos loja</strong></div>';
@@ -1105,8 +1120,8 @@
           if (!ok) return false;
           if (currentFilter === "carro") return v.t === "carro";
           if (currentFilter === "moto") return v.t === "moto";
-          if (currentFilter === "financia") return v.fin === 1;
-          if (currentFilter === "troca") return v.tr.indexOf("Troco") !== -1;
+          if (currentFilter === "financia") return podeFinanciar(v);
+          if (currentFilter === "troca") return aceitaTroca(v);
           return true;
         });
 
