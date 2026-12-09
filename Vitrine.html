@@ -813,6 +813,7 @@
       <div>
         <span id="lbTitle" class="lb-title"></span>
         <span id="lbCounter" class="lb-counter"></span>
+        <span id="lbPauseBadge" class="lb-counter" style="display:none;background:rgba(245,158,11,0.22);border-color:#f59e0b;color:#fde68a;">⏸ Pausado</span>
       </div>
       <button type="button" id="lbClose" class="lb-close" title="Fechar (ESC)">✕</button>
     </div>
@@ -1051,6 +1052,7 @@
       let lbIndex = 0;
       let lbTimer = null;
       let lbPaused = false;
+      let lbManualLock = false;
       let featPhotos = [];
       let featIndex = 0;
       let featTimer = null;
@@ -1074,8 +1076,9 @@
         });
       }
 
-      function pausarLightbox() {
+      function pausarLightbox(travarManual) {
         lbPaused = true;
+        if (travarManual === true) lbManualLock = true;
         if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
         const fill = document.getElementById("lbTimerFill");
         if (fill) {
@@ -1083,29 +1086,41 @@
           fill.style.transition = "none";
           fill.style.width = w;
         }
+        const badge = document.getElementById("lbPauseBadge");
+        if (badge) badge.style.display = "inline-block";
       }
 
       function retomarLightbox() {
+        if (lbManualLock) return;
         if (!lbPaused) return;
         lbPaused = false;
+        const badge = document.getElementById("lbPauseBadge");
+        if (badge) badge.style.display = "none";
         reiniciarTimerLightbox();
       }
 
       function reiniciarTimerLightbox() {
-        if (lbTimer) clearInterval(lbTimer);
+        if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
         const fill = document.getElementById("lbTimerFill");
+        const badge = document.getElementById("lbPauseBadge");
+        if (lbPaused || lbManualLock) {
+          if (fill) {
+            fill.style.transition = "none";
+            fill.style.width = "0%";
+          }
+          if (badge) badge.style.display = "inline-block";
+          return;
+        }
+        if (badge) badge.style.display = "none";
         if (fill) {
           fill.style.transition = "none";
           fill.style.width = "0%";
           void fill.offsetWidth;
-          if (!lbPaused) {
-            fill.style.transition = "width 7s linear";
-            fill.style.width = "100%";
-          }
+          fill.style.transition = "width 7s linear";
+          fill.style.width = "100%";
         }
-        if (lbPaused) return;
         lbTimer = setInterval(function () {
-          if (lightbox.classList.contains("open") && !lbPaused) {
+          if (lightbox.classList.contains("open") && !lbPaused && !lbManualLock) {
             navegarGaleria(1);
           }
         }, 7000);
@@ -1151,11 +1166,13 @@
         }).join("");
         lbThumbs.querySelectorAll("img").forEach(function (thumb) {
           thumb.addEventListener("click", function () {
+            pausarLightbox(true);
             lbIndex = parseInt(thumb.getAttribute("data-gidx"), 10);
             updateLightbox();
           });
         });
         lbPaused = false;
+        lbManualLock = false;
         lightbox.classList.add("open");
         document.body.style.overflow = "hidden";
         updateLightbox();
@@ -1168,22 +1185,41 @@
       function closeGallery() {
         if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
         lbPaused = false;
+        lbManualLock = false;
         lightbox.classList.remove("open");
         document.body.style.overflow = "";
       }
 
       const lbStageEl = document.querySelector(".lb-stage");
       if (lbStageEl) {
-        lbStageEl.addEventListener("mouseenter", pausarLightbox);
-        lbStageEl.addEventListener("mouseleave", retomarLightbox);
-        lbStageEl.addEventListener("touchstart", pausarLightbox, { passive: true });
-        lbStageEl.addEventListener("touchend", retomarLightbox);
-        lbStageEl.addEventListener("touchcancel", retomarLightbox);
+        lbStageEl.addEventListener("mouseover", function () { pausarLightbox(false); });
+        lbStageEl.addEventListener("mouseout", function (e) {
+          if (!lbStageEl.contains(e.relatedTarget)) retomarLightbox();
+        });
+        lbStageEl.addEventListener("touchstart", function () { pausarLightbox(true); }, { passive: true });
       }
+      if (lbThumbs) {
+        lbThumbs.addEventListener("mouseover", function () { pausarLightbox(false); });
+        lbThumbs.addEventListener("mouseout", function (e) {
+          if (!lbThumbs.contains(e.relatedTarget)) retomarLightbox();
+        });
+        lbThumbs.addEventListener("touchstart", function () { pausarLightbox(true); }, { passive: true });
+      }
+      lbMainImg.style.cursor = "pointer";
+      lbMainImg.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (lbManualLock) {
+          lbManualLock = false;
+          lbPaused = false;
+          reiniciarTimerLightbox();
+        } else {
+          pausarLightbox(true);
+        }
+      });
 
       document.getElementById("lbClose").addEventListener("click", closeGallery);
-      document.getElementById("lbPrev").addEventListener("click", function () { navegarGaleria(-1); });
-      document.getElementById("lbNext").addEventListener("click", function () { navegarGaleria(1); });
+      document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); pausarLightbox(true); navegarGaleria(-1); });
+      document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); pausarLightbox(true); navegarGaleria(1); });
       lightbox.addEventListener("click", function (e) {
         if (e.target === lightbox) closeGallery();
       });
