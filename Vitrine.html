@@ -833,7 +833,8 @@
         return;
       }
       const WHATSAPP_NUM = "5543984881330";
-      const SENHA_ADMIN = "markinhos2026";
+      const USUARIO_ADMIN = "Markinhos";
+      const SENHA_ADMIN = "#Alice";
       const STORAGE_KEY = "markinhos_vitrine_v17";
 
       function seq(capa, base, qtd) {
@@ -1400,15 +1401,31 @@
       }
 
       // Funções Admin
-      window.abrirAdmin = function () {
-        const s = prompt("Senha do administrador:");
-        if (s === SENHA_ADMIN) {
+      function autenticarEExibirAdmin() {
+        const u = prompt("Usuário:");
+        if (u === null) return;
+        const s = prompt("Senha:");
+        if (s === null) return;
+        if (u.trim() === USUARIO_ADMIN && s === SENHA_ADMIN) {
           document.getElementById("adminPanel").classList.add("open");
           renderAdminList();
           salvarStorage();
           document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
-        } else if (s !== null) {
-          alert("Senha incorreta!");
+        } else {
+          alert("Usuário ou senha incorretos!");
+        }
+      }
+
+      window.abrirAdmin = function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1") {
+          autenticarEExibirAdmin();
+          return;
+        }
+        const urlAdmin = window.location.href.split("?")[0].split("#")[0] + "?admin=1";
+        const novaAba = window.open(urlAdmin, "_blank");
+        if (!novaAba) {
+          autenticarEExibirAdmin();
         }
       };
 
@@ -1511,6 +1528,10 @@
       const sInput = document.getElementById("searchInput");
       if (sInput) sInput.addEventListener("input", renderCards);
       renderCards();
+
+      if (new URLSearchParams(window.location.search).get("admin") === "1") {
+        setTimeout(autenticarEExibirAdmin, 150);
+      }
     })();
   </script>
 </body>
