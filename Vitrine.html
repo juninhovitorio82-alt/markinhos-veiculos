@@ -1152,9 +1152,9 @@
       let featTimer = null;
       let featPaused = false;
 
-      const GH_OWNER = "juninhovitorio82-alt";
-      const GH_REPO = "markinhsoveiculos";
-      const GH_FILE = "Vitrine.html";
+      const GH_OWNER = "markinhosveiculos";
+      const GH_REPO = "markinhosveiculos.github.io";
+      const GH_FILE = "index.html";
       const GH_BRANCH = "main";
       const TOKEN_KEY = "markinhos_gh_token";
 
@@ -1264,7 +1264,7 @@
           const sIdx = currentHtml.indexOf(startTag);
           const eIdx = currentHtml.indexOf(endTag, sIdx);
           if (sIdx === -1 || eIdx === -1) {
-            throw new Error("Bloco VEICULOS_ORIGINAIS não encontrado no Vitrine.html do GitHub.");
+            throw new Error("Bloco VEICULOS_ORIGINAIS não encontrado no index.html do GitHub.");
           }
 
           const novoBloco = "const VEICULOS_ORIGINAIS = " + JSON.stringify(veiculos, null, 2) + ";";
