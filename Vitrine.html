@@ -1050,9 +1050,11 @@
       let lbPhotos = [];
       let lbIndex = 0;
       let lbTimer = null;
+      let lbPaused = false;
       let featPhotos = [];
       let featIndex = 0;
       let featTimer = null;
+      let featPaused = false;
 
       function salvarStorage() {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(veiculos));
@@ -1072,6 +1074,23 @@
         });
       }
 
+      function pausarLightbox() {
+        lbPaused = true;
+        if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
+        const fill = document.getElementById("lbTimerFill");
+        if (fill) {
+          const w = getComputedStyle(fill).width;
+          fill.style.transition = "none";
+          fill.style.width = w;
+        }
+      }
+
+      function retomarLightbox() {
+        if (!lbPaused) return;
+        lbPaused = false;
+        reiniciarTimerLightbox();
+      }
+
       function reiniciarTimerLightbox() {
         if (lbTimer) clearInterval(lbTimer);
         const fill = document.getElementById("lbTimerFill");
@@ -1079,14 +1098,17 @@
           fill.style.transition = "none";
           fill.style.width = "0%";
           void fill.offsetWidth;
-          fill.style.transition = "width 10s linear";
-          fill.style.width = "100%";
+          if (!lbPaused) {
+            fill.style.transition = "width 7s linear";
+            fill.style.width = "100%";
+          }
         }
+        if (lbPaused) return;
         lbTimer = setInterval(function () {
-          if (lightbox.classList.contains("open")) {
+          if (lightbox.classList.contains("open") && !lbPaused) {
             navegarGaleria(1);
           }
-        }, 10000);
+        }, 7000);
       }
 
       function updateLightbox() {
@@ -1133,6 +1155,7 @@
             updateLightbox();
           });
         });
+        lbPaused = false;
         lightbox.classList.add("open");
         document.body.style.overflow = "hidden";
         updateLightbox();
@@ -1144,8 +1167,18 @@
 
       function closeGallery() {
         if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
+        lbPaused = false;
         lightbox.classList.remove("open");
         document.body.style.overflow = "";
+      }
+
+      const lbStageEl = document.querySelector(".lb-stage");
+      if (lbStageEl) {
+        lbStageEl.addEventListener("mouseenter", pausarLightbox);
+        lbStageEl.addEventListener("mouseleave", retomarLightbox);
+        lbStageEl.addEventListener("touchstart", pausarLightbox, { passive: true });
+        lbStageEl.addEventListener("touchend", retomarLightbox);
+        lbStageEl.addEventListener("touchcancel", retomarLightbox);
       }
 
       document.getElementById("lbClose").addEventListener("click", closeGallery);
@@ -1239,18 +1272,32 @@
         reiniciarTimerDestaque();
       };
 
+      window.pausarDestaque = function () {
+        featPaused = true;
+        if (featTimer) { clearInterval(featTimer); featTimer = null; }
+      };
+
+      window.retomarDestaque = function () {
+        if (!featPaused) return;
+        featPaused = false;
+        reiniciarTimerDestaque();
+      };
+
       function reiniciarTimerDestaque() {
         if (featTimer) clearInterval(featTimer);
-        if (featPhotos.length <= 1) return;
+        if (featPhotos.length <= 1 || featPaused) return;
         featTimer = setInterval(function () {
-          featIndex = (featIndex + 1) % featPhotos.length;
-          updateFeaturedSlide();
+          if (!featPaused) {
+            featIndex = (featIndex + 1) % featPhotos.length;
+            updateFeaturedSlide();
+          }
         }, 4500);
       }
 
       function renderFeatured(v) {
         const c = document.getElementById("featuredContainer");
         if (featTimer) { clearInterval(featTimer); featTimer = null; }
+        featPaused = false;
         if (!v) { c.innerHTML = ""; return; }
         featPhotos = (v.galeria && v.galeria.length) ? v.galeria : v.imgs;
         featIndex = 0;
@@ -1261,7 +1308,7 @@
         const navHtml = featPhotos.length > 1
           ? '<button type="button" class="feat-carousel-nav feat-prev" onclick="stepFeaturedSlide(-1, event)" title="Foto anterior">‹</button><button type="button" class="feat-carousel-nav feat-next" onclick="stepFeaturedSlide(1, event)" title="Próxima foto">›</button><div class="feat-dots">' + featPhotos.map(function (_, i) { return '<button type="button" class="feat-dot' + (i === 0 ? ' active' : '') + '" onclick="goFeaturedSlide(' + i + ', event)"></button>'; }).join("") + '</div>'
           : '';
-        c.innerHTML = '<div class="featured-card"><div class="featured-img-box" onclick="openGallery(\'' + v.id + '\', featIndex)" title="Clique na foto para ampliar">' + soldHtml + navHtml + '<img id="featSlideImg" src="' + encodeURI(featPhotos[0]) + '" onerror="stepFeaturedSlide(1)" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.55rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.9rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
+        c.innerHTML = '<div class="featured-card"><div class="featured-img-box" onmouseenter="pausarDestaque()" onmouseleave="retomarDestaque()" ontouchstart="pausarDestaque()" ontouchend="retomarDestaque()" ontouchcancel="retomarDestaque()" onclick="openGallery(\'' + v.id + '\', featIndex)" title="Clique na foto para ampliar">' + soldHtml + navHtml + '<img id="featSlideImg" src="' + encodeURI(featPhotos[0]) + '" onerror="stepFeaturedSlide(1)" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.55rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.9rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
         reiniciarTimerDestaque();
       }
 
