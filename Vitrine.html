@@ -1794,8 +1794,29 @@
         }).join("\n");
       }
 
+      async function buscarBlobImagemVeiculo(v) {
+        const candidatos = Array.isArray(v.imgs) ? v.imgs.slice() : [];
+        if (v.galeria && v.galeria[0] && candidatos.indexOf(v.galeria[0]) === -1) {
+          candidatos.unshift(v.galeria[0]);
+        }
+        for (let i = 0; i < candidatos.length; i++) {
+          const src = candidatos[i];
+          if (!src) continue;
+          try {
+            const absUrl = new URL(encodeURI(src), window.location.href).href;
+            const resp = await fetch(absUrl, { cache: "no-store" });
+            if (resp.ok) {
+              const blob = await resp.blob();
+              if (blob && blob.size > 0) return { blob: blob, src: src };
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
       async function baixarArquivoImagem(imgSrc, nomeArquivo) {
-        const resp = await fetch(encodeURI(imgSrc));
+        const absUrl = new URL(encodeURI(imgSrc), window.location.href).href;
+        const resp = await fetch(absUrl, { cache: "no-store" });
         if (!resp.ok) throw new Error("Imagem não encontrada");
         const blob = await resp.blob();
         const mime = blob.type || "image/jpeg";
@@ -1805,36 +1826,34 @@
       window.compartilharArteVeiculo = async function (id) {
         const v = veiculos.find(function (item) { return item.id === id; });
         if (!v) return;
-        const texto = montarTextoAnuncio(v);
-        const imgCapa = (v.imgs && v.imgs[0]) ? v.imgs[0] : "";
+        const achado = await buscarBlobImagemVeiculo(v);
+        if (!achado) {
+          alert("Não foi possível carregar a imagem deste veículo.");
+          return;
+        }
+        const nomeLimpo = achado.src.replace(/\s+/g, "_");
+        const file = new File([achado.blob], nomeLimpo, { type: achado.blob.type || "image/jpeg" });
 
+        // Envia APENAS a imagem (sem texto) para o WhatsApp não descartar a foto
         try {
-          if (imgCapa && navigator.canShare) {
-            const file = await baixarArquivoImagem(imgCapa, imgCapa.replace(/\s+/g, "_"));
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({
-                title: v.n,
-                text: texto,
-                files: [file]
-              });
-              return;
-            }
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file] });
+            return;
           }
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
 
-        // Fallback para PC / navegadores sem Web Share de arquivos:
-        // Baixa a arte automaticamente e abre o WhatsApp Web com o texto pronto!
-        if (imgCapa) {
-          const a = document.createElement("a");
-          a.href = encodeURI(imgCapa);
-          a.download = imgCapa;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }
-        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(texto), "_blank");
+        // No computador: baixa diretamente a imagem da arte principal (sem abrir texto no WhatsApp)
+        const objUrl = URL.createObjectURL(achado.blob);
+        const a = document.createElement("a");
+        a.href = objUrl;
+        a.download = nomeLimpo;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
+        setGhStatus("✅ Arte baixada: " + nomeLimpo + ". Agora é só arrastar para o WhatsApp!", false);
       };
 
       function gerarZipSemCompressao(arquivos) {
@@ -1911,61 +1930,47 @@
           alert("Não há veículos disponíveis para compartilhar.");
           return;
         }
-        const baseUrl = window.location.href.split("?")[0].split("#")[0].replace(/[^/]*$/, "");
-        const siteUrl = window.location.href.split("?")[0].split("#")[0];
-        const textoGeral = "🚗 *MARKINHO'S VEÍCULOS — ESTOQUE ATUALIZADO*\n📌 Revenda no Particular (Não somos loja) • Jacarezinho - PR\n\n" +
-          disponiveis.map(function (v) {
-            return "• *" + v.n + " (" + v.a + ")* — " + v.p;
-          }).join("\n") +
-          "\n\n🔗 *Confira todas as artes e fotos na vitrine:*\n" + siteUrl;
 
-        setGhStatus("⏳ Baixando as " + disponiveis.length + " artes principais...", false);
+        setGhStatus("⏳ Coletando as " + disponiveis.length + " artes principais (apenas imagens)...", false);
         const files = [];
         const zipItems = [];
         for (let i = 0; i < disponiveis.length; i++) {
           const v = disponiveis[i];
-          const imgCapa = (v.imgs && v.imgs[0]) ? v.imgs[0] : "";
-          if (!imgCapa) continue;
-          try {
-            const resp = await fetch(encodeURI(imgCapa));
-            if (!resp.ok) continue;
-            const blob = await resp.blob();
-            const safeName = String(i + 1).padStart(2, "0") + "-" + imgCapa.replace(/\s+/g, "_");
-            files.push(new File([blob], safeName, { type: blob.type || "image/jpeg" }));
-            zipItems.push({ name: safeName, bytes: new Uint8Array(await blob.arrayBuffer()) });
-          } catch (e) {}
+          const achado = await buscarBlobImagemVeiculo(v);
+          if (!achado) continue;
+          const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_");
+          files.push(new File([achado.blob], safeName, { type: achado.blob.type || "image/jpeg" }));
+          zipItems.push({ name: safeName, bytes: new Uint8Array(await achado.blob.arrayBuffer()) });
         }
 
-        // 1. No Celular (Android / iPhone): envia todas as imagens direto no WhatsApp via menu nativo!
+        if (!files.length) {
+          setGhStatus("❌ Nenhuma imagem pôde ser carregada.", true);
+          return;
+        }
+
+        // 1. No Celular (Android / iPhone): envia SOMENTE { files } (sem text) para o WhatsApp anexar todas as imagens puras!
         try {
-          if (files.length && navigator.canShare && navigator.canShare({ files: files })) {
-            setGhStatus("✅ Abrindo WhatsApp com " + files.length + " artes anexadas...", false);
-            await navigator.share({
-              title: "Artes Markinho's Veículos",
-              text: textoGeral,
-              files: files
-            });
+          if (navigator.canShare && navigator.canShare({ files: files })) {
+            setGhStatus("✅ Abrindo WhatsApp com " + files.length + " imagens...", false);
+            await navigator.share({ files: files });
             return;
           }
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
 
-        // 2. No Computador (Windows/Mac, onde o navegador não anexa arquivos direto no WhatsApp Web):
-        // Baixa automaticamente um pacote ZIP com TODAS as artes principais prontas para arrastar para o WhatsApp Web!
-        if (zipItems.length) {
-          const zipBlob = gerarZipSemCompressao(zipItems);
-          const zipUrl = URL.createObjectURL(zipBlob);
-          const a = document.createElement("a");
-          a.href = zipUrl;
-          a.download = "Artes-Principais-Markinhos-Veiculos.zip";
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 5000);
-          setGhStatus("✅ Pacote ZIP com as " + zipItems.length + " artes baixado! Extraia e arraste as imagens para o WhatsApp Web.", false);
-        }
-        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(textoGeral), "_blank");
+        // 2. No Computador (onde o Windows/Chrome não injeta arquivos no WhatsApp Web):
+        // Baixa o ZIP contendo SOMENTE as imagens principais (sem abrir mensagem de texto no WhatsApp!)
+        const zipBlob = gerarZipSemCompressao(zipItems);
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement("a");
+        a.href = zipUrl;
+        a.download = "Artes-Principais-Markinhos.zip";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 5000);
+        setGhStatus("✅ Pronto! Baixado o arquivo Artes-Principais-Markinhos.zip com as " + zipItems.length + " imagens puras (sem texto). Extraia e arraste no WhatsApp Web!", false);
       };
 
       window.compartilharCatalogoWhatsApp = function () {
@@ -1982,21 +1987,19 @@
       window.compartilharFotoAtualLightbox = async function () {
         if (!lbPhotos.length) return;
         const imgAtual = lbPhotos[lbIndex];
-        const titulo = lbTitle.textContent || "Veículo";
-        const siteUrl = window.location.href.split("?")[0].split("#")[0];
-        const texto = "🚘 *" + titulo + "* — Markinho's Veículos\n📍 Jacarezinho - PR • WhatsApp: (43) 98488-1330\n🔗 " + siteUrl;
         try {
-          if (navigator.canShare) {
-            const file = await baixarArquivoImagem(imgAtual, imgAtual.replace(/\s+/g, "_"));
-            if (navigator.canShare({ files: [file] })) {
-              await navigator.share({ title: titulo, text: texto, files: [file] });
-              return;
-            }
+          const file = await baixarArquivoImagem(imgAtual, imgAtual.replace(/\s+/g, "_"));
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file] });
+            return;
           }
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
-        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(texto), "_blank");
+          const a = document.createElement("a");
+          a.href = encodeURI(imgAtual);
+          a.download = imgAtual.replace(/\s+/g, "_");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (err) {}
       };
 
       function renderAdminList() {
