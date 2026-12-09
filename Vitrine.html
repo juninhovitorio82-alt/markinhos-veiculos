@@ -880,7 +880,11 @@
   </div>
 
   <script>
-    window.addEventListener("DOMContentLoaded", function () {
+    (function initVitrine() {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initVitrine);
+        return;
+      }
       const WHATSAPP_NUM = "5543984881330";
       const SENHA_ADMIN = "markinhos2026";
       const STORAGE_KEY = "markinhos_vitrine_v17";
@@ -1099,7 +1103,18 @@
         }
       ];
 
-      let veiculos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || VEICULOS_ORIGINAIS;
+      let veiculos = VEICULOS_ORIGINAIS;
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            veiculos = parsed;
+          }
+        }
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
       let currentFilter = "todos";
       let lbPhotos = [];
       let lbIndex = 0;
@@ -1670,9 +1685,10 @@
         });
       });
 
-      document.getElementById("searchInput").addEventListener("input", renderCards);
+      const sInput = document.getElementById("searchInput");
+      if (sInput) sInput.addEventListener("input", renderCards);
       renderCards();
-    });
+    })();
   </script>
 </body>
 </html>
