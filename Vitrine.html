@@ -1837,12 +1837,81 @@
         window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(texto), "_blank");
       };
 
+      function gerarZipSemCompressao(arquivos) {
+        // Gera um arquivo .ZIP válido (método STORE) em JavaScript puro para baixar todas as artes de uma vez no PC
+        const crcTable = new Uint32Array(256);
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+          crcTable[n] = c;
+        }
+        function crc32(buf) {
+          let c = 0xffffffff;
+          for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+          return (c ^ 0xffffffff) >>> 0;
+        }
+        const encoder = new TextEncoder();
+        const localParts = [];
+        const centralParts = [];
+        let offset = 0;
+
+        arquivos.forEach(function (item) {
+          const nameBytes = encoder.encode(item.name);
+          const data = item.bytes;
+          const crc = crc32(data);
+          const size = data.length;
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const lv = new DataView(lh.buffer);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint16(8, 0, true);
+          lv.setUint32(14, crc, true);
+          lv.setUint32(18, size, true);
+          lv.setUint32(22, size, true);
+          lv.setUint16(26, nameBytes.length, true);
+          lh.set(nameBytes, 30);
+
+          localParts.push(lh, data);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cv = new DataView(ch.buffer);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint16(10, 0, true);
+          cv.setUint32(16, crc, true);
+          cv.setUint32(20, size, true);
+          cv.setUint32(24, size, true);
+          cv.setUint16(28, nameBytes.length, true);
+          cv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centralParts.push(ch);
+
+          offset += lh.length + size;
+        });
+
+        const centralSize = centralParts.reduce(function (acc, p) { return acc + p.length; }, 0);
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, arquivos.length, true);
+        ev.setUint16(10, arquivos.length, true);
+        ev.setUint32(12, centralSize, true);
+        ev.setUint32(16, offset, true);
+
+        return new Blob(localParts.concat(centralParts, [eocd]), { type: "application/zip" });
+      }
+
       window.compartilharTodasArtesLote = async function () {
         const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
         if (!disponiveis.length) {
           alert("Não há veículos disponíveis para compartilhar.");
           return;
         }
+        const baseUrl = window.location.href.split("?")[0].split("#")[0].replace(/[^/]*$/, "");
         const siteUrl = window.location.href.split("?")[0].split("#")[0];
         const textoGeral = "🚗 *MARKINHO'S VEÍCULOS — ESTOQUE ATUALIZADO*\n📌 Revenda no Particular (Não somos loja) • Jacarezinho - PR\n\n" +
           disponiveis.map(function (v) {
@@ -1850,35 +1919,52 @@
           }).join("\n") +
           "\n\n🔗 *Confira todas as artes e fotos na vitrine:*\n" + siteUrl;
 
+        setGhStatus("⏳ Baixando as " + disponiveis.length + " artes principais...", false);
+        const files = [];
+        const zipItems = [];
+        for (let i = 0; i < disponiveis.length; i++) {
+          const v = disponiveis[i];
+          const imgCapa = (v.imgs && v.imgs[0]) ? v.imgs[0] : "";
+          if (!imgCapa) continue;
+          try {
+            const resp = await fetch(encodeURI(imgCapa));
+            if (!resp.ok) continue;
+            const blob = await resp.blob();
+            const safeName = String(i + 1).padStart(2, "0") + "-" + imgCapa.replace(/\s+/g, "_");
+            files.push(new File([blob], safeName, { type: blob.type || "image/jpeg" }));
+            zipItems.push({ name: safeName, bytes: new Uint8Array(await blob.arrayBuffer()) });
+          } catch (e) {}
+        }
+
+        // 1. No Celular (Android / iPhone): envia todas as imagens direto no WhatsApp via menu nativo!
         try {
-          if (navigator.canShare) {
-            setGhStatus("⏳ Preparando " + disponiveis.length + " artes para enviar no WhatsApp...", false);
-            const files = [];
-            for (let i = 0; i < disponiveis.length; i++) {
-              const v = disponiveis[i];
-              const imgCapa = (v.imgs && v.imgs[0]) ? v.imgs[0] : "";
-              if (!imgCapa) continue;
-              try {
-                const f = await baixarArquivoImagem(imgCapa, (i + 1) + "-" + imgCapa.replace(/\s+/g, "_"));
-                files.push(f);
-              } catch (e) {}
-            }
-            if (files.length && navigator.canShare({ files: files })) {
-              setGhStatus("✅ Abrindo WhatsApp com " + files.length + " artes anexadas...", false);
-              await navigator.share({
-                title: "Artes Markinho's Veículos",
-                text: textoGeral,
-                files: files
-              });
-              return;
-            }
+          if (files.length && navigator.canShare && navigator.canShare({ files: files })) {
+            setGhStatus("✅ Abrindo WhatsApp com " + files.length + " artes anexadas...", false);
+            await navigator.share({
+              title: "Artes Markinho's Veículos",
+              text: textoGeral,
+              files: files
+            });
+            return;
           }
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
 
-        // Fallback no computador: envia o catálogo completo com links de todas as artes
-        setGhStatus("📲 Abrindo WhatsApp com o catálogo completo...", false);
+        // 2. No Computador (Windows/Mac, onde o navegador não anexa arquivos direto no WhatsApp Web):
+        // Baixa automaticamente um pacote ZIP com TODAS as artes principais prontas para arrastar para o WhatsApp Web!
+        if (zipItems.length) {
+          const zipBlob = gerarZipSemCompressao(zipItems);
+          const zipUrl = URL.createObjectURL(zipBlob);
+          const a = document.createElement("a");
+          a.href = zipUrl;
+          a.download = "Artes-Principais-Markinhos-Veiculos.zip";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 5000);
+          setGhStatus("✅ Pacote ZIP com as " + zipItems.length + " artes baixado! Extraia e arraste as imagens para o WhatsApp Web.", false);
+        }
         window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(textoGeral), "_blank");
       };
 
