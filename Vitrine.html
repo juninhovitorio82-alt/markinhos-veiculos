@@ -301,15 +301,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: grab;
+      cursor: pointer;
       overflow: hidden;
       min-height: 360px;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: pan-y;
-    }
-    .featured-img-box.is-dragging {
-      cursor: grabbing;
     }
     .featured-img-box img {
       width: 100%;
@@ -317,56 +311,9 @@
       max-height: 520px;
       object-fit: cover;
       display: block;
-      pointer-events: none;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.45s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .featured-img-box:not(.is-dragging):hover img { transform: scale(1.015); }
-    .badge-360 {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 7;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #ffffff;
-      border: 1.5px solid #f59e0b;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-      pointer-events: none;
-    }
-    .badge-360 span {
-      color: #fbbf24;
-      font-weight: 800;
-    }
-    .btn-360-expand {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 7;
-      background: rgba(15, 23, 42, 0.84);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .btn-360-expand:hover {
-      background: var(--accent);
-      border-color: #ffffff;
-    }
+    .featured-img-box:hover img { transform: scale(1.025); }
     .feat-carousel-nav {
       position: absolute;
       top: 50%;
@@ -1347,26 +1294,14 @@
         return h;
       }
 
-      let featValidPhotos = [];
-      let featDragActive = false;
-      let featDragMoved = false;
-      let featStartX = 0;
-
-      function updateFeaturedSlide(instant) {
+      function updateFeaturedSlide() {
         const imgEl = document.getElementById("featSlideImg");
-        const list = featValidPhotos.length ? featValidPhotos : featPhotos;
-        if (!imgEl || !list.length) return;
-        featIndex = ((featIndex % list.length) + list.length) % list.length;
-        if (instant) {
+        if (!imgEl || !featPhotos.length) return;
+        imgEl.style.opacity = "0.25";
+        setTimeout(function () {
+          imgEl.src = encodeURI(featPhotos[featIndex]);
           imgEl.style.opacity = "1";
-          imgEl.src = encodeURI(list[featIndex]);
-        } else {
-          imgEl.style.opacity = "0.78";
-          setTimeout(function () {
-            imgEl.src = encodeURI(list[featIndex]);
-            imgEl.style.opacity = "1";
-          }, 70);
-        }
+        }, 140);
         document.querySelectorAll(".feat-dot").forEach(function (dot, idx) {
           dot.classList.toggle("active", idx === featIndex);
         });
@@ -1374,17 +1309,16 @@
 
       window.stepFeaturedSlide = function (delta, ev) {
         if (ev) ev.stopPropagation();
-        const list = featValidPhotos.length ? featValidPhotos : featPhotos;
-        if (!list.length) return;
-        featIndex = (featIndex + delta + list.length) % list.length;
-        updateFeaturedSlide(true);
+        if (!featPhotos.length) return;
+        featIndex = (featIndex + delta + featPhotos.length) % featPhotos.length;
+        updateFeaturedSlide();
         reiniciarTimerDestaque();
       };
 
       window.goFeaturedSlide = function (idx, ev) {
         if (ev) ev.stopPropagation();
         featIndex = idx;
-        updateFeaturedSlide(true);
+        updateFeaturedSlide();
         reiniciarTimerDestaque();
       };
 
@@ -1401,85 +1335,13 @@
 
       function reiniciarTimerDestaque() {
         if (featTimer) clearInterval(featTimer);
-        const list = featValidPhotos.length ? featValidPhotos : featPhotos;
-        if (list.length <= 1 || featPaused || featDragActive) return;
+        if (featPhotos.length <= 1 || featPaused) return;
         featTimer = setInterval(function () {
-          if (!featPaused && !featDragActive) {
-            featIndex = (featIndex + 1) % list.length;
-            updateFeaturedSlide(false);
+          if (!featPaused) {
+            featIndex = (featIndex + 1) % featPhotos.length;
+            updateFeaturedSlide();
           }
-        }, 2000);
-      }
-
-      function bindFeatured360(box, vehicleId) {
-        const sensitivity = 18;
-
-        function onStart(clientX) {
-          featDragActive = true;
-          featDragMoved = false;
-          featStartX = clientX;
-          box.classList.add("is-dragging");
-          pausarDestaque();
-        }
-
-        function onMove(clientX) {
-          if (!featDragActive) return;
-          const dx = clientX - featStartX;
-          if (Math.abs(dx) >= sensitivity) {
-            const steps = Math.trunc(dx / sensitivity);
-            featStartX += steps * sensitivity;
-            featDragMoved = true;
-            const list = featValidPhotos.length ? featValidPhotos : featPhotos;
-            if (list.length > 1) {
-              featIndex = (featIndex - steps + list.length * 100) % list.length;
-              updateFeaturedSlide(true);
-            }
-          }
-        }
-
-        function onEnd() {
-          if (!featDragActive) return;
-          featDragActive = false;
-          box.classList.remove("is-dragging");
-        }
-
-        box.addEventListener("mousedown", function (e) {
-          if (e.target.closest("button")) return;
-          e.preventDefault();
-          onStart(e.clientX);
-        });
-        window.addEventListener("mousemove", function (e) {
-          if (featDragActive) onMove(e.clientX);
-        });
-        window.addEventListener("mouseup", function () {
-          if (featDragActive) onEnd();
-        });
-
-        box.addEventListener("touchstart", function (e) {
-          if (e.target.closest("button")) return;
-          if (e.touches && e.touches.length === 1) {
-            onStart(e.touches[0].clientX);
-          }
-        }, { passive: true });
-        box.addEventListener("touchmove", function (e) {
-          if (featDragActive && e.touches && e.touches.length === 1) {
-            onMove(e.touches[0].clientX);
-          }
-        }, { passive: true });
-        box.addEventListener("touchend", onEnd);
-        box.addEventListener("touchcancel", onEnd);
-
-        box.addEventListener("click", function (e) {
-          if (e.target.closest("button")) return;
-          if (featDragMoved) {
-            featDragMoved = false;
-            return;
-          }
-          const list = featValidPhotos.length ? featValidPhotos : featPhotos;
-          const currentSrc = list[featIndex] || featPhotos[0];
-          const origIdx = Math.max(0, featPhotos.indexOf(currentSrc));
-          openGallery(vehicleId, origIdx);
-        });
+        }, 4500);
       }
 
       function renderFeatured(v) {
@@ -1488,54 +1350,15 @@
         featPaused = false;
         if (!v) { c.innerHTML = ""; return; }
         featPhotos = (v.galeria && v.galeria.length) ? v.galeria : v.imgs;
-        featValidPhotos = featPhotos.slice();
         featIndex = 0;
-
-        const loadedList = new Array(featPhotos.length).fill(null);
-        featPhotos.forEach(function (src, i) {
-          const pre = new Image();
-          pre.onload = function () {
-            loadedList[i] = src;
-            const clean = loadedList.filter(Boolean);
-            if (clean.length) {
-              const curSrc = featValidPhotos[featIndex] || clean[0];
-              featValidPhotos = clean;
-              const newPos = featValidPhotos.indexOf(curSrc);
-              featIndex = newPos >= 0 ? newPos : 0;
-              const dotsEl = document.getElementById("featDotsBar");
-              if (dotsEl) {
-                dotsEl.innerHTML = featValidPhotos.map(function (_, idx) {
-                  return '<button type="button" class="feat-dot' + (idx === featIndex ? ' active' : '') + '" onclick="goFeaturedSlide(' + idx + ', event)"></button>';
-                }).join("");
-              }
-            }
-          };
-          pre.src = encodeURI(src);
-        });
-
         const soldHtml = v.vendido ? '<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>' : '';
         const btnHtml = v.vendido
           ? '<span class="btn-wpp disabled">Veículo Vendido</span>'
           : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">Falar direto com o proprietário no WhatsApp</a><div class="wpp-no-call">⚠️ NÃO ATENDEMOS LIGAÇÕES</div>';
-        const badge360Html = featPhotos.length > 1
-          ? '<div class="badge-360">🔄 <span>360°</span> Arraste para girar</div><button type="button" id="btn360Expand" class="btn-360-expand" title="Abrir em tela cheia">🔍 Ampliar</button>'
-          : '';
         const navHtml = featPhotos.length > 1
-          ? '<button type="button" class="feat-carousel-nav feat-prev" onclick="stepFeaturedSlide(-1, event)" title="Girar à esquerda">‹</button><button type="button" class="feat-carousel-nav feat-next" onclick="stepFeaturedSlide(1, event)" title="Girar à direita">›</button><div id="featDotsBar" class="feat-dots">' + featPhotos.map(function (_, i) { return '<button type="button" class="feat-dot' + (i === 0 ? ' active' : '') + '" onclick="goFeaturedSlide(' + i + ', event)"></button>'; }).join("") + '</div>'
+          ? '<button type="button" class="feat-carousel-nav feat-prev" onclick="stepFeaturedSlide(-1, event)" title="Foto anterior">‹</button><button type="button" class="feat-carousel-nav feat-next" onclick="stepFeaturedSlide(1, event)" title="Próxima foto">›</button><div class="feat-dots">' + featPhotos.map(function (_, i) { return '<button type="button" class="feat-dot' + (i === 0 ? ' active' : '') + '" onclick="goFeaturedSlide(' + i + ', event)"></button>'; }).join("") + '</div>'
           : '';
-        c.innerHTML = '<div class="featured-card"><div id="feat360Box" class="featured-img-box" onmouseenter="pausarDestaque()" onmouseleave="retomarDestaque()" title="Arraste para os lados para girar 360° ou clique para ampliar">' + soldHtml + badge360Html + navHtml + '<img id="featSlideImg" src="' + encodeURI(featPhotos[0]) + '" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.55rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.9rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
-        const boxEl = document.getElementById("feat360Box");
-        if (boxEl) bindFeatured360(boxEl, v.id);
-        const expandBtn = document.getElementById("btn360Expand");
-        if (expandBtn) {
-          expandBtn.addEventListener("click", function (ev) {
-            ev.stopPropagation();
-            const list = featValidPhotos.length ? featValidPhotos : featPhotos;
-            const currentSrc = list[featIndex] || featPhotos[0];
-            const origIdx = Math.max(0, featPhotos.indexOf(currentSrc));
-            openGallery(v.id, origIdx);
-          });
-        }
+        c.innerHTML = '<div class="featured-card"><div class="featured-img-box" onmouseenter="pausarDestaque()" onmouseleave="retomarDestaque()" ontouchstart="pausarDestaque()" ontouchend="retomarDestaque()" onclick="openGallery(\'' + v.id + '\', featIndex)" title="Clique na foto para abrir a galeria em tela cheia">' + soldHtml + navHtml + '<img id="featSlideImg" src="' + encodeURI(featPhotos[0]) + '" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.55rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.9rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
         reiniciarTimerDestaque();
       }
 
