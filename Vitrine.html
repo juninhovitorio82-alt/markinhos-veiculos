@@ -774,7 +774,6 @@
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
       <h2>⚙️ Painel Administrativo — Estoque</h2>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <button type="button" class="admin-btn" style="background:#16a34a;display:inline-flex;align-items:center;gap:6px;" onclick="compartilharCatalogoWhatsApp()">📲 Compartilhar Vitrine no WhatsApp</button>
         <button type="button" class="admin-btn" style="background:#0f172a;display:inline-flex;align-items:center;gap:6px;" onclick="togglePerfilSenha()">👤 Meu Perfil / Senha</button>
         <button type="button" class="admin-btn" style="background:#64748b;" onclick="fecharAdmin()">Fechar</button>
       </div>
@@ -849,7 +848,19 @@
       <h3 style="font-size:1rem;">📋 Estoque — Compartilhar Artes / Marcar Vendido</h3>
       <button type="button" class="admin-btn" style="background:#16a34a;font-size:0.84rem;" onclick="compartilharTodasArtesLote()">📲 Enviar Todas as Artes Disponíveis (WhatsApp)</button>
     </div>
-    <p style="font-size:0.79rem;color:#475569;margin-top:4px;">No celular, clique em <strong>📲 Compartilhar Arte</strong> em cada veículo (ou no botão acima) para enviar a imagem da arte já anexada direto no WhatsApp.</p>
+    <p style="font-size:0.79rem;color:#475569;margin-top:4px;">No celular, envia todas as imagens direto no WhatsApp. No computador, abre todas as artes abaixo para copiar (Ctrl+V no WhatsApp Web) ou baixar em .jpeg.</p>
+
+    <div id="artesLoteBox" style="display:none;margin-top:14px;padding:16px;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:14px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <strong style="color:#15803d;font-size:0.95rem;">🖼️ Artes Principais Disponíveis (Sem compactar — Imagens Puras)</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="admin-btn" style="background:#0284c7;font-size:0.8rem;" onclick="baixarTodasImagensSoltas()">⬇️ Baixar Todas em .JPEG</button>
+          <button type="button" class="admin-btn" style="background:#64748b;font-size:0.8rem;" onclick="document.getElementById('artesLoteBox').style.display='none'">Fechar</button>
+        </div>
+      </div>
+      <div id="artesLoteGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;"></div>
+    </div>
+
     <div id="adminList" class="admin-list"></div>
 
     <div style="margin-top:20px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
@@ -1856,73 +1867,60 @@
         setGhStatus("✅ Arte baixada: " + nomeLimpo + ". Agora é só arrastar para o WhatsApp!", false);
       };
 
-      function gerarZipSemCompressao(arquivos) {
-        // Gera um arquivo .ZIP válido (método STORE) em JavaScript puro para baixar todas as artes de uma vez no PC
-        const crcTable = new Uint32Array(256);
-        for (let n = 0; n < 256; n++) {
-          let c = n;
-          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-          crcTable[n] = c;
+      window.copiarImagemParaWhatsApp = async function (id, btnEl) {
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+        const origText = btnEl ? btnEl.textContent : "";
+        if (btnEl) btnEl.textContent = "⏳ Copiando...";
+        try {
+          const achado = await buscarBlobImagemVeiculo(v);
+          if (!achado) throw new Error("Imagem não encontrada");
+          const img = new Image();
+          const url = URL.createObjectURL(achado.blob);
+          await new Promise(function (res, rej) {
+            img.onload = res;
+            img.onerror = rej;
+            img.src = url;
+          });
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          canvas.getContext("2d").drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          const pngBlob = await new Promise(function (res) { canvas.toBlob(res, "image/png"); });
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+          if (btnEl) {
+            btnEl.textContent = "✅ Copiada! Cole (Ctrl+V) no WhatsApp";
+            setTimeout(function () { btnEl.textContent = origText; }, 2500);
+          }
+        } catch (e) {
+          if (btnEl) btnEl.textContent = origText;
+          alert("Não foi possível copiar automaticamente. Clique com o botão direito na foto e escolha 'Copiar imagem'.");
         }
-        function crc32(buf) {
-          let c = 0xffffffff;
-          for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
-          return (c ^ 0xffffffff) >>> 0;
+      };
+
+      window.baixarTodasImagensSoltas = async function () {
+        const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
+        setGhStatus("⏳ Baixando as " + disponiveis.length + " imagens (.jpeg) diretamente na sua pasta Downloads...", false);
+        let count = 0;
+        for (let i = 0; i < disponiveis.length; i++) {
+          const v = disponiveis[i];
+          const achado = await buscarBlobImagemVeiculo(v);
+          if (!achado) continue;
+          const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_");
+          const objUrl = URL.createObjectURL(achado.blob);
+          const a = document.createElement("a");
+          a.href = objUrl;
+          a.download = safeName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(objUrl); }, 5000);
+          count++;
+          await new Promise(function (r) { setTimeout(r, 260); });
         }
-        const encoder = new TextEncoder();
-        const localParts = [];
-        const centralParts = [];
-        let offset = 0;
-
-        arquivos.forEach(function (item) {
-          const nameBytes = encoder.encode(item.name);
-          const data = item.bytes;
-          const crc = crc32(data);
-          const size = data.length;
-
-          const lh = new Uint8Array(30 + nameBytes.length);
-          const lv = new DataView(lh.buffer);
-          lv.setUint32(0, 0x04034b50, true);
-          lv.setUint16(4, 20, true);
-          lv.setUint16(6, 0x0800, true);
-          lv.setUint16(8, 0, true);
-          lv.setUint32(14, crc, true);
-          lv.setUint32(18, size, true);
-          lv.setUint32(22, size, true);
-          lv.setUint16(26, nameBytes.length, true);
-          lh.set(nameBytes, 30);
-
-          localParts.push(lh, data);
-
-          const ch = new Uint8Array(46 + nameBytes.length);
-          const cv = new DataView(ch.buffer);
-          cv.setUint32(0, 0x02014b50, true);
-          cv.setUint16(4, 20, true);
-          cv.setUint16(6, 20, true);
-          cv.setUint16(8, 0x0800, true);
-          cv.setUint16(10, 0, true);
-          cv.setUint32(16, crc, true);
-          cv.setUint32(20, size, true);
-          cv.setUint32(24, size, true);
-          cv.setUint16(28, nameBytes.length, true);
-          cv.setUint32(42, offset, true);
-          ch.set(nameBytes, 46);
-          centralParts.push(ch);
-
-          offset += lh.length + size;
-        });
-
-        const centralSize = centralParts.reduce(function (acc, p) { return acc + p.length; }, 0);
-        const eocd = new Uint8Array(22);
-        const ev = new DataView(eocd.buffer);
-        ev.setUint32(0, 0x06054b50, true);
-        ev.setUint16(8, arquivos.length, true);
-        ev.setUint16(10, arquivos.length, true);
-        ev.setUint32(12, centralSize, true);
-        ev.setUint32(16, offset, true);
-
-        return new Blob(localParts.concat(centralParts, [eocd]), { type: "application/zip" });
-      }
+        setGhStatus("✅ " + count + " imagens (.jpeg) baixadas individualmente na pasta Downloads!", false);
+      };
 
       window.compartilharTodasArtesLote = async function () {
         const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
@@ -1931,57 +1929,36 @@
           return;
         }
 
-        setGhStatus("⏳ Coletando as " + disponiveis.length + " artes principais (apenas imagens)...", false);
-        const files = [];
-        const zipItems = [];
-        for (let i = 0; i < disponiveis.length; i++) {
-          const v = disponiveis[i];
-          const achado = await buscarBlobImagemVeiculo(v);
-          if (!achado) continue;
-          const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_");
-          files.push(new File([achado.blob], safeName, { type: achado.blob.type || "image/jpeg" }));
-          zipItems.push({ name: safeName, bytes: new Uint8Array(await achado.blob.arrayBuffer()) });
-        }
-
-        if (!files.length) {
-          setGhStatus("❌ Nenhuma imagem pôde ser carregada.", true);
-          return;
-        }
-
-        // 1. No Celular (Android / iPhone): envia SOMENTE { files } (sem text) para o WhatsApp anexar todas as imagens puras!
-        try {
-          if (navigator.canShare && navigator.canShare({ files: files })) {
-            setGhStatus("✅ Abrindo WhatsApp com " + files.length + " imagens...", false);
-            await navigator.share({ files: files });
-            return;
+        // 1. No Celular (Android / iPhone): envia todas as imagens direto no WhatsApp sem compactar nada!
+        if (navigator.canShare) {
+          setGhStatus("⏳ Preparando as " + disponiveis.length + " imagens para o WhatsApp...", false);
+          const files = [];
+          for (let i = 0; i < disponiveis.length; i++) {
+            const v = disponiveis[i];
+            const achado = await buscarBlobImagemVeiculo(v);
+            if (!achado) continue;
+            const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_");
+            files.push(new File([achado.blob], safeName, { type: achado.blob.type || "image/jpeg" }));
           }
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
+          try {
+            if (files.length && navigator.canShare({ files: files })) {
+              setGhStatus("✅ Abrindo WhatsApp com " + files.length + " imagens...", false);
+              await navigator.share({ files: files });
+              return;
+            }
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
         }
 
-        // 2. No Computador (onde o Windows/Chrome não injeta arquivos no WhatsApp Web):
-        // Baixa o ZIP contendo SOMENTE as imagens principais (sem abrir mensagem de texto no WhatsApp!)
-        const zipBlob = gerarZipSemCompressao(zipItems);
-        const zipUrl = URL.createObjectURL(zipBlob);
-        const a = document.createElement("a");
-        a.href = zipUrl;
-        a.download = "Artes-Principais-Markinhos.zip";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 5000);
-        setGhStatus("✅ Pronto! Baixado o arquivo Artes-Principais-Markinhos.zip com as " + zipItems.length + " imagens puras (sem texto). Extraia e arraste no WhatsApp Web!", false);
-      };
-
-      window.compartilharCatalogoWhatsApp = function () {
-        const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
-        const siteUrl = window.location.href.split("?")[0].split("#")[0];
-        const msg = "🚘 *MARKINHO'S VEÍCULOS — REVENDA NO PARTICULAR*\n📍 Jacarezinho - PR (Não somos loja)\n\n" +
-          disponiveis.map(function (v) {
-            return "✅ *" + v.n + " (" + v.a + ")* — *" + v.p + "*";
-          }).join("\n") +
-          "\n\n📸 *Veja todas as fotos e detalhes na vitrine online:*\n" + siteUrl;
-        window.open("https://api.whatsapp.com/send?text=" + encodeURIComponent(msg), "_blank");
+        // 2. No Computador: abre a grade com TODAS as artes principais na tela (sem .zip/.rar!)
+        // para você clicar em "Copiar Imagem" e colar direto no WhatsApp Web (Ctrl+V) ou baixar cada .jpeg!
+        const box = document.getElementById("artesLoteBox");
+        if (box) {
+          box.style.display = "block";
+          box.scrollIntoView({ behavior: "smooth" });
+          setGhStatus("✅ Artes principais abertas abaixo! Clique em 'Copiar Foto' e aperte Ctrl+V no WhatsApp Web, ou baixe todas em .jpeg.", false);
+        }
       };
 
       window.compartilharFotoAtualLightbox = async function () {
@@ -2007,6 +1984,20 @@
         el.innerHTML = veiculos.map(function (v) {
           return '<div class="admin-row"><div><strong>' + v.n + ' (' + v.a + ')</strong> — ' + v.p + '</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button type="button" class="btn-share-wpp" onclick="compartilharArteVeiculo(\'' + v.id + '\')">📲 Compartilhar Arte</button><button type="button" class="btn-sold-toggle" style="background:' + (v.vendido ? '#16a34a' : '#dc2626') + '" onclick="toggleVendido(\'' + v.id + '\')">' + (v.vendido ? 'Marcar Disponível' : 'Marcar VENDIDO') + '</button><button type="button" class="btn-sold-toggle" style="background:#64748b;" onclick="excluirVeiculo(\'' + v.id + '\')">Excluir</button></div></div>';
         }).join("");
+
+        const loteGrid = document.getElementById("artesLoteGrid");
+        if (loteGrid) {
+          const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
+          loteGrid.innerHTML = disponiveis.map(function (v, idx) {
+            const imgSrc = (v.imgs && v.imgs[0]) ? v.imgs[0] : "";
+            return '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;">' +
+              '<img src="' + encodeURI(imgSrc) + '" alt="' + v.n + '" style="width:100%;height:140px;object-fit:cover;border-radius:6px;background:#0f172a;" />' +
+              '<div style="font-size:0.76rem;font-weight:700;color:#0f172a;line-height:1.25;">' + (idx + 1) + '. ' + v.n + '</div>' +
+              '<button type="button" class="btn-share-wpp" style="justify-content:center;font-size:0.75rem;padding:6px 8px;" onclick="copiarImagemParaWhatsApp(\'' + v.id + '\', this)">📋 Copiar Foto (Ctrl+V)</button>' +
+              '<button type="button" class="btn-sold-toggle" style="background:#0284c7;font-size:0.74rem;padding:5px 8px;" onclick="compartilharArteVeiculo(\'' + v.id + '\')">⬇️ Baixar .JPEG</button>' +
+            '</div>';
+          }).join("");
+        }
       }
 
 
