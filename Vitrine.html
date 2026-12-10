@@ -772,7 +772,7 @@
   <!-- Painel Administrativo -->
   <section id="adminPanel" class="admin-panel">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
-      <h2>⚙️ Painel Administrativo — Estoque</h2>
+      <h2>⚙️ Painel Administrativo — Estoque <span style="font-size:0.75rem;background:#0284c7;color:#fff;padding:2px 8px;border-radius:999px;vertical-align:middle;">v27</span></h2>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <button type="button" class="admin-btn" style="background:#0f172a;display:inline-flex;align-items:center;gap:6px;" onclick="togglePerfilSenha()">👤 Meu Perfil / Senha</button>
         <button type="button" class="admin-btn" style="background:#64748b;" onclick="fecharAdmin()">Fechar</button>
@@ -1922,14 +1922,16 @@
         setGhStatus("✅ " + count + " imagens (.jpeg) baixadas individualmente na pasta Downloads!", false);
       };
 
+      let cacheArquivosProntos = [];
+
       function otimizarBlobParaWhatsApp(blob, maxDim, quality) {
         return new Promise(function (resolve) {
           const url = URL.createObjectURL(blob);
           const img = new Image();
           img.onload = function () {
             URL.revokeObjectURL(url);
-            let w = img.naturalWidth || 1080;
-            let h = img.naturalHeight || 1080;
+            let w = img.naturalWidth || 800;
+            let h = img.naturalHeight || 800;
             if (w > maxDim || h > maxDim) {
               if (w >= h) {
                 h = Math.round((h * maxDim) / w);
@@ -1958,6 +1960,18 @@
         });
       }
 
+      window.enviarFatiaPronta = async function (inicio, fim) {
+        const fatia = cacheArquivosProntos.slice(inicio, fim);
+        if (!fatia.length) return;
+        try {
+          await navigator.share({ files: fatia });
+        } catch (err) {
+          if (err && err.name !== "AbortError") {
+            alert("O navegador não permitiu compartilhar este grupo: " + err.message);
+          }
+        }
+      };
+
       window.compartilharTodasArtesLote = async function () {
         const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
         if (!disponiveis.length) {
@@ -1967,35 +1981,61 @@
 
         const btnLote = document.getElementById("btnEnviarLoteWpp");
         const textoOrig = btnLote ? btnLote.textContent : "";
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && window.innerWidth <= 1024);
 
-        if (navigator.share) {
-          if (btnLote) btnLote.disabled = true;
-          const files = [];
-          for (let i = 0; i < disponiveis.length; i++) {
-            const v = disponiveis[i];
-            const msgProg = "⏳ Otimizando foto " + (i + 1) + " de " + disponiveis.length + "...";
-            if (btnLote) btnLote.textContent = msgProg;
-            setGhStatus(msgProg, false);
-            const achado = await buscarBlobImagemVeiculo(v);
-            if (!achado) continue;
-            const leveBlob = await otimizarBlobParaWhatsApp(achado.blob, 1080, 0.82);
-            const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_").replace(/\.[^.]+$/, "") + ".jpg";
-            files.push(new File([leveBlob], safeName, { type: "image/jpeg" }));
+        if (navigator.share && isMobile) {
+          if (btnLote) {
+            btnLote.disabled = true;
+            btnLote.textContent = "⏳ Preparando " + disponiveis.length + " fotos em paralelo...";
           }
+          setGhStatus("⏳ Baixando e otimizando " + disponiveis.length + " artes em paralelo...", false);
+
+          const promessas = disponiveis.map(async function (v, i) {
+            const achado = await buscarBlobImagemVeiculo(v);
+            if (!achado) return null;
+            const leveBlob = await otimizarBlobParaWhatsApp(achado.blob, 800, 0.78);
+            const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_").replace(/\.[^.]+$/, "") + ".jpg";
+            return new File([leveBlob], safeName, { type: "image/jpeg" });
+          });
+
+          const resultados = await Promise.all(promessas);
+          cacheArquivosProntos = resultados.filter(Boolean);
+
           if (btnLote) {
             btnLote.disabled = false;
             btnLote.textContent = textoOrig;
           }
-          try {
-            if (files.length) {
-              setGhStatus("✅ Abrindo WhatsApp com todas as " + files.length + " artes...", false);
-              await navigator.share({ files: files });
-              setGhStatus("🎉 Todas as " + files.length + " artes foram enviadas de uma vez!", false);
+
+          if (cacheArquivosProntos.length) {
+            try {
+              await navigator.share({ files: cacheArquivosProntos });
+              setGhStatus("🎉 Todas as " + cacheArquivosProntos.length + " artes foram enviadas!", false);
               return;
+            } catch (err) {
+              if (err && err.name === "AbortError") return;
+              const box = document.getElementById("artesLoteBox");
+              if (box) {
+                box.style.display = "block";
+                const metade = Math.ceil(cacheArquivosProntos.length / 2);
+                const avisoId = "mobileQuickShareBar";
+                let bar = document.getElementById(avisoId);
+                if (!bar) {
+                  bar = document.createElement("div");
+                  bar.id = avisoId;
+                  bar.style.cssText = "background:#dcfce7;border:2px solid #16a34a;border-radius:12px;padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px;";
+                  box.insertBefore(bar, box.firstChild);
+                }
+                bar.innerHTML = '<strong style="color:#15803d;font-size:0.9rem;">✅ ' + cacheArquivosProntos.length + ' fotos prontas na memória! Toque abaixo para abrir o WhatsApp agora:</strong>' +
+                  '<button type="button" class="btn-share-wpp" style="justify-content:center;padding:12px;font-size:0.92rem;" onclick="enviarFatiaPronta(0, ' + cacheArquivosProntos.length + ')">📲 Tentar Enviar Todas (' + cacheArquivosProntos.length + ' fotos) Agora</button>' +
+                  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+                    '<button type="button" class="btn-share-wpp" style="justify-content:center;background:#0284c7;padding:10px;font-size:0.82rem;" onclick="enviarFatiaPronta(0, ' + metade + ')">📲 Parte 1 (Fotos 1 a ' + metade + ')</button>' +
+                    '<button type="button" class="btn-share-wpp" style="justify-content:center;background:#0284c7;padding:10px;font-size:0.82rem;" onclick="enviarFatiaPronta(' + metade + ', ' + cacheArquivosProntos.length + ')">📲 Parte 2 (Fotos ' + (metade + 1) + ' a ' + cacheArquivosProntos.length + ')</button>' +
+                  '</div>';
+                box.scrollIntoView({ behavior: "smooth" });
+                setGhStatus("⚡ Fotos prontas! Toque no botão verde acima para abrir o WhatsApp.", false);
+                return;
+              }
             }
-          } catch (err) {
-            if (err && err.name === "AbortError") return;
-            setGhStatus("⚠️ Seu navegador bloqueou o envio múltiplo: " + (err && err.message ? err.message : ""), true);
           }
         }
 
