@@ -41,7 +41,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Hero Showroom Full-Width desde o topo da página (sem barra superior) */
     .hero {
       position: relative;
       background: #ffffff;
@@ -106,24 +105,11 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 4px rgba(14, 165, 233, 0.28);
     }
     @media (max-width: 760px) {
-      .hero-banner-full {
-        height: 220px;
-      }
-      .hero-banner-full img {
-        object-position: center 84%;
-      }
-      .floating-search {
-        top: 10px;
-        right: 12px;
-        width: 155px;
-      }
-      .floating-search input {
-        padding: 7px 12px 7px 32px;
-        font-size: 0.8rem;
-      }
-      .floating-search input:focus {
-        width: 190px;
-      }
+      .hero-banner-full { height: 220px; }
+      .hero-banner-full img { object-position: center 84%; }
+      .floating-search { top: 10px; right: 12px; width: 155px; }
+      .floating-search input { padding: 7px 12px 7px 32px; font-size: 0.8rem; }
+      .floating-search input:focus { width: 190px; }
     }
     .sr-only-title {
       position: absolute;
@@ -137,7 +123,6 @@
       border: 0;
     }
 
-    /* Faixa de Destaque Clara, Larga (de uma lateral à outra) e Compacta */
     .hero-highlight-strip {
       width: 100%;
       background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
@@ -202,29 +187,18 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
     }
     @media (max-width: 680px) {
-      .hero-highlight-strip {
-        padding: 12px 12px 14px;
-      }
-      .hero-line-1 {
-        font-size: 1.08rem;
-      }
-      .hero-line-2 {
-        font-size: 0.9rem;
-      }
-      .trust-chip {
-        font-size: 0.78rem;
-        padding: 4px 11px;
-      }
+      .hero-highlight-strip { padding: 12px 12px 14px; }
+      .hero-line-1 { font-size: 1.08rem; }
+      .hero-line-2 { font-size: 0.9rem; }
+      .trust-chip { font-size: 0.78rem; padding: 4px 11px; }
     }
 
-    /* Container Principal */
     .container {
       max-width: 1240px;
       margin: 0 auto;
       padding: 28px 20px 68px;
     }
 
-    /* Barra de Controle (Filtros) */
     .control-bar {
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
@@ -262,10 +236,7 @@
       cursor: pointer;
       transition: all 0.18s ease;
     }
-    .filter-btn:hover {
-      border-color: #94a3b8;
-      color: var(--ink);
-    }
+    .filter-btn:hover { border-color: #94a3b8; color: var(--ink); }
     .filter-btn.active {
       background: #0f172a;
       color: #ffffff;
@@ -278,7 +249,6 @@
       color: var(--ink-muted);
     }
 
-    /* Card Destaque */
     .featured-wrapper { margin-bottom: 34px; }
     .featured-card {
       background: #ffffff;
@@ -333,10 +303,7 @@
       justify-content: center;
       transition: all 0.2s ease;
     }
-    .feat-carousel-nav:hover {
-      background: var(--accent);
-      border-color: #ffffff;
-    }
+    .feat-carousel-nav:hover { background: var(--accent); border-color: #ffffff; }
     .feat-prev { left: 12px; }
     .feat-next { right: 12px; }
     .feat-dots {
@@ -365,11 +332,7 @@
       transition: all 0.2s ease;
       flex-shrink: 0;
     }
-    .feat-dot.active {
-      background: #f59e0b;
-      width: 18px;
-      border-radius: 999px;
-    }
+    .feat-dot.active { background: #f59e0b; width: 18px; border-radius: 999px; }
     .featured-body {
       padding: 26px;
       display: flex;
@@ -378,7 +341,6 @@
       background: linear-gradient(180deg, #fffdf9 0%, #ffffff 40%);
     }
 
-    /* Grid de Anúncios */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
@@ -413,22 +375,6 @@
       transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .card-img-wrap:hover img { transform: scale(1.03); }
-
-    .gallery-pill {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      pointer-events: none;
-    }
 
     .sold-overlay {
       position: absolute;
@@ -531,11 +477,7 @@
     }
     .rules-box div { margin-bottom: 3px; }
     .price-row { margin-bottom: 12px; }
-    .fipe {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      text-decoration: line-through;
-    }
+    .fipe { font-size: 0.8rem; color: var(--ink-muted); text-decoration: line-through; }
     .price {
       font-family: "Space Grotesk", sans-serif;
       font-size: 1.6rem;
@@ -576,11 +518,8 @@
       font-size: 1rem;
       padding: 14px 18px;
     }
-    .featured-card .btn-wpp:hover {
-      background: var(--accent-dark);
-    }
+    .featured-card .btn-wpp:hover { background: var(--accent-dark); }
 
-    /* Footer Escuro e Destacado */
     footer {
       text-align: center;
       padding: 46px 20px;
@@ -644,7 +583,6 @@
       border-color: var(--accent);
     }
 
-    /* Lightbox Galeria */
     .lightbox {
       display: none;
       position: fixed;
@@ -674,7 +612,6 @@
     .lb-thumbs img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; opacity: 0.5; cursor: pointer; border: 2px solid transparent; flex-shrink: 0; }
     .lb-thumbs img.active { opacity: 1; border-color: var(--accent); transform: scale(1.05); }
 
-    /* Painel Admin */
     .admin-panel { display: none; max-width: 1120px; margin: 20px auto 40px; background: #fff; border: 1.5px solid var(--accent); border-radius: var(--radius-xl); padding: 24px; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
     .admin-panel.open { display: block; }
     .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 12px 0; }
@@ -705,18 +642,8 @@
       margin-top: 16px;
       box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
     }
-    .edit-box h3 {
-      color: #0f172a;
-      margin-bottom: 10px;
-      font-size: 1.05rem;
-    }
-    .edit-label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 4px;
-    }
+    .edit-box h3 { color: #0f172a; margin-bottom: 10px; font-size: 1.05rem; }
+    .edit-label { display: block; font-size: 0.76rem; font-weight: 700; color: #334155; margin-bottom: 4px; }
     .edit-textarea {
       width: 100%;
       min-height: 82px;
@@ -741,12 +668,7 @@
       background: #0f172a;
       height: 74px;
     }
-    .edit-thumb-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .edit-thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .edit-thumb-del {
       position: absolute;
       top: 3px;
@@ -765,25 +687,12 @@
   <script>
     window.tryLogo = function(imgEl, num) {
       const candidates = [
-        "logo " + num + ".jpeg",
-        "Logo " + num + ".jpeg",
-        "logo " + num + ".jpg",
-        "Logo " + num + ".jpg",
-        "logo" + num + ".jpeg",
-        "Logo" + num + ".jpeg",
-        "logo" + num + ".jpg",
-        "Logo" + num + ".jpg",
-        "logo " + num + ".png",
-        "Logo " + num + ".png",
-        "logo" + num + ".png",
-        "Logo" + num + ".png",
-        "logo_" + num + ".jpeg",
-        "logo_" + num + ".jpg",
-        "logo_" + num + ".png",
-        "LOGO " + num + ".JPEG",
-        "LOGO " + num + ".JPG",
-        "LOGO" + num + ".JPEG",
-        "LOGO" + num + ".JPG"
+        "logo " + num + ".jpeg", "Logo " + num + ".jpeg",
+        "logo " + num + ".jpg", "Logo " + num + ".jpg",
+        "logo" + num + ".jpeg", "Logo" + num + ".jpeg",
+        "logo" + num + ".jpg", "Logo" + num + ".jpg",
+        "logo " + num + ".png", "Logo " + num + ".png",
+        "logo" + num + ".png", "Logo" + num + ".png"
       ];
       let idx = parseInt(imgEl.getAttribute("data-lidx") || "0", 10) + 1;
       if (idx < candidates.length) {
@@ -801,7 +710,6 @@
   </script>
 </head>
 <body>
-  <!-- Hero Showroom Full-Width desde o topo (sem barra superior) -->
   <header class="hero">
     <div class="hero-banner-full">
       <div class="floating-search">
@@ -843,7 +751,6 @@
     <div id="vehiclesGrid" class="grid"></div>
   </main>
 
-  <!-- Painel Administrativo Exclusivo -->
   <section id="adminPanel" class="admin-panel">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
       <div>
@@ -901,7 +808,6 @@
       <div id="ghStatusMsg" style="font-size:0.82rem;font-weight:700;margin-top:8px;color:#0f172a;"></div>
     </div>
 
-    <!-- Formulário de Edição Completa de Anúncio -->
     <div id="editVeiculoBox" class="edit-box" style="display:none;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3 id="editBoxTitle">✏️ Editando Veículo</h3>
@@ -962,7 +868,7 @@
         </div>
         <div>
           <label class="edit-label">Itens e Opcionais (1 item por linha):</label>
-          <textarea id="editItens" class="edit-textarea" placeholder="✅ Motor 1.0 Flex&#10;✅ Ar-condicionado"></textarea>
+          <textarea id="editItens" class="edit-textarea" placeholder="✅ Motor 1.0 Flex"></textarea>
         </div>
       </div>
 
@@ -1047,7 +953,6 @@
     <button type="button" class="admin-btn-open" onclick="abrirAdmin()">🔒 Área Admin</button>
   </footer>
 
-  <!-- Modal Galeria de Fotos -->
   <div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true">
     <div class="lb-top">
       <div>
@@ -1077,9 +982,11 @@
       }
       const WHATSAPP_NUM = "5543984881330";
       const USUARIO_ADMIN = "Markinhos";
+      /* START_PASS */
       const SENHA_PADRAO = "#Alice";
+      /* END_PASS */
       const PASS_KEY = "markinhos_admin_pass";
-      const STORAGE_KEY = "markinhos_vitrine_v17";
+      const STORAGE_KEY = "markinhos_vitrine_v18";
 
       function getSenhaAdmin() {
         return localStorage.getItem(PASS_KEY) || SENHA_PADRAO;
@@ -1093,6 +1000,7 @@
         return arr;
       }
 
+      /* START_VEICULOS */
       const VEICULOS_ORIGINAIS = [
         {
           id:"argo", vendido:false, d:1, t:"carro", n:"Fiat Argo Drive 1.0 Flex",
@@ -1298,6 +1206,7 @@
           it:["✅ Motor 1.8 Flex + FT450","✅ Pistões AFP + Bielas Powertech","✅ Coletor 4x1 + Inox 2,5 pol","✅ Freio a disco 4 rodas (Astra SS)","✅ Ar-condicionado e Direção","✅ Iluminação 100% LED","✅ Rodas 17 pol Vectra Millennium","✅ Polia billet + Bobinas Onix"]
         }
       ];
+      /* END_VEICULOS */
 
       let veiculos = VEICULOS_ORIGINAIS;
       try {
@@ -1311,6 +1220,7 @@
       } catch (e) {
         localStorage.removeItem(STORAGE_KEY);
       }
+
       let currentFilter = "todos";
       let lbPhotos = [];
       let lbIndex = 0;
@@ -1325,7 +1235,6 @@
       const GH_OWNER = "markinhosveiculos";
       const GH_REPO = "markinhosveiculos.github.io";
       const GH_FILE = "index.html";
-      const GH_BRANCH = "main";
       const TOKEN_KEY = "markinhos_gh_token";
 
       function salvarStorage() {
@@ -1371,7 +1280,8 @@
       }
 
       function base64ToUtf8(b64) {
-        const bin = atob(b64.replace(/\n/g, ""));
+        const clean = b64.split("\n").join("").split("\r").join("");
+        const bin = atob(clean);
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) {
           bytes[i] = bin.charCodeAt(i);
@@ -1379,10 +1289,25 @@
         return new TextDecoder().decode(bytes);
       }
 
+      async function getRepoDefaultBranch(token) {
+        try {
+          const resp = await fetch("https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "?t=" + Date.now(), {
+            cache: "no-store",
+            headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && data.default_branch) return data.default_branch;
+          }
+        } catch (e) {}
+        return "main";
+      }
+
       async function ghUploadFile(token, filePath, base64Content, commitMsg) {
+        const branch = await getRepoDefaultBranch(token);
         const apiUrl = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + encodeURIComponent(filePath);
         let sha = null;
-        const checkResp = await fetch(apiUrl + "?ref=" + GH_BRANCH + "&t=" + Date.now(), {
+        const checkResp = await fetch(apiUrl + "?ref=" + branch + "&t=" + Date.now(), {
           cache: "no-store",
           headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
         });
@@ -1390,7 +1315,7 @@
           const info = await checkResp.json();
           sha = info.sha;
         }
-        const body = { message: commitMsg, content: base64Content, branch: GH_BRANCH };
+        const body = { message: commitMsg, content: base64Content, branch: branch };
         if (sha) body.sha = sha;
         const putResp = await fetch(apiUrl, {
           method: "PUT",
@@ -1418,32 +1343,42 @@
         setGhStatus("⏳ Conectando ao GitHub e atualizando o site...", false);
 
         try {
+          const branch = await getRepoDefaultBranch(token);
           const apiUrl = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + GH_FILE;
-          const getResp = await fetch(apiUrl + "?ref=" + GH_BRANCH + "&t=" + Date.now(), {
+          const getResp = await fetch(apiUrl + "?ref=" + branch + "&t=" + Date.now(), {
             cache: "no-store",
             headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
           });
           if (!getResp.ok) {
-            throw new Error("Não foi possível ler " + GH_FILE + " no GitHub (verifique se o Token tem permissão Contents: Read & Write).");
+            const errInfo = await getResp.json().catch(function () { return {}; });
+            throw new Error((errInfo.message || ("HTTP " + getResp.status)) + " — Verifique se o Token tem permissão Contents: Read and write.");
           }
           const fileData = await getResp.json();
           let currentHtml = base64ToUtf8(fileData.content);
 
-          const startTag = "const VEICULOS_ORIGINAIS = [";
-          const endTag = "\n      ];";
-          const sIdx = currentHtml.indexOf(startTag);
-          const eIdx = currentHtml.indexOf(endTag, sIdx);
+          const startMark = "/* START_VEICULOS */";
+          const endMark = "/* END_VEICULOS */";
+          const sIdx = currentHtml.indexOf(startMark);
+          const eIdx = currentHtml.indexOf(endMark, sIdx);
           if (sIdx === -1 || eIdx === -1) {
-            throw new Error("Bloco VEICULOS_ORIGINAIS não encontrado no index.html do GitHub.");
+            throw new Error("Marcadores de estoque não encontrados no index.html do GitHub. Cole este código completo no index.html primeiro.");
           }
 
-          const novoBloco = "const VEICULOS_ORIGINAIS = " + JSON.stringify(veiculos, null, 2) + ";";
-          let updatedHtml = currentHtml.slice(0, sIdx) + novoBloco + currentHtml.slice(eIdx + endTag.length);
+          const novoBloco = startMark + "\n      const VEICULOS_ORIGINAIS = " + JSON.stringify(veiculos, null, 2) + ";\n      ";
+          let updatedHtml = currentHtml.slice(0, sIdx) + novoBloco + currentHtml.slice(eIdx);
 
-          const senhaAtualSalva = getSenhaAdmin();
-          updatedHtml = updatedHtml.replace(/const SENHA_PADRAO = ".*?";/, "const SENHA_PADRAO = " + JSON.stringify(senhaAtualSalva) + ";");
+          const passStart = "/* START_PASS */";
+          const passEnd = "/* END_PASS */";
+          const psIdx = updatedHtml.indexOf(passStart);
+          const peIdx = updatedHtml.indexOf(passEnd, psIdx);
+          if (psIdx !== -1 && peIdx !== -1) {
+            const senhaAtualSalva = getSenhaAdmin();
+            const novoPassBloco = passStart + "\n      const SENHA_PADRAO = " + JSON.stringify(senhaAtualSalva) + ";\n      ";
+            updatedHtml = updatedHtml.slice(0, psIdx) + novoPassBloco + updatedHtml.slice(peIdx);
+          }
 
           await ghUploadFile(token, GH_FILE, utf8ToBase64(updatedHtml), "Atualiza vitrine pelo Painel Admin");
+          localStorage.removeItem(STORAGE_KEY);
           setGhStatus("🎉 Publicado com sucesso! Em ~40 segundos todos os clientes já verão as alterações no site.", false);
         } catch (err) {
           setGhStatus("❌ Falha ao publicar: " + err.message, true);
@@ -1479,8 +1414,7 @@
       }
 
       function retomarLightbox() {
-        if (lbManualLock) return;
-        if (!lbPaused) return;
+        if (lbManualLock || !lbPaused) return;
         lbPaused = false;
         const badge = document.getElementById("lbPauseBadge");
         if (badge) badge.style.display = "none";
@@ -1492,10 +1426,7 @@
         const fill = document.getElementById("lbTimerFill");
         const badge = document.getElementById("lbPauseBadge");
         if (lbPaused || lbManualLock) {
-          if (fill) {
-            fill.style.transition = "none";
-            fill.style.width = "0%";
-          }
+          if (fill) { fill.style.transition = "none"; fill.style.width = "0%"; }
           if (badge) badge.style.display = "inline-block";
           return;
         }
@@ -1641,8 +1572,7 @@
 
       function textoTroca(v) {
         const tr = (v.tr || "").trim();
-        if (tr) return tr;
-        return "🔄 Aceito troca mediante avaliação";
+        return tr ? tr : "🔄 Aceito troca mediante avaliação";
       }
 
       function aceitaTroca(v) {
@@ -1772,9 +1702,8 @@
         }).join("");
       }
 
-      // Funções Admin (Sessão 1 hora + Modo Exclusivo + Edição Completa)
       const SESSION_EXP_KEY = "markinhos_admin_session_exp";
-      const SESSION_DURATION_MS = 60 * 60 * 1000; // 1 hora
+      const SESSION_DURATION_MS = 60 * 60 * 1000;
 
       function isSessaoAdminValida() {
         const exp = parseInt(localStorage.getItem(SESSION_EXP_KEY) || "0", 10);
@@ -1810,8 +1739,7 @@
       window.togglePerfilSenha = function () {
         const box = document.getElementById("perfilSenhaBox");
         if (!box) return;
-        const isOpen = box.style.display === "block";
-        box.style.display = isOpen ? "none" : "block";
+        box.style.display = box.style.display === "block" ? "none" : "block";
         const msg = document.getElementById("perfilSenhaMsg");
         if (msg) msg.textContent = "";
       };
@@ -2017,7 +1945,7 @@
           v.pr = document.getElementById("editRegraPreco").value.trim();
           v.al = document.getElementById("editAlerta").value.trim();
           v.obs = document.getElementById("editObs").value.trim();
-          v.it = document.getElementById("editItens").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+          v.it = document.getElementById("editItens").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
 
           if (editGaleriaTemp.length) {
             v.galeria = editGaleriaTemp.slice();
@@ -2136,26 +2064,6 @@
         renderAdminList();
       };
 
-      function montarTextoAnuncio(v) {
-        const siteUrl = window.location.href.split("?")[0].split("#")[0];
-        let linhas = [
-          "*" + v.n + " (" + v.a + ")*",
-          v.g ? v.g : "",
-          "💰 *Valor:* " + (v.vendido ? "VENDIDO" : v.p),
-          "🛣️ *KM:* " + v.km,
-          v.obs ? "📝 " + v.obs : "",
-          "",
-          (v.it || []).slice(0, 6).join(" | "),
-          "",
-          "📌 *Revenda no Particular – Não somos loja*",
-          "📍 Jacarezinho - PR • WhatsApp: (43) 98488-1330",
-          "🔗 Veja todas as fotos: " + siteUrl
-        ];
-        return linhas.filter(function (l, idx, arr) {
-          return l !== "" || (idx > 0 && arr[idx - 1] !== "");
-        }).join("\n");
-      }
-
       async function buscarBlobImagemVeiculo(v) {
         const candidatos = Array.isArray(v.imgs) ? v.imgs.slice() : [];
         if (v.galeria && v.galeria[0] && candidatos.indexOf(v.galeria[0]) === -1) {
@@ -2196,7 +2104,6 @@
         const nomeLimpo = achado.src.replace(/\s+/g, "_");
         const file = new File([achado.blob], nomeLimpo, { type: achado.blob.type || "image/jpeg" });
 
-        // Envia APENAS a imagem (sem texto) para o WhatsApp não descartar a foto
         try {
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
             await navigator.share({ files: [file] });
@@ -2206,7 +2113,6 @@
           if (err && err.name === "AbortError") return;
         }
 
-        // No computador: baixa diretamente a imagem da arte principal (sem abrir texto no WhatsApp)
         const objUrl = URL.createObjectURL(achado.blob);
         const a = document.createElement("a");
         a.href = objUrl;
@@ -2446,8 +2352,6 @@
           }).join("");
         }
       }
-
-
 
       window.resetarLista = function () {
         if (!confirm("Restaurar os 22 veículos originais?")) return;
