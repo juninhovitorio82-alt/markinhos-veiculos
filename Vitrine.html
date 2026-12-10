@@ -687,6 +687,80 @@
     .btn-share-wpp:hover { background: #15803d; }
     .lb-share-btn { background: #16a34a; border: 1px solid rgba(255,255,255,0.28); color: #fff; font-size: 0.82rem; font-weight: 700; padding: 7px 13px; border-radius: 999px; cursor: pointer; margin-right: 8px; }
     .lb-share-btn:hover { background: #15803d; }
+
+    body.admin-mode .hero,
+    body.admin-mode main.container,
+    body.admin-mode footer {
+      display: none !important;
+    }
+    body.admin-mode .admin-panel {
+      display: block;
+      margin: 20px auto 48px;
+    }
+    .edit-box {
+      background: #eff6ff;
+      border: 2px solid #0284c7;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.12);
+    }
+    .edit-box h3 {
+      color: #0f172a;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+    .edit-label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .edit-textarea {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      resize: vertical;
+    }
+    .edit-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .edit-thumb-item {
+      position: relative;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+      height: 74px;
+    }
+    .edit-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .edit-thumb-del {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
   <script>
     window.tryLogo = function(imgEl, num) {
@@ -769,13 +843,17 @@
     <div id="vehiclesGrid" class="grid"></div>
   </main>
 
-  <!-- Painel Administrativo -->
+  <!-- Painel Administrativo Exclusivo -->
   <section id="adminPanel" class="admin-panel">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
-      <h2>⚙️ Painel Administrativo — Estoque <span style="font-size:0.75rem;background:#0284c7;color:#fff;padding:2px 8px;border-radius:999px;vertical-align:middle;">v27</span></h2>
+      <div>
+        <h2>⚙️ Painel Administrativo — Estoque</h2>
+        <span id="sessionTimerInfo" style="font-size:0.78rem;color:#15803d;font-weight:700;">🔓 Sessão ativa por 1 hora</span>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <button type="button" class="admin-btn" style="background:#0f172a;display:inline-flex;align-items:center;gap:6px;" onclick="togglePerfilSenha()">👤 Meu Perfil / Senha</button>
-        <button type="button" class="admin-btn" style="background:#64748b;" onclick="fecharAdmin()">Fechar</button>
+        <button type="button" class="admin-btn" style="background:#0284c7;" onclick="fecharAdmin()">🌐 Ver Vitrine</button>
+        <button type="button" class="admin-btn" style="background:#dc2626;" onclick="sairAdmin()">Sair</button>
       </div>
     </div>
 
@@ -807,11 +885,12 @@
         <span id="perfilSenhaMsg" style="font-size:0.82rem;font-weight:700;"></span>
       </div>
     </div>
+
     <div style="margin-top:14px;padding:14px;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:12px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <strong style="color:#15803d;">🚀 Publicação Automática no Site (GitHub)</strong>
-          <p style="font-size:0.8rem;color:#334155;margin-top:2px;">Cole seu Token do GitHub uma única vez. Depois, basta clicar em <strong>Publicar no Site</strong> sempre que alterar algo.</p>
+          <p style="font-size:0.8rem;color:#334155;margin-top:2px;">Cole seu Token do GitHub uma única vez. Depois, clique em <strong>Publicar Alterações no Site</strong> para gravar suas edições.</p>
         </div>
         <button type="button" id="btnPublicarGit" class="admin-btn" style="background:#16a34a;font-size:0.92rem;padding:11px 18px;" onclick="publicarNoGitHub()">🚀 Publicar Alterações no Site</button>
       </div>
@@ -822,37 +901,128 @@
       <div id="ghStatusMsg" style="font-size:0.82rem;font-weight:700;margin-top:8px;color:#0f172a;"></div>
     </div>
 
-    <h3 style="margin-top:18px;font-size:1rem;">➕ Cadastrar Novo Veículo</h3>
-    <div class="admin-grid">
-      <input type="text" id="admNome" placeholder="Modelo (Ex: Honda Civic LXR 2.0)" />
-      <select id="admTipo"><option value="carro">Carro</option><option value="moto">Moto</option></select>
-      <input type="text" id="admAno" placeholder="Ano (Ex: 2015)" />
-      <input type="text" id="admKm" placeholder="KM (Ex: A confirmar)" />
-      <input type="text" id="admPreco" placeholder="Preço (Ex: R$ 58.990,00)" />
-      <input type="text" id="admHook" placeholder="Frase destaque (Ex: 🔥 COMPLETO E ECONÔMICO!)" />
-      <input type="text" id="admObs" placeholder="Observação do veículo" />
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0;">
-      <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:10px;">
-        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">📸 Foto de Capa (Principal):</label>
-        <input type="file" id="admFileCapa" accept="image/*" style="font-size:0.82rem;width:100%;" />
+    <!-- Formulário de Edição Completa de Anúncio -->
+    <div id="editVeiculoBox" class="edit-box" style="display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="editBoxTitle">✏️ Editando Veículo</h3>
+        <button type="button" class="admin-btn" style="background:#64748b;padding:6px 12px;font-size:0.8rem;" onclick="fecharEdicaoVeiculo()">Cancelar</button>
       </div>
-      <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:10px;border-radius:10px;">
-        <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">🖼️ Fotos Extras da Galeria (selecione várias):</label>
-        <input type="file" id="admFileExtras" accept="image/*" multiple style="font-size:0.82rem;width:100%;" />
+      <input type="hidden" id="editId" />
+      <div class="admin-grid">
+        <div>
+          <label class="edit-label">Modelo / Nome:</label>
+          <input type="text" id="editNome" />
+        </div>
+        <div>
+          <label class="edit-label">Categoria:</label>
+          <select id="editTipo"><option value="carro">Carro</option><option value="moto">Moto</option></select>
+        </div>
+        <div>
+          <label class="edit-label">Ano:</label>
+          <input type="text" id="editAno" />
+        </div>
+        <div>
+          <label class="edit-label">Quilometragem (KM):</label>
+          <input type="text" id="editKm" />
+        </div>
+        <div>
+          <label class="edit-label">Preço de Venda:</label>
+          <input type="text" id="editPreco" />
+        </div>
+        <div>
+          <label class="edit-label">Tabela FIPE (opcional):</label>
+          <input type="text" id="editFipe" placeholder="Ex: Tabela FIPE: R$ 31.989,00" />
+        </div>
+        <div>
+          <label class="edit-label">Destaque no Topo:</label>
+          <select id="editDestaque"><option value="0">Normal (Grade)</option><option value="1">⭐ Destaque Principal</option></select>
+        </div>
+        <div>
+          <label class="edit-label">Frase de Destaque (Tag):</label>
+          <input type="text" id="editHook" />
+        </div>
+        <div>
+          <label class="edit-label">Regra de Troca (opcional):</label>
+          <input type="text" id="editTroca" placeholder="Ex: 🔄 Aceito troca / 🚫 Não aceito trocas" />
+        </div>
+        <div>
+          <label class="edit-label">Regra de Preço (opcional):</label>
+          <input type="text" id="editRegraPreco" placeholder="Ex: 🔒 Não abaixo o valor" />
+        </div>
+        <div>
+          <label class="edit-label">Alerta (Leilão / Sinistro - opcional):</label>
+          <input type="text" id="editAlerta" placeholder="Ex: ⚠️ Consta passagem por leilão" />
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px;">
+        <div>
+          <label class="edit-label">Observação / Descrição do Anúncio:</label>
+          <textarea id="editObs" class="edit-textarea"></textarea>
+        </div>
+        <div>
+          <label class="edit-label">Itens e Opcionais (1 item por linha):</label>
+          <textarea id="editItens" class="edit-textarea" placeholder="✅ Motor 1.0 Flex&#10;✅ Ar-condicionado"></textarea>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;">
+        <label class="edit-label">🖼️ Fotos Atuais do Anúncio (toque no ✕ para remover foto):</label>
+        <div id="editGaleriaAtual" class="edit-gallery-grid"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px;">
+          <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:9px;border-radius:8px;">
+            <label class="edit-label">📸 Substituir Foto de Capa (opcional):</label>
+            <input type="file" id="editFileCapa" accept="image/*" style="font-size:0.8rem;width:100%;" />
+          </div>
+          <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:9px;border-radius:8px;">
+            <label class="edit-label">➕ Adicionar Mais Fotos à Galeria (opcional):</label>
+            <input type="file" id="editFileExtras" accept="image/*" multiple style="font-size:0.8rem;width:100%;" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+        <button type="button" id="btnSalvarEdicao" class="admin-btn" style="background:#16a34a;padding:11px 20px;" onclick="salvarEdicaoVeiculo()">💾 Salvar Alterações do Anúncio</button>
+        <button type="button" class="admin-btn" style="background:#64748b;" onclick="fecharEdicaoVeiculo()">Cancelar</button>
       </div>
     </div>
-    <button type="button" id="btnAddVeiculo" class="admin-btn" onclick="adicionarVeiculo()">Salvar Novo Veículo (e Enviar Fotos)</button>
+
+    <div style="margin-top:18px;border-top:1px solid #e2e8f0;padding-top:14px;">
+      <button type="button" class="admin-btn" style="background:#0f172a;" onclick="toggleCadastroNovo()">➕ Cadastrar Novo Veículo</button>
+      <div id="cadastroNovoBox" style="display:none;margin-top:12px;padding:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;">
+        <h3 style="font-size:1rem;">➕ Novo Veículo</h3>
+        <div class="admin-grid">
+          <input type="text" id="admNome" placeholder="Modelo (Ex: Honda Civic LXR 2.0)" />
+          <select id="admTipo"><option value="carro">Carro</option><option value="moto">Moto</option></select>
+          <input type="text" id="admAno" placeholder="Ano (Ex: 2015)" />
+          <input type="text" id="admKm" placeholder="KM (Ex: A confirmar)" />
+          <input type="text" id="admPreco" placeholder="Preço (Ex: R$ 58.990,00)" />
+          <input type="text" id="admHook" placeholder="Frase destaque (Ex: 🔥 COMPLETO E ECONÔMICO!)" />
+          <input type="text" id="admObs" placeholder="Observação do veículo" />
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0;">
+          <div style="background:#fff;border:1px dashed #94a3b8;padding:10px;border-radius:10px;">
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">📸 Foto de Capa (Principal):</label>
+            <input type="file" id="admFileCapa" accept="image/*" style="font-size:0.82rem;width:100%;" />
+          </div>
+          <div style="background:#fff;border:1px dashed #94a3b8;padding:10px;border-radius:10px;">
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">🖼️ Fotos Extras da Galeria (selecione várias):</label>
+            <input type="file" id="admFileExtras" accept="image/*" multiple style="font-size:0.82rem;width:100%;" />
+          </div>
+        </div>
+        <button type="button" id="btnAddVeiculo" class="admin-btn" style="background:#16a34a;" onclick="adicionarVeiculo()">Salvar Novo Veículo (e Enviar Fotos)</button>
+      </div>
+    </div>
 
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;">
-      <h3 style="font-size:1rem;">📋 Estoque — Compartilhar Artes / Marcar Vendido</h3>
+      <h3 style="font-size:1rem;">📋 Veículos Cadastrados</h3>
       <button type="button" class="admin-btn" style="background:#16a34a;font-size:0.84rem;" id="btnEnviarLoteWpp" onclick="compartilharTodasArtesLote()">📲 Enviar Todas as Artes Disponíveis (WhatsApp)</button>
     </div>
-    <p style="font-size:0.79rem;color:#475569;margin-top:4px;">No celular, envia todas as imagens direto no WhatsApp. No computador, abre todas as artes abaixo para copiar (Ctrl+V no WhatsApp Web) ou baixar em .jpeg.</p>
 
     <div id="artesLoteBox" style="display:none;margin-top:14px;padding:16px;background:#f0fdf4;border:1.5px solid #16a34a;border-radius:14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-        <strong style="color:#15803d;font-size:0.95rem;">🖼️ Artes Principais Disponíveis (Sem compactar — Imagens Puras)</strong>
+        <strong style="color:#15803d;font-size:0.95rem;">🖼️ Artes Principais Disponíveis</strong>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="admin-btn" style="background:#0284c7;font-size:0.8rem;" onclick="baixarTodasImagensSoltas()">⬇️ Baixar Todas em .JPEG</button>
           <button type="button" class="admin-btn" style="background:#64748b;font-size:0.8rem;" onclick="document.getElementById('artesLoteBox').style.display='none'">Fechar</button>
@@ -1602,7 +1772,41 @@
         }).join("");
       }
 
-      // Funções Admin
+      // Funções Admin (Sessão 1 hora + Modo Exclusivo + Edição Completa)
+      const SESSION_EXP_KEY = "markinhos_admin_session_exp";
+      const SESSION_DURATION_MS = 60 * 60 * 1000; // 1 hora
+
+      function isSessaoAdminValida() {
+        const exp = parseInt(localStorage.getItem(SESSION_EXP_KEY) || "0", 10);
+        return exp > Date.now();
+      }
+
+      function renovarSessaoAdmin() {
+        localStorage.setItem(SESSION_EXP_KEY, String(Date.now() + SESSION_DURATION_MS));
+        const info = document.getElementById("sessionTimerInfo");
+        if (info) {
+          const expDate = new Date(Date.now() + SESSION_DURATION_MS);
+          const hh = String(expDate.getHours()).padStart(2, "0");
+          const mm = String(expDate.getMinutes()).padStart(2, "0");
+          info.textContent = "🔓 Sessão ativa por 1 hora (expira às " + hh + ":" + mm + ")";
+        }
+      }
+
+      function entrarModoAdminPainel() {
+        renovarSessaoAdmin();
+        document.body.classList.add("admin-mode");
+        document.getElementById("adminPanel").classList.add("open");
+        const savedTok = localStorage.getItem(TOKEN_KEY) || "";
+        const tokInput = document.getElementById("ghTokenInput");
+        if (tokInput && savedTok) {
+          tokInput.value = savedTok;
+          setGhStatus("✅ Token conectado. Pronto para publicar alterações no site!", false);
+        }
+        renderAdminList();
+        salvarStorage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
       window.togglePerfilSenha = function () {
         const box = document.getElementById("perfilSenhaBox");
         if (!box) return;
@@ -1610,6 +1814,12 @@
         box.style.display = isOpen ? "none" : "block";
         const msg = document.getElementById("perfilSenhaMsg");
         if (msg) msg.textContent = "";
+      };
+
+      window.toggleCadastroNovo = function () {
+        const box = document.getElementById("cadastroNovoBox");
+        if (!box) return;
+        box.style.display = box.style.display === "block" ? "none" : "block";
       };
 
       window.atualizarSenhaAdmin = async function () {
@@ -1635,6 +1845,7 @@
         }
 
         localStorage.setItem(PASS_KEY, nova);
+        renovarSessaoAdmin();
         document.getElementById("perfilSenhaAtual").value = "";
         document.getElementById("perfilNovaSenha").value = "";
         document.getElementById("perfilConfirmaSenha").value = "";
@@ -1642,52 +1853,192 @@
         const token = (localStorage.getItem(TOKEN_KEY) || document.getElementById("ghTokenInput").value || "").trim();
         if (token) {
           msg.style.color = "#0284c7";
-          msg.textContent = "⏳ Salvando nova senha no site (GitHub)...";
+          msg.textContent = "⏳ Gravando nova senha no site (GitHub)...";
           await publicarNoGitHub();
           msg.style.color = "#15803d";
-          msg.textContent = "✅ Senha atualizada e salva permanentemente no site!";
+          msg.textContent = "✅ Senha alterada e salva permanentemente no site!";
         } else {
           msg.style.color = "#15803d";
-          msg.textContent = "✅ Senha atualizada neste navegador! Clique em Publicar no Site para gravar no GitHub.";
+          msg.textContent = "✅ Senha salva neste aparelho! Cole o Token do GitHub e clique em Publicar para valer em todos os aparelhos.";
         }
       };
 
       function autenticarEExibirAdmin() {
+        if (isSessaoAdminValida()) {
+          entrarModoAdminPainel();
+          return;
+        }
         const u = prompt("Usuário:");
         if (u === null) return;
         const s = prompt("Senha:");
         if (s === null) return;
         if (u.trim() === USUARIO_ADMIN && s === getSenhaAdmin()) {
-          document.getElementById("adminPanel").classList.add("open");
-          const savedTok = localStorage.getItem(TOKEN_KEY) || "";
-          const tokInput = document.getElementById("ghTokenInput");
-          if (tokInput && savedTok) {
-            tokInput.value = savedTok;
-            setGhStatus("✅ Token conectado. Pronto para publicar alterações no site!", false);
-          }
-          renderAdminList();
-          salvarStorage();
-          document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+          entrarModoAdminPainel();
         } else {
           alert("Usuário ou senha incorretos!");
         }
       }
 
       window.abrirAdmin = function () {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("admin") === "1") {
-          autenticarEExibirAdmin();
+        if (isSessaoAdminValida()) {
+          entrarModoAdminPainel();
           return;
         }
-        const urlAdmin = window.location.href.split("?")[0].split("#")[0] + "?admin=1";
-        const novaAba = window.open(urlAdmin, "_blank");
-        if (!novaAba) {
-          autenticarEExibirAdmin();
-        }
+        autenticarEExibirAdmin();
       };
 
       window.fecharAdmin = function () {
+        document.body.classList.remove("admin-mode");
         document.getElementById("adminPanel").classList.remove("open");
+        if (window.location.search.indexOf("admin=1") !== -1) {
+          const cleanUrl = window.location.href.split("?")[0].split("#")[0];
+          window.history.replaceState({}, document.title, cleanUrl);
+        }
+      };
+
+      window.sairAdmin = function () {
+        localStorage.removeItem(SESSION_EXP_KEY);
+        fecharAdmin();
+      };
+
+      let editGaleriaTemp = [];
+
+      function renderEditGaleriaAtual() {
+        const cont = document.getElementById("editGaleriaAtual");
+        if (!cont) return;
+        if (!editGaleriaTemp.length) {
+          cont.innerHTML = '<span style="font-size:0.8rem;color:#64748b;">Nenhuma foto na galeria.</span>';
+          return;
+        }
+        cont.innerHTML = editGaleriaTemp.map(function (src, idx) {
+          return '<div class="edit-thumb-item" title="' + src + '">' +
+            '<img src="' + encodeURI(src) + '" onerror="this.parentElement.style.display='none'" alt="Foto ' + (idx + 1) + '" />' +
+            '<button type="button" class="edit-thumb-del" onclick="removerFotoEdicao(' + idx + ')" title="Remover foto">✕</button>' +
+          '</div>';
+        }).join("");
+      }
+
+      window.removerFotoEdicao = function (idx) {
+        if (editGaleriaTemp.length <= 1) {
+          alert("O anúncio precisa manter pelo menos 1 foto.");
+          return;
+        }
+        editGaleriaTemp.splice(idx, 1);
+        renderEditGaleriaAtual();
+      };
+
+      window.abrirEdicaoVeiculo = function (id) {
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+        renovarSessaoAdmin();
+        document.getElementById("editId").value = v.id;
+        document.getElementById("editBoxTitle").textContent = "✏️ Editando: " + v.n;
+        document.getElementById("editNome").value = v.n || "";
+        document.getElementById("editTipo").value = v.t || "carro";
+        document.getElementById("editAno").value = v.a || "";
+        document.getElementById("editKm").value = v.km || "";
+        document.getElementById("editPreco").value = v.p || "";
+        document.getElementById("editFipe").value = v.fipe || "";
+        document.getElementById("editDestaque").value = v.d ? "1" : "0";
+        document.getElementById("editHook").value = v.g || "";
+        document.getElementById("editTroca").value = v.tr || "";
+        document.getElementById("editRegraPreco").value = v.pr || "";
+        document.getElementById("editAlerta").value = v.al || "";
+        document.getElementById("editObs").value = v.obs || "";
+        document.getElementById("editItens").value = (v.it || []).join("\n");
+        document.getElementById("editFileCapa").value = "";
+        document.getElementById("editFileExtras").value = "";
+
+        editGaleriaTemp = Array.isArray(v.galeria) && v.galeria.length ? v.galeria.slice() : (v.imgs || []).slice();
+        renderEditGaleriaAtual();
+
+        const box = document.getElementById("editVeiculoBox");
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth" });
+      };
+
+      window.fecharEdicaoVeiculo = function () {
+        const box = document.getElementById("editVeiculoBox");
+        if (box) box.style.display = "none";
+      };
+
+      window.salvarEdicaoVeiculo = async function () {
+        const id = document.getElementById("editId").value;
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+
+        const fileCapa = document.getElementById("editFileCapa").files[0];
+        const filesExtras = Array.from(document.getElementById("editFileExtras").files || []);
+        const token = (localStorage.getItem(TOKEN_KEY) || document.getElementById("ghTokenInput").value || "").trim();
+
+        if ((fileCapa || filesExtras.length) && !token) {
+          alert("Para enviar novas fotos, cole e salve seu Token do GitHub primeiro.");
+          return;
+        }
+
+        const btn = document.getElementById("btnSalvarEdicao");
+        if (btn) btn.disabled = true;
+
+        try {
+          const prefixo = v.id + "-" + Date.now();
+          if (fileCapa) {
+            setGhStatus("⏳ Enviando nova foto de capa...", false);
+            const ext = (fileCapa.name.split(".").pop() || "jpeg").toLowerCase();
+            const nomeCapa = prefixo + "-capa." + ext;
+            const b64 = await fileToBase64(fileCapa);
+            await ghUploadFile(token, nomeCapa, b64, "Atualiza capa: " + v.n);
+            editGaleriaTemp.unshift(nomeCapa);
+          }
+
+          for (let i = 0; i < filesExtras.length; i++) {
+            const f = filesExtras[i];
+            setGhStatus("⏳ Enviando foto extra " + (i + 1) + "/" + filesExtras.length + "...", false);
+            const ext = (f.name.split(".").pop() || "jpeg").toLowerCase();
+            const nomeExtra = prefixo + "-extra-" + (i + 1) + "." + ext;
+            const b64 = await fileToBase64(f);
+            await ghUploadFile(token, nomeExtra, b64, "Adiciona foto: " + v.n);
+            editGaleriaTemp.push(nomeExtra);
+          }
+
+          const novoDestaque = parseInt(document.getElementById("editDestaque").value, 10) === 1 ? 1 : 0;
+          if (novoDestaque === 1) {
+            veiculos.forEach(function (item) { item.d = 0; });
+          }
+
+          v.n = document.getElementById("editNome").value.trim() || v.n;
+          v.t = document.getElementById("editTipo").value;
+          v.a = document.getElementById("editAno").value.trim() || v.a;
+          v.km = document.getElementById("editKm").value.trim() || v.km;
+          v.p = document.getElementById("editPreco").value.trim() || v.p;
+          v.fipe = document.getElementById("editFipe").value.trim();
+          v.d = novoDestaque;
+          v.g = document.getElementById("editHook").value.trim();
+          v.tr = document.getElementById("editTroca").value.trim();
+          v.pr = document.getElementById("editRegraPreco").value.trim();
+          v.al = document.getElementById("editAlerta").value.trim();
+          v.obs = document.getElementById("editObs").value.trim();
+          v.it = document.getElementById("editItens").value.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+
+          if (editGaleriaTemp.length) {
+            v.galeria = editGaleriaTemp.slice();
+            v.imgs = [editGaleriaTemp[0]];
+          }
+
+          salvarStorage();
+          renderCards();
+          renderAdminList();
+          fecharEdicaoVeiculo();
+
+          if (token) {
+            await publicarNoGitHub();
+          } else {
+            setGhStatus("✅ Alterações salvas localmente! Clique em 'Publicar Alterações no Site' para atualizar para todos.", false);
+          }
+        } catch (err) {
+          setGhStatus("❌ Erro ao salvar edição: " + err.message, true);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
       };
 
       window.adicionarVeiculo = async function () {
@@ -2068,7 +2419,16 @@
       function renderAdminList() {
         const el = document.getElementById("adminList");
         el.innerHTML = veiculos.map(function (v) {
-          return '<div class="admin-row"><div><strong>' + v.n + ' (' + v.a + ')</strong> — ' + v.p + '</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button type="button" class="btn-share-wpp" onclick="compartilharArteVeiculo(\'' + v.id + '\')">📲 Compartilhar Arte</button><button type="button" class="btn-sold-toggle" style="background:' + (v.vendido ? '#16a34a' : '#dc2626') + '" onclick="toggleVendido(\'' + v.id + '\')">' + (v.vendido ? 'Marcar Disponível' : 'Marcar VENDIDO') + '</button><button type="button" class="btn-sold-toggle" style="background:#64748b;" onclick="excluirVeiculo(\'' + v.id + '\')">Excluir</button></div></div>';
+          const badgeVendido = v.vendido ? ' <span style="background:#dc2626;color:#fff;font-size:0.7rem;padding:2px 7px;border-radius:6px;margin-left:6px;">VENDIDO</span>' : '';
+          return '<div class="admin-row">' +
+            '<div style="font-size:0.95rem;"><strong>' + v.n + '</strong>' + badgeVendido + '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              '<button type="button" class="btn-sold-toggle" style="background:#0284c7;" onclick="abrirEdicaoVeiculo(\'' + v.id + '\')">✏️ Editar</button>' +
+              '<button type="button" class="btn-share-wpp" onclick="compartilharArteVeiculo(\'' + v.id + '\')">📲 Compartilhar Arte</button>' +
+              '<button type="button" class="btn-sold-toggle" style="background:' + (v.vendido ? '#16a34a' : '#dc2626') + '" onclick="toggleVendido(\'' + v.id + '\')">' + (v.vendido ? 'Marcar Disponível' : 'Marcar VENDIDO') + '</button>' +
+              '<button type="button" class="btn-sold-toggle" style="background:#64748b;" onclick="excluirVeiculo(\'' + v.id + '\')">Excluir</button>' +
+            '</div>' +
+          '</div>';
         }).join("");
 
         const loteGrid = document.getElementById("artesLoteGrid");
