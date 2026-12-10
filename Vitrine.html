@@ -846,7 +846,7 @@
 
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;">
       <h3 style="font-size:1rem;">📋 Estoque — Compartilhar Artes / Marcar Vendido</h3>
-      <button type="button" class="admin-btn" style="background:#16a34a;font-size:0.84rem;" onclick="compartilharTodasArtesLote()">📲 Enviar Todas as Artes Disponíveis (WhatsApp)</button>
+      <button type="button" class="admin-btn" style="background:#16a34a;font-size:0.84rem;" id="btnEnviarLoteWpp" onclick="compartilharTodasArtesLote()">📲 Enviar Todas as Artes Disponíveis (WhatsApp)</button>
     </div>
     <p style="font-size:0.79rem;color:#475569;margin-top:4px;">No celular, envia todas as imagens direto no WhatsApp. No computador, abre todas as artes abaixo para copiar (Ctrl+V no WhatsApp Web) ou baixar em .jpeg.</p>
 
@@ -1922,6 +1922,42 @@
         setGhStatus("✅ " + count + " imagens (.jpeg) baixadas individualmente na pasta Downloads!", false);
       };
 
+      function otimizarBlobParaWhatsApp(blob, maxDim, quality) {
+        return new Promise(function (resolve) {
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = function () {
+            URL.revokeObjectURL(url);
+            let w = img.naturalWidth || 1080;
+            let h = img.naturalHeight || 1080;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob(function (outBlob) {
+              resolve(outBlob || blob);
+            }, "image/jpeg", quality);
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            resolve(blob);
+          };
+          img.src = url;
+        });
+      }
+
       window.compartilharTodasArtesLote = async function () {
         const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
         if (!disponiveis.length) {
@@ -1929,30 +1965,40 @@
           return;
         }
 
-        // 1. No Celular (Android / iPhone): envia todas as imagens direto no WhatsApp sem compactar nada!
-        if (navigator.canShare) {
-          setGhStatus("⏳ Preparando as " + disponiveis.length + " imagens para o WhatsApp...", false);
+        const btnLote = document.getElementById("btnEnviarLoteWpp");
+        const textoOrig = btnLote ? btnLote.textContent : "";
+
+        if (navigator.share) {
+          if (btnLote) btnLote.disabled = true;
           const files = [];
           for (let i = 0; i < disponiveis.length; i++) {
             const v = disponiveis[i];
+            const msgProg = "⏳ Otimizando foto " + (i + 1) + " de " + disponiveis.length + "...";
+            if (btnLote) btnLote.textContent = msgProg;
+            setGhStatus(msgProg, false);
             const achado = await buscarBlobImagemVeiculo(v);
             if (!achado) continue;
-            const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_");
-            files.push(new File([achado.blob], safeName, { type: achado.blob.type || "image/jpeg" }));
+            const leveBlob = await otimizarBlobParaWhatsApp(achado.blob, 1080, 0.82);
+            const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_").replace(/\.[^.]+$/, "") + ".jpg";
+            files.push(new File([leveBlob], safeName, { type: "image/jpeg" }));
+          }
+          if (btnLote) {
+            btnLote.disabled = false;
+            btnLote.textContent = textoOrig;
           }
           try {
-            if (files.length && navigator.canShare({ files: files })) {
-              setGhStatus("✅ Abrindo WhatsApp com " + files.length + " imagens...", false);
+            if (files.length) {
+              setGhStatus("✅ Abrindo WhatsApp com todas as " + files.length + " artes...", false);
               await navigator.share({ files: files });
+              setGhStatus("🎉 Todas as " + files.length + " artes foram enviadas de uma vez!", false);
               return;
             }
           } catch (err) {
             if (err && err.name === "AbortError") return;
+            setGhStatus("⚠️ Seu navegador bloqueou o envio múltiplo: " + (err && err.message ? err.message : ""), true);
           }
         }
 
-        // 2. No Computador: abre a grade com TODAS as artes principais na tela (sem .zip/.rar!)
-        // para você clicar em "Copiar Imagem" e colar direto no WhatsApp Web (Ctrl+V) ou baixar cada .jpeg!
         const box = document.getElementById("artesLoteBox");
         if (box) {
           box.style.display = "block";
@@ -1993,7 +2039,8 @@
             return '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;">' +
               '<img src="' + encodeURI(imgSrc) + '" data-imgs="' + JSON.stringify(v.imgs).replace(/"/g, "&quot;") + '" data-idx="0" onerror="tryNextImg(this)" alt="' + v.n + '" style="width:100%;height:140px;object-fit:cover;border-radius:6px;background:#0f172a;" />' +
               '<div style="font-size:0.76rem;font-weight:700;color:#0f172a;line-height:1.25;">' + (idx + 1) + '. ' + v.n + '</div>' +
-              '<button type="button" class="btn-share-wpp" style="justify-content:center;font-size:0.75rem;padding:6px 8px;" onclick="copiarImagemParaWhatsApp(\'' + v.id + '\', this)">📋 Copiar Foto (Ctrl+V)</button>' +
+              '<button type="button" class="btn-share-wpp" style="justify-content:center;font-size:0.75rem;padding:6px 8px;" onclick="compartilharArteVeiculo(\'' + v.id + '\')">📲 Enviar no WhatsApp</button>' +
+              '<button type="button" class="btn-sold-toggle" style="background:#0f172a;font-size:0.74rem;padding:5px 8px;" onclick="copiarImagemParaWhatsApp(\'' + v.id + '\', this)">📋 Copiar Foto (PC)</button>' +
               '<button type="button" class="btn-sold-toggle" style="background:#0284c7;font-size:0.74rem;padding:5px 8px;" onclick="compartilharArteVeiculo(\'' + v.id + '\')">⬇️ Baixar .JPEG</button>' +
             '</div>';
           }).join("");
