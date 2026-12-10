@@ -620,8 +620,9 @@
     .admin-list { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
     .admin-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; }
     .btn-sold-toggle { padding: 6px 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; color: #fff; }
-    .btn-share-wpp { background: #16a34a; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .btn-share-wpp { background: #16a34a; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.84rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
     .btn-share-wpp:hover { background: #15803d; }
+    .btn-share-wpp:disabled { background: #94a3b8; cursor: wait; }
     .lb-share-btn { background: #16a34a; border: 1px solid rgba(255,255,255,0.28); color: #fff; font-size: 0.82rem; font-weight: 700; padding: 7px 13px; border-radius: 999px; cursor: pointer; margin-right: 8px; }
     .lb-share-btn:hover { background: #15803d; }
 
@@ -682,6 +683,19 @@
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
+    }
+    .wpp-batch-box {
+      margin-top: 14px;
+      padding: 14px;
+      background: #f0fdf4;
+      border: 1.5px solid #16a34a;
+      border-radius: 14px;
+    }
+    .wpp-batch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
     }
   </style>
   <script>
@@ -755,7 +769,7 @@
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2e8f0;padding-bottom:12px;">
       <div>
         <h2>⚙️ Painel Administrativo — Estoque</h2>
-        <span id="sessionTimerInfo" style="font-size:0.78rem;color:#15803d;font-weight:700;">🔓 Sessão ativa por 1 hora</span>
+        <span id="sessionTimerInfo" style="font-size:0.78rem;color:#15803d;font-weight:700;">🔓 Sessão permanente ativa (só sai ao clicar em Sair)</span>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
         <button type="button" class="admin-btn" style="background:#0f172a;display:inline-flex;align-items:center;gap:6px;" onclick="togglePerfilSenha()">👤 Meu Perfil / Senha</button>
@@ -872,4 +886,1548 @@
         </div>
       </div>
 
-      <div style="margin-top:12px;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:1
+      <div style="margin-top:12px;padding:12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;">
+        <label class="edit-label">🖼️ Fotos Atuais do Anúncio (toque no ✕ para remover foto):</label>
+        <div id="editGaleriaAtual" class="edit-gallery-grid"></div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px;">
+          <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:9px;border-radius:8px;">
+            <label class="edit-label">📸 Substituir Foto de Capa (opcional):</label>
+            <input type="file" id="editFileCapa" accept="image/*" style="font-size:0.8rem;width:100%;" />
+          </div>
+          <div style="background:#f8fafc;border:1px dashed #94a3b8;padding:9px;border-radius:8px;">
+            <label class="edit-label">➕ Adicionar Mais Fotos à Galeria (opcional):</label>
+            <input type="file" id="editFileExtras" accept="image/*" multiple style="font-size:0.8rem;width:100%;" />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+        <button type="button" id="btnSalvarEdicao" class="admin-btn" style="background:#16a34a;padding:11px 20px;" onclick="salvarEdicaoVeiculo()">💾 Salvar Alterações do Anúncio</button>
+        <button type="button" class="admin-btn" style="background:#64748b;" onclick="fecharEdicaoVeiculo()">Cancelar</button>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;border-top:1px solid #e2e8f0;padding-top:14px;">
+      <button type="button" class="admin-btn" style="background:#0f172a;" onclick="toggleCadastroNovo()">➕ Cadastrar Novo Veículo</button>
+      <div id="cadastroNovoBox" style="display:none;margin-top:12px;padding:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;">
+        <h3 style="font-size:1rem;">➕ Novo Veículo</h3>
+        <div class="admin-grid">
+          <input type="text" id="admNome" placeholder="Modelo (Ex: Honda Civic LXR 2.0)" />
+          <select id="admTipo"><option value="carro">Carro</option><option value="moto">Moto</option></select>
+          <input type="text" id="admAno" placeholder="Ano (Ex: 2015)" />
+          <input type="text" id="admKm" placeholder="KM (Ex: A confirmar)" />
+          <input type="text" id="admPreco" placeholder="Preço (Ex: R$ 58.990,00)" />
+          <input type="text" id="admHook" placeholder="Frase destaque (Ex: 🔥 COMPLETO E ECONÔMICO!)" />
+          <input type="text" id="admObs" placeholder="Observação do veículo" />
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:10px 0;">
+          <div style="background:#fff;border:1px dashed #94a3b8;padding:10px;border-radius:10px;">
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">📸 Foto de Capa (Principal):</label>
+            <input type="file" id="admFileCapa" accept="image/*" style="font-size:0.82rem;width:100%;" />
+          </div>
+          <div style="background:#fff;border:1px dashed #94a3b8;padding:10px;border-radius:10px;">
+            <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:4px;">🖼️ Fotos Extras da Galeria (selecione várias):</label>
+            <input type="file" id="admFileExtras" accept="image/*" multiple style="font-size:0.82rem;width:100%;" />
+          </div>
+        </div>
+        <button type="button" id="btnAddVeiculo" class="admin-btn" style="background:#16a34a;" onclick="adicionarVeiculo()">Salvar Novo Veículo (e Enviar Fotos)</button>
+      </div>
+    </div>
+
+    <div class="wpp-batch-box">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <strong style="color:#15803d;font-size:0.96rem;">📲 Envio Direto para o WhatsApp (Blocos de 10 em 10 Fotos)</strong>
+          <div id="wppPrepStatus" style="font-size:0.8rem;color:#334155;margin-top:2px;">⏳ Preparando fotos na memória para envio instantâneo...</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="admin-btn" style="background:#0284c7;font-size:0.8rem;" onclick="toggleGaleriaLote()">🖼️ Ver Miniaturas / Baixar</button>
+          <button type="button" class="admin-btn" style="background:#0f172a;font-size:0.8rem;" onclick="baixarTodasImagensSoltas()">⬇️ Baixar Todas em .JPEG</button>
+        </div>
+      </div>
+      <div id="wppBatchButtons" class="wpp-batch-grid"></div>
+    </div>
+
+    <div id="artesLoteBox" style="display:none;margin-top:14px;padding:16px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <strong style="color:#0f172a;font-size:0.95rem;">🖼️ Artes Principais Disponíveis (Individual)</strong>
+        <button type="button" class="admin-btn" style="background:#64748b;font-size:0.8rem;" onclick="document.getElementById('artesLoteBox').style.display='none'">Fechar</button>
+      </div>
+      <div id="artesLoteGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;"></div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <h3 style="font-size:1rem;">📋 Veículos Cadastrados</h3>
+      <div id="adminList" class="admin-list"></div>
+    </div>
+
+    <div style="margin-top:20px;padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;">
+      <button type="button" class="admin-btn" style="background:#64748b;" onclick="resetarLista()">Restaurar Padrão</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logos">
+      <img src="logo%201.jpeg" data-lidx="0" alt="Markinho's Veículos" onerror="tryLogo(this, 1)" />
+    </div><br />
+    <strong>Markinho's Veículos – Revenda no Particular (Não somos loja)</strong>
+    <div class="footer-sub">Jacarezinho - PR • WhatsApp: (43) 98488-1330 • Não fazemos na promissória.</div>
+    <button type="button" class="admin-btn-open" onclick="abrirAdmin()">🔒 Área Admin</button>
+  </footer>
+
+  <div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-top">
+      <div>
+        <span id="lbTitle" class="lb-title"></span>
+        <span id="lbCounter" class="lb-counter"></span>
+        <span id="lbPauseBadge" class="lb-counter" style="display:none;background:rgba(245,158,11,0.22);border-color:#f59e0b;color:#fde68a;">⏸ Pausado</span>
+      </div>
+      <div style="display:flex;align-items:center;">
+        <button type="button" id="lbShareBtn" class="lb-share-btn" onclick="compartilharFotoAtualLightbox()">📲 Compartilhar Arte</button>
+        <button type="button" id="lbClose" class="lb-close" title="Fechar (ESC)">✕</button>
+      </div>
+    </div>
+    <div class="lb-timer-bar"><div id="lbTimerFill" class="lb-timer-fill"></div></div>
+    <div class="lb-stage">
+      <button type="button" id="lbPrev" class="lb-nav lb-prev" title="Anterior">‹</button>
+      <img id="lbMainImg" src="" alt="Foto do veículo" />
+      <button type="button" id="lbNext" class="lb-nav lb-next" title="Próxima">›</button>
+    </div>
+    <div id="lbThumbs" class="lb-thumbs"></div>
+  </div>
+
+  <script>
+    (function initVitrine() {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initVitrine);
+        return;
+      }
+      const WHATSAPP_NUM = "5543984881330";
+      const USUARIO_ADMIN = "Markinhos";
+      /* START_PASS */
+      const SENHA_PADRAO = "#Alice";
+      /* END_PASS */
+      const PASS_KEY = "markinhos_admin_pass";
+      const STORAGE_KEY = "markinhos_vitrine_v20";
+
+      function getSenhaAdmin() {
+        return localStorage.getItem(PASS_KEY) || SENHA_PADRAO;
+      }
+
+      function seq(capa, base, qtd) {
+        const arr = [capa];
+        for (let i = 1; i <= qtd; i++) {
+          arr.push(base + " " + i + ".jpeg");
+        }
+        return arr;
+      }
+
+      /* START_VEICULOS */
+      const VEICULOS_ORIGINAIS = [
+        {
+          id:"argo", vendido:false, d:1, t:"carro", n:"Fiat Argo Drive 1.0 Flex",
+          g:"⭐ OPORTUNIDADE PARTICULAR – CARRO DO PROPRIETÁRIO", a:"2020", km:"A confirmar",
+          imgs:["Argo 2020.jpeg"],
+          galeria:seq("Argo 2020.jpeg", "Argo", 15),
+          p:"R$ 52.990,00", fipe:"", fin:1, tr:"🔄 Troco por veículo de menor valor com volta", pr:"", al:"",
+          obs:"Veículo particular do proprietário, muito bem cuidado, 4 pneus novos e documentação 100% em dia.",
+          it:["✅ Motor 1.0 Flex","✅ Direção hidráulica","✅ Ar-condicionado","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Central multimídia","✅ Sensor de ré","✅ 4 pneus novos","✅ Engate"]
+        },
+        {
+          id:"corsa", vendido:false, d:0, t:"carro", n:"Chevrolet Corsa Hatch 1.0 Completo",
+          g:"🔥 COMPLETO POR APENAS R$ 15.990!", a:"2002", km:"187.000 km",
+          imgs:["Corsa.jpeg", "Corsa.jpg"],
+          galeria:seq("Corsa.jpeg", "Corsa", 13),
+          p:"R$ 15.990,00", fipe:"", fin:0, tr:"🚫 Não aceito trocas", pr:"🔒 Não abaixo o valor", al:"",
+          obs:"Veículo completo, motor 1.0, ótimo para quem procura economia, conforto e praticidade! Documentação em dia.",
+          it:["✅ Motor 1.0","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricos","✅ Alarme","✅ Som ambiente","✅ Documentação em dia"]
+        },
+        {
+          id:"intruder", vendido:false, d:0, t:"moto", n:"Suzuki Intruder 125",
+          g:"🏆 RELÍQUIA PARA QUEM GOSTA DE ORIGINALIDADE!", a:"2010", km:"46.000 km",
+          imgs:["Suzuki Intruder 2010.jpeg"],
+          galeria:seq("Suzuki Intruder 2010.jpeg", "Intruder", 10),
+          p:"R$ 9.990,00", fipe:"", fin:0, tr:"", pr:"", al:"",
+          obs:"💎 Apenas 46 mil km originais! Uma verdadeira relíquia para quem aprecia motos clássicas, com personalidade e estilo atemporal.",
+          it:["✅ Motor 125cc Gasolina","✅ Partida elétrica","✅ Refrigeração a ar","✅ Carburador","✅ Freio dianteiro a disco","✅ Freio traseiro a tambor","✅ Transmissão por corrente","✅ Estilo Custom clássico"]
+        },
+        {
+          id:"gol", vendido:false, d:0, t:"carro", n:"Volkswagen Gol G6 1.0 Flex",
+          g:"🔥 ECONÔMICO E ABAIXO DA TABELA FIPE!", a:"2013", km:"A confirmar",
+          imgs:["Gol G6 2013.jpeg"],
+          galeria:seq("Gol G6 2013.jpeg", "G6", 9),
+          p:"R$ 26.990,00", fipe:"Tabela FIPE: R$ 31.989,00", fin:1, tr:"", pr:"",
+          al:"⚠️ Passagem por leilão de financeira (não consta no documento). ❌ Não possui ar-condicionado.",
+          obs:"📄 Documento em dia. Ótima opção abaixo da FIPE para o dia a dia.",
+          it:["✅ Motor 1.0 Flex","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Farol de milha","✅ Engate","✅ Som ambiente","❌ Sem ar-condicionado"]
+        },
+        {
+          id:"ecosport", vendido:false, d:0, t:"carro", n:"Ford EcoSport XL 1.6 Flex",
+          g:"🔥 MAIS DE R$ 6 MIL ABAIXO DA TABELA FIPE!", a:"2010", km:"169.000 km",
+          imgs:["EcoSport 2010.jpeg", "Ecosport 2010.jpeg", "EcoSport 1.jpeg", "Ecosport 1.jpeg", "EcoSport.jpeg", "Ecosport.jpeg", "EcoSport 2010.jpg", "Ecosport 2010.jpg"],
+          galeria:["EcoSport 2010.jpeg", "EcoSport 1.jpeg", "EcoSport 2.jpeg", "EcoSport 3.jpeg", "EcoSport 4.jpeg", "EcoSport 5.jpeg", "EcoSport 6.jpeg", "EcoSport 7.jpeg", "EcoSport 8.jpeg", "EcoSport 9.jpeg"],
+          p:"R$ 27.490,00", fipe:"Tabela FIPE: R$ 33.896,00", fin:1, tr:"", pr:"",
+          al:"⚠️ Consta passagem por leilão de frota.",
+          obs:"Espaço, conforto e robustez por um preço especial!",
+          it:["✅ Motor 1.6 Flex","✅ Direção hidráulica","✅ Ar-condicionado gelando","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Som ambiente","✅ Pneus bons"]
+        },
+        {
+          id:"biz", vendido:false, d:0, t:"moto", n:"Honda Biz 125",
+          g:"🔴 MUITO CONSERVADA E PRONTA PARA RODAR!", a:"2012", km:"A confirmar",
+          imgs:["Biz 2012.jpeg"],
+          galeria:seq("Biz 2012.jpeg", "Biz", 8),
+          p:"R$ 10.500,00", fipe:"", fin:0, tr:"", pr:"", al:"",
+          obs:"Moto econômica, prática e ideal para o dia a dia. Documentação OK.",
+          it:["✅ Partida elétrica","✅ Pedal de partida","✅ Pneus novos","✅ Óleo recém-trocado","✅ Muito conservada","✅ Documentação OK"]
+        },
+        {
+          id:"uno12", vendido:false, d:0, t:"carro", n:"Fiat Uno Vivace 1.0 Fire Flex",
+          g:"🚘 SIMPLES, ECONÔMICO E ABAIXO DA FIPE!", a:"2012", km:"A confirmar",
+          imgs:["Uno 2012.jpeg"],
+          galeria:seq("Uno 2012.jpeg", "Uno 2012", 3),
+          p:"R$ 22.990,00", fipe:"Tabela FIPE: R$ 25.000,00", fin:1, tr:"", pr:"", al:"",
+          obs:"Carro básico, simples e muito econômico. Manutenção barata e peças fáceis de achar.",
+          it:["✅ Motor 1.0 Fire Flex","✅ Câmbio manual","✅ Bagageiro de teto","✅ Engate","✅ Manutenção barata","✅ Econômico"]
+        },
+        {
+          id:"toro20", vendido:false, d:0, t:"carro", n:"Fiat Toro Freedom 1.8 AT6 Flex",
+          g:"🚨 OPORTUNIDADE! ABAIXO DA TABELA FIPE!", a:"2020", km:"A confirmar",
+          imgs:["Toro 2020.jpeg"],
+          galeria:seq("Toro 2020.jpeg", "Toro vermelha", 6),
+          p:"R$ 84.990,00", fipe:"Tabela FIPE: R$ 86.979,00", fin:1, tr:"", pr:"", al:"",
+          obs:"Cor vermelha, design moderno e imponente, 5 lugares, excelente estado.",
+          it:["✅ Motor 1.8 Flex 16V","✅ Câmbio automático 6 marchas","✅ Direção elétrica","✅ Ar-condicionado","✅ Vidros elétricos","✅ 5 lugares"]
+        },
+        {
+          id:"weekend", vendido:false, d:0, t:"carro", n:"Fiat Palio Weekend Trekking 1.6 Flex",
+          g:"🚙 ESPAÇOSA, CONFORTÁVEL E PRONTA PARA RODAR!", a:"2013", km:"A confirmar",
+          imgs:["Palio Wekend 2013.jpeg"],
+          galeria:seq("Palio Wekend 2013.jpeg", "Weekend", 8),
+          p:"R$ 35.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
+          obs:"Cor cinza, 5 lugares, excelente espaço interno e porta-malas.",
+          it:["✅ Motor 1.6 Flex 16V","✅ Câmbio manual","✅ Direção hidráulica","✅ Ar-condicionado","✅ Vidros elétricos","✅ Travas elétricas"]
+        },
+        {
+          id:"hb20", vendido:false, d:0, t:"carro", n:"Hyundai HB20S Comfort Plus 1.0 Turbo AT",
+          g:"🚘 SEMINOVO COMPLETO E TECNOLÓGICO!", a:"2025", km:"A confirmar",
+          imgs:["Hb20 2025.jpeg"],
+          galeria:seq("Hb20 2025.jpeg", "HB20", 8),
+          p:"R$ 90.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
+          obs:"Sedã completo com pacote de segurança e conforto de última geração.",
+          it:["✅ Motor 1.0 Turbo Flex","✅ Câmbio automático","✅ Direção elétrica e Ar","✅ Multimídia + Câmera de ré","✅ 6 airbags + Controle tração","✅ Piloto automático","✅ Rodas de liga leve","✅ Assistente de rampa"]
+        },
+        {
+          id:"toro19", vendido:false, d:0, t:"carro", n:"Fiat Toro Volcano 2.0 Turbo Diesel 4x4 AT",
+          g:"🔥 A MAIS PROCURADA – DIESEL FORTE E ECONÔMICA!", a:"2019", km:"A confirmar",
+          imgs:["Toro 2019.jpeg"],
+          galeria:seq("Toro 2019.jpeg", "Toro", 13),
+          p:"R$ 96.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
+          obs:"Picape toda revisada, de procedência, sem detalhes. 170cv com tração 4x4.",
+          it:["✅ Motor 2.0 Turbo Diesel 170cv","✅ Tração 4x4 + Câmbio AT","✅ Bancos em couro","✅ Ar-condicionado digital","✅ Multimídia + Câmera de ré","✅ Rodas aro 18 originais","✅ 4 pneus NOVOS","✅ Controles no volante"]
+        },
+        {
+          id:"spacefox", vendido:false, d:0, t:"carro", n:"Volkswagen SpaceFox 1.6 Trend",
+          g:"🚘 REVISADA E COM PORTA-MALAS GIGANTE!", a:"2012", km:"54.000 km",
+          imgs:["Space 2012.jpeg"],
+          galeria:seq("Space 2012.jpeg", "Space", 15),
+          p:"R$ 39.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
+          obs:"Veículo revisado, apenas 54.000 km, pneus bons, ideal para família e viagens.",
+          it:["✅ Motor 1.6 Flex","✅ Câmbio manual","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Pneus bons","✅ Porta-malas grande"]
+        },
+        {
+          id:"cg20", vendido:false, d:0, t:"moto", n:"Honda CG 160 Fan Flex",
+          g:"🔥 PRONTA PARA RODAR – MANUTENÇÃO EM DIA!", a:"2020", km:"A confirmar",
+          imgs:["CG 160 2020.jpeg"],
+          galeria:seq("CG 160 2020.jpeg", "CG 160", 8),
+          p:"R$ 14.490,00", fipe:"", fin:1, tr:"", pr:"", al:"",
+          obs:"Moto muito bonita e bem cuidada, documentação em dia.",
+          it:["✅ Motor 160cc Flex","✅ Partida elétrica","✅ Freio a disco dianteiro","✅ Rodas de liga leve","✅ 2 pneus novos","✅ Lona de freio e óleo novos"]
+        },
+        {
+          id:"strada", vendido:false, d:0, t:"carro", n:"Fiat Strada Working Hard 1.4 Cabine Dupla",
+          g:"🛣️ APENAS 54.000 KM RODADOS!", a:"2019", km:"54.000 km",
+          imgs:["Strada 2019.jpeg", "Strada 2019.jpeg.jpeg", "Fiat Strada 2019.jpeg", "Strada.jpeg"],
+          galeria:seq("Strada 2019.jpeg", "Strada", 9),
+          p:"R$ 74.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
+          obs:"Baixa quilometragem, possui manual, chave reserva e documentação em dia.",
+          it:["✅ Motor 1.4 Fire 8V Flex","✅ Cabine dupla + Manual","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros e travas elétricas","✅ Alarme","✅ Manual e chave reserva","✅ Pneus em ótimo estado"]
+        },
+        {
+          id:"palio", vendido:false, d:0, t:"carro", n:"Fiat Palio ELX 1.4 Flex",
+          g:"🚘 TODO REVISADO – PEGAR E RODAR!", a:"2008", km:"A confirmar",
+          imgs:["Palio 2008.jpeg"],
+          galeria:seq("Palio 2008.jpeg", "Palio", 18),
+          p:"R$ 33.990,00", fipe:"", fin:1, tr:"", pr:"", al:"",
+          obs:"Todo revisado, nada para fazer, 5 pneus novos.",
+          it:["✅ Motor 1.4 Flex","✅ 5 pneus novos","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Central multimídia","✅ Câmera de ré","✅ Todo revisado"]
+        },
+        {
+          id:"mobi", vendido:false, d:0, t:"carro", n:"Fiat Mobi 1.0 Flex",
+          g:"🚗 BAIXA QUILOMETRAGEM – SEM LEILÃO E SEM SINISTRO!", a:"2017", km:"A confirmar",
+          imgs:["Mobi 2017.jpeg"],
+          galeria:seq("Mobi 2017.jpeg", "Mobi", 17),
+          p:"R$ 41.990,00", fipe:"", fin:1, tr:"🔄 Troco por veículo de menor valor", pr:"", al:"",
+          obs:"Baixa quilometragem, sem sinistro e sem passagem por leilão.",
+          it:["✅ Motor 1.0 Flex","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Alarme","✅ Airbag duplo","✅ Pneus novos"]
+        },
+        {
+          id:"byd", vendido:false, d:0, t:"carro", n:"BYD Song Plus Premium 1.5 DM-i Híbrido Plug-in",
+          g:"⚡ HÍBRIDO PLUG-IN COM APENAS 19.800 KM!", a:"2025/2026", km:"19.800 km",
+          imgs:["Song Plus 2026.jpeg"],
+          galeria:seq("Song Plus 2026.jpeg", "BYD", 20),
+          p:"R$ 239.000,00", fipe:"", fin:1, tr:"", pr:"", al:"",
+          obs:"Autonomia combinada de até 1.150 km, 240 cv combinados, 0-100 km/h em 8,1s. Inspeção rigorosa.",
+          it:["✅ Híbrido Plug-in 240 cv","✅ Câmbio E-CVT","✅ Teto solar panorâmico","✅ Couro elétrico ventilado","✅ Tela giratória 12,8 pol","✅ Pacote ADAS completo","✅ Ar digital dual zone","✅ Rodas 19 pol + Keyless"]
+        },
+        {
+          id:"fielder", vendido:false, d:0, t:"carro", n:"Toyota Corolla Fielder 1.8 XEi Automática",
+          g:"🚘 COMPLETA, REVISADA E ABAIXO DA FIPE!", a:"2005", km:"A confirmar",
+          imgs:["Fielder 2005.jpeg"],
+          galeria:seq("Fielder 2005.jpeg", "Fielder", 18),
+          p:"R$ 30.990,00", fipe:"Abaixo da Tabela FIPE", fin:0, tr:"", pr:"",
+          al:"🚨 Consta sinistro.",
+          obs:"Veículo revisado, bancos de couro, automática e completa.",
+          it:["✅ Motor 1.8 Flex","✅ Câmbio automático","✅ Ar-condicionado","✅ Direção hidráulica","✅ Bancos de couro","✅ Vidros, travas e alarme","✅ Rodas de liga + Milha","✅ Som original + Rabicho"]
+        },
+        {
+          id:"uno08", vendido:false, d:0, t:"carro", n:"Fiat Uno 1.0 Flex 4 Portas Completo",
+          g:"🚘 COMPLETO, PNEUS ZERO E DOC 2026 PAGO!", a:"2008", km:"126.000 km",
+          imgs:["Uno 2008.jpeg"],
+          galeria:seq("Uno 2008.jpeg", "Uno", 16),
+          p:"R$ 19.990,00", fipe:"", fin:1, tr:"🚫 Não pego troca", pr:"🔒 Valor fixo, não abaixo o valor",
+          al:"⚠️ TRANSPARÊNCIA TOTAL: ❌ Veículo remarcado e ❌ Passagem por leilão (por isso está nesse preço, sem surpresa na vistoria).",
+          obs:"4 portas completo, apenas 126.000 km e documento 2026 pago.",
+          it:["✅ Motor 1.0 Flex","✅ Ar-condicionado","✅ Direção hidráulica","✅ Vidros elétricos","✅ Travas elétricas","✅ Pneus zero","✅ 4 portas","✅ Doc 2026 pago"]
+        },
+        {
+          id:"escort", vendido:false, d:0, t:"carro", n:"Ford Escort L 1.6 CHT",
+          g:"🏆 RELÍQUIA PARA COLECIONADORES – ÚNICO DONO!", a:"1988", km:"57.000 km",
+          imgs:["Escort 88.jpeg", "Escort 1988.jpeg", "Escort 1.jpeg", "Escort.jpeg", "escort 88.jpeg", "escort 1988.jpeg", "Escort 88.jpg", "Escort 1988.jpg"],
+          galeria:seq("Escort 88.jpeg", "Escort", 14),
+          p:"R$ 27.990,00", fipe:"", fin:0, tr:"", pr:"", al:"",
+          obs:"👤 Único dono! Apenas 57.000 km originais comprovados. Cápsula do tempo com originalidade preservada, IPVA pago e tudo funcionando.",
+          it:["✅ Motor CHT 1.6 Álcool","✅ Câmbio manual 5 marchas","✅ Único dono","✅ 57.000 km originais","✅ Tudo funcionando","✅ Documentação em dia"]
+        },
+        {
+          id:"cg24", vendido:false, d:0, t:"moto", n:"Honda CG 160 Start",
+          g:"✅ APENAS 4 MIL KM – ÚNICO DONO!", a:"2024", km:"4.000 km",
+          imgs:["CG 160 2024.jpeg"],
+          galeria:seq("CG 160 2024.jpeg", "CG 2024", 5),
+          p:"R$ 13.990,00", fipe:"", fin:1, tr:"", pr:"",
+          al:"⚠️ Consta média monta (possui laudos do INMETRO).",
+          obs:"Único dono, nota fiscal de fábrica, laudos do INMETRO, manual e chave reserva.",
+          it:["✅ Apenas 4.000 km","✅ Único dono","✅ Laudos do INMETRO","✅ Nota fiscal de fábrica","✅ Pneus novos","✅ Manual e chave reserva"]
+        },
+        {
+          id:"montana", vendido:false, d:0, t:"carro", n:"Chevrolet Montana Sport 1.8 Flex (Preparada)",
+          g:"🔥 PROJETO FORJADO COM FT450 – FORTE E BEM MONTADO!", a:"2005", km:"A confirmar",
+          imgs:["Montana 2005.jpeg"],
+          galeria:seq("Montana 2005.jpeg", "Montana", 20),
+          p:"R$ 44.990,00", fipe:"", fin:0, tr:"", pr:"", al:"",
+          obs:"Pickup preparada com peças de qualidade, ronco encorpado e muito desempenho.",
+          it:["✅ Motor 1.8 Flex + FT450","✅ Pistões AFP + Bielas Powertech","✅ Coletor 4x1 + Inox 2,5 pol","✅ Freio a disco 4 rodas (Astra SS)","✅ Ar-condicionado e Direção","✅ Iluminação 100% LED","✅ Rodas 17 pol Vectra Millennium","✅ Polia billet + Bobinas Onix"]
+        }
+      ];
+      /* END_VEICULOS */
+
+      let veiculos = VEICULOS_ORIGINAIS;
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            veiculos = parsed;
+          }
+        }
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+
+      let currentFilter = "todos";
+      let lbPhotos = [];
+      let lbIndex = 0;
+      let lbTimer = null;
+      let lbPaused = false;
+      let lbManualLock = false;
+      let featPhotos = [];
+      let featIndex = 0;
+      let featTimer = null;
+      let featPaused = false;
+
+      const GH_OWNER = "markinhosveiculos";
+      const GH_REPO = "markinhosveiculos.github.io";
+      const GH_FILE = "index.html";
+      const TOKEN_KEY = "markinhos_gh_token";
+
+      function salvarStorage() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(veiculos));
+      }
+
+      function setGhStatus(msg, isError) {
+        const el = document.getElementById("ghStatusMsg");
+        if (!el) return;
+        el.style.color = isError ? "#dc2626" : "#15803d";
+        el.textContent = msg;
+      }
+
+      window.salvarTokenGit = function () {
+        const val = (document.getElementById("ghTokenInput").value || "").trim();
+        if (!val) {
+          alert("Cole o Token do GitHub antes de salvar.");
+          return;
+        }
+        localStorage.setItem(TOKEN_KEY, val);
+        setGhStatus("✅ Token salvo neste navegador! Agora você pode publicar direto no site.", false);
+      };
+
+      function fileToBase64(file) {
+        return new Promise(function (resolve, reject) {
+          const reader = new FileReader();
+          reader.onload = function () {
+            const res = String(reader.result || "");
+            resolve(res.split(",")[1] || "");
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+
+      function base64ToUtf8(b64) {
+        const clean = b64.split("\n").join("").split("\r").join("");
+        const bin = atob(clean);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) {
+          bytes[i] = bin.charCodeAt(i);
+        }
+        return new TextDecoder().decode(bytes);
+      }
+
+      async function getRepoDefaultBranch(token) {
+        try {
+          const resp = await fetch("https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "?t=" + Date.now(), {
+            cache: "no-store",
+            headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && data.default_branch) return data.default_branch;
+          }
+        } catch (e) {}
+        return "main";
+      }
+
+      async function ghUploadFile(token, filePath, base64Content, commitMsg) {
+        const branch = await getRepoDefaultBranch(token);
+        const apiUrl = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + encodeURIComponent(filePath);
+        let sha = null;
+        const checkResp = await fetch(apiUrl + "?ref=" + branch + "&t=" + Date.now(), {
+          cache: "no-store",
+          headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+        });
+        if (checkResp.ok) {
+          const info = await checkResp.json();
+          sha = info.sha;
+        }
+        const body = { message: commitMsg, content: base64Content, branch: branch };
+        if (sha) body.sha = sha;
+        const putResp = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+        if (!putResp.ok) {
+          const errData = await putResp.json().catch(function () { return {}; });
+          throw new Error(errData.message || ("Erro HTTP " + putResp.status));
+        }
+      }
+
+      window.publicarNoGitHub = async function () {
+        const token = (localStorage.getItem(TOKEN_KEY) || document.getElementById("ghTokenInput").value || "").trim();
+        if (!token) {
+          alert("Cole e salve seu Token do GitHub primeiro!");
+          return;
+        }
+        const btn = document.getElementById("btnPublicarGit");
+        if (btn) btn.disabled = true;
+        setGhStatus("⏳ Conectando ao GitHub e atualizando o site...", false);
+
+        try {
+          const branch = await getRepoDefaultBranch(token);
+          const apiUrl = "https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + "/contents/" + GH_FILE;
+          const getResp = await fetch(apiUrl + "?ref=" + branch + "&t=" + Date.now(), {
+            cache: "no-store",
+            headers: { "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json" }
+          });
+          if (!getResp.ok) {
+            const errInfo = await getResp.json().catch(function () { return {}; });
+            throw new Error((errInfo.message || ("HTTP " + getResp.status)) + " — Verifique se o Token tem permissão Contents: Read and write.");
+          }
+          const fileData = await getResp.json();
+          let currentHtml = base64ToUtf8(fileData.content);
+
+          const startMark = "/* START_VEICULOS */";
+          const endMark = "/* END_VEICULOS */";
+          const sIdx = currentHtml.indexOf(startMark);
+          const eIdx = currentHtml.indexOf(endMark, sIdx);
+          if (sIdx === -1 || eIdx === -1) {
+            throw new Error("Marcadores de estoque não encontrados no index.html do GitHub.");
+          }
+
+          const novoBloco = startMark + "\n      const VEICULOS_ORIGINAIS = " + JSON.stringify(veiculos, null, 2) + ";\n      ";
+          let updatedHtml = currentHtml.slice(0, sIdx) + novoBloco + currentHtml.slice(eIdx);
+
+          const passStart = "/* START_PASS */";
+          const passEnd = "/* END_PASS */";
+          const psIdx = updatedHtml.indexOf(passStart);
+          const peIdx = updatedHtml.indexOf(passEnd, psIdx);
+          if (psIdx !== -1 && peIdx !== -1) {
+            const senhaAtualSalva = getSenhaAdmin();
+            const novoPassBloco = passStart + "\n      const SENHA_PADRAO = " + JSON.stringify(senhaAtualSalva) + ";\n      ";
+            updatedHtml = updatedHtml.slice(0, psIdx) + novoPassBloco + updatedHtml.slice(peIdx);
+          }
+
+          await ghUploadFile(token, GH_FILE, utf8ToBase64(updatedHtml), "Atualiza vitrine pelo Painel Admin");
+          localStorage.removeItem(STORAGE_KEY);
+          setGhStatus("🎉 Publicado com sucesso! Em ~40 segundos todos os clientes já verão as alterações no site.", false);
+        } catch (err) {
+          setGhStatus("❌ Falha ao publicar: " + err.message, true);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      };
+
+      const lightbox = document.getElementById("photoLightbox");
+      const lbMainImg = document.getElementById("lbMainImg");
+      const lbTitle = document.getElementById("lbTitle");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbThumbs = document.getElementById("lbThumbs");
+
+      function getVisibleThumbs() {
+        return Array.from(lbThumbs.querySelectorAll("img")).filter(function (img) {
+          return img.style.display !== "none";
+        });
+      }
+
+      function pausarLightbox(travarManual) {
+        lbPaused = true;
+        if (travarManual === true) lbManualLock = true;
+        if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
+        const fill = document.getElementById("lbTimerFill");
+        if (fill) {
+          const w = getComputedStyle(fill).width;
+          fill.style.transition = "none";
+          fill.style.width = w;
+        }
+        const badge = document.getElementById("lbPauseBadge");
+        if (badge) badge.style.display = "inline-block";
+      }
+
+      function retomarLightbox() {
+        if (lbManualLock || !lbPaused) return;
+        lbPaused = false;
+        const badge = document.getElementById("lbPauseBadge");
+        if (badge) badge.style.display = "none";
+        reiniciarTimerLightbox();
+      }
+
+      function reiniciarTimerLightbox() {
+        if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
+        const fill = document.getElementById("lbTimerFill");
+        const badge = document.getElementById("lbPauseBadge");
+        if (lbPaused || lbManualLock) {
+          if (fill) { fill.style.transition = "none"; fill.style.width = "0%"; }
+          if (badge) badge.style.display = "inline-block";
+          return;
+        }
+        if (badge) badge.style.display = "none";
+        if (fill) {
+          fill.style.transition = "none";
+          fill.style.width = "0%";
+          void fill.offsetWidth;
+          fill.style.transition = "width 7s linear";
+          fill.style.width = "100%";
+        }
+        lbTimer = setInterval(function () {
+          if (lightbox.classList.contains("open") && !lbPaused && !lbManualLock) {
+            navegarGaleria(1);
+          }
+        }, 7000);
+      }
+
+      function updateLightbox() {
+        if (!lbPhotos.length) return;
+        lbMainImg.src = encodeURI(lbPhotos[lbIndex]);
+        const allThumbs = Array.from(lbThumbs.querySelectorAll("img"));
+        allThumbs.forEach(function (t) {
+          const gidx = parseInt(t.getAttribute("data-gidx"), 10);
+          if (gidx === lbIndex) {
+            t.classList.add("active");
+            t.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          } else {
+            t.classList.remove("active");
+          }
+        });
+        const vis = getVisibleThumbs();
+        const pos = vis.findIndex(function (t) { return parseInt(t.getAttribute("data-gidx"), 10) === lbIndex; });
+        lbCounter.textContent = (pos >= 0 ? pos + 1 : 1) + " / " + (vis.length || 1);
+        reiniciarTimerLightbox();
+      }
+
+      function navegarGaleria(delta) {
+        const vis = getVisibleThumbs();
+        if (!vis.length) return;
+        let pos = vis.findIndex(function (t) { return parseInt(t.getAttribute("data-gidx"), 10) === lbIndex; });
+        if (pos < 0) pos = 0;
+        pos = (pos + delta + vis.length) % vis.length;
+        lbIndex = parseInt(vis[pos].getAttribute("data-gidx"), 10);
+        updateLightbox();
+      }
+
+      window.openGallery = function (vehicleId, startIndex) {
+        const v = veiculos.find(function (item) { return item.id === vehicleId; });
+        if (!v || !v.galeria || !v.galeria.length) return;
+        lbPhotos = v.galeria;
+        lbIndex = typeof startIndex === "number" ? startIndex : 0;
+        lbTitle.textContent = v.n + " (" + v.a + ")";
+        lbThumbs.innerHTML = lbPhotos.map(function (src, idx) {
+          return '<img src="' + encodeURI(src) + '" data-gidx="' + idx + '" alt="Foto ' + (idx + 1) + '" onerror="this.style.display=\'none\'; updateCounterSafe();" />';
+        }).join("");
+        lbThumbs.querySelectorAll("img").forEach(function (thumb) {
+          thumb.addEventListener("click", function () {
+            pausarLightbox(true);
+            lbIndex = parseInt(thumb.getAttribute("data-gidx"), 10);
+            updateLightbox();
+          });
+        });
+        lbPaused = false;
+        lbManualLock = false;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        updateLightbox();
+      };
+
+      window.updateCounterSafe = function () {
+        if (lightbox.classList.contains("open")) updateLightbox();
+      };
+
+      function closeGallery() {
+        if (lbTimer) { clearInterval(lbTimer); lbTimer = null; }
+        lbPaused = false;
+        lbManualLock = false;
+        lightbox.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      const lbStageEl = document.querySelector(".lb-stage");
+      if (lbStageEl) {
+        lbStageEl.addEventListener("mouseover", function () { pausarLightbox(false); });
+        lbStageEl.addEventListener("mouseout", function (e) {
+          if (!lbStageEl.contains(e.relatedTarget)) retomarLightbox();
+        });
+        lbStageEl.addEventListener("touchstart", function () { pausarLightbox(true); }, { passive: true });
+      }
+      if (lbThumbs) {
+        lbThumbs.addEventListener("mouseover", function () { pausarLightbox(false); });
+        lbThumbs.addEventListener("mouseout", function (e) {
+          if (!lbThumbs.contains(e.relatedTarget)) retomarLightbox();
+        });
+        lbThumbs.addEventListener("touchstart", function () { pausarLightbox(true); }, { passive: true });
+      }
+      lbMainImg.style.cursor = "pointer";
+      lbMainImg.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (lbManualLock) {
+          lbManualLock = false;
+          lbPaused = false;
+          reiniciarTimerLightbox();
+        } else {
+          pausarLightbox(true);
+        }
+      });
+
+      document.getElementById("lbClose").addEventListener("click", closeGallery);
+      document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); pausarLightbox(true); navegarGaleria(-1); });
+      document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); pausarLightbox(true); navegarGaleria(1); });
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) closeGallery();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeGallery();
+        if (e.key === "ArrowLeft") navegarGaleria(-1);
+        if (e.key === "ArrowRight") navegarGaleria(1);
+      });
+
+      window.tryNextImg = function (imgEl) {
+        const list = JSON.parse(imgEl.getAttribute("data-imgs") || "[]");
+        const idx = parseInt(imgEl.getAttribute("data-idx") || "0", 10) + 1;
+        if (idx < list.length) {
+          imgEl.setAttribute("data-idx", String(idx));
+          imgEl.src = encodeURI(list[idx]);
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = "https://placehold.co/600x400/1e293b/ffffff?text=" + encodeURIComponent(imgEl.alt);
+        }
+      };
+
+      function podeFinanciar(v) {
+        const anoAtual = 2026;
+        const anos = String(v.a || "").match(/\d{4}/g);
+        if (!anos || !anos.length) return Boolean(v.fin);
+        const anoVeiculo = Math.max.apply(null, anos.map(Number));
+        const limite = v.t === "moto" ? 10 : 20;
+        return (anoAtual - anoVeiculo) <= limite;
+      }
+
+      function textoTroca(v) {
+        const tr = (v.tr || "").trim();
+        return tr ? tr : "🔄 Aceito troca mediante avaliação";
+      }
+
+      function aceitaTroca(v) {
+        const tr = textoTroca(v).toLowerCase();
+        return tr.indexOf("não aceito") === -1 && tr.indexOf("não pego") === -1;
+      }
+
+      function buildWpp(v) {
+        return "https://wa.me/" + WHATSAPP_NUM + "?text=" + encodeURIComponent("Olá Markinho! Vi o anúncio do *" + v.n + " (" + v.a + ")* por *" + v.p + "* na vitrine e tenho interesse.");
+      }
+
+      function renderRules(v) {
+        let h = '<div class="rules-box">';
+        if (podeFinanciar(v)) h += '<div>💳 <strong>Aceita financiamento</strong></div>';
+        h += '<div>💳 Passo cartão com juros da maquininha</div>';
+        h += '<div><strong>' + textoTroca(v) + '</strong></div>';
+        if (v.pr) h += '<div><strong>' + v.pr + '</strong></div>';
+        h += '<div>❌ Não faço na promissória</div>';
+        h += '<div>📌 <strong>Revenda no particular – Não somos loja</strong></div>';
+        h += '<div>📍 Jacarezinho - PR • WhatsApp: (43) 98488-1330</div>';
+        h += '<div style="margin-top:5px;color:#0284c7;"><strong>Entre em contato pelo WhatsApp e agende sua visita!</strong></div></div>';
+        return h;
+      }
+
+      function updateFeaturedSlide() {
+        const imgEl = document.getElementById("featSlideImg");
+        if (!imgEl || !featPhotos.length) return;
+        imgEl.style.opacity = "0.25";
+        setTimeout(function () {
+          imgEl.src = encodeURI(featPhotos[featIndex]);
+          imgEl.style.opacity = "1";
+        }, 140);
+        document.querySelectorAll(".feat-dot").forEach(function (dot, idx) {
+          dot.classList.toggle("active", idx === featIndex);
+        });
+      }
+
+      window.stepFeaturedSlide = function (delta, ev) {
+        if (ev) ev.stopPropagation();
+        if (!featPhotos.length) return;
+        featIndex = (featIndex + delta + featPhotos.length) % featPhotos.length;
+        updateFeaturedSlide();
+        reiniciarTimerDestaque();
+      };
+
+      window.goFeaturedSlide = function (idx, ev) {
+        if (ev) ev.stopPropagation();
+        featIndex = idx;
+        updateFeaturedSlide();
+        reiniciarTimerDestaque();
+      };
+
+      window.pausarDestaque = function () {
+        featPaused = true;
+        if (featTimer) { clearInterval(featTimer); featTimer = null; }
+      };
+
+      window.retomarDestaque = function () {
+        if (!featPaused) return;
+        featPaused = false;
+        reiniciarTimerDestaque();
+      };
+
+      function reiniciarTimerDestaque() {
+        if (featTimer) clearInterval(featTimer);
+        if (featPhotos.length <= 1 || featPaused) return;
+        featTimer = setInterval(function () {
+          if (!featPaused) {
+            featIndex = (featIndex + 1) % featPhotos.length;
+            updateFeaturedSlide();
+          }
+        }, 4500);
+      }
+
+      function renderFeatured(v) {
+        const c = document.getElementById("featuredContainer");
+        if (featTimer) { clearInterval(featTimer); featTimer = null; }
+        featPaused = false;
+        if (!v) { c.innerHTML = ""; return; }
+        featPhotos = (v.galeria && v.galeria.length) ? v.galeria : v.imgs;
+        featIndex = 0;
+        const soldHtml = v.vendido ? '<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>' : '';
+        const btnHtml = v.vendido
+          ? '<span class="btn-wpp disabled">Veículo Vendido</span>'
+          : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">Falar direto com o proprietário no WhatsApp</a><div class="wpp-no-call">⚠️ NÃO ATENDEMOS LIGAÇÕES</div>';
+        const navHtml = featPhotos.length > 1
+          ? '<button type="button" class="feat-carousel-nav feat-prev" onclick="stepFeaturedSlide(-1, event)" title="Foto anterior">‹</button><button type="button" class="feat-carousel-nav feat-next" onclick="stepFeaturedSlide(1, event)" title="Próxima foto">›</button><div class="feat-dots">' + featPhotos.map(function (_, i) { return '<button type="button" class="feat-dot' + (i === 0 ? ' active' : '') + '" onclick="goFeaturedSlide(' + i + ', event)"></button>'; }).join("") + '</div>'
+          : '';
+        c.innerHTML = '<div class="featured-card"><div class="featured-img-box" onmouseenter="pausarDestaque()" onmouseleave="retomarDestaque()" ontouchstart="pausarDestaque()" ontouchend="retomarDestaque()" onclick="openGallery(\'' + v.id + '\', featIndex)" title="Clique na foto para abrir a galeria em tela cheia">' + soldHtml + navHtml + '<img id="featSlideImg" src="' + encodeURI(featPhotos[0]) + '" alt="' + v.n + '" /></div><div class="featured-body"><div><div class="hook">' + v.g + '</div><h2 class="title" style="font-size:1.55rem;">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ Quilometragem: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '</div><div><div class="price-row"><div class="price" style="font-size:1.9rem;color:#b45309;">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></div></div>';
+        reiniciarTimerDestaque();
+      }
+
+      function renderCards() {
+        const term = document.getElementById("searchInput").value.toLowerCase().trim();
+        const grid = document.getElementById("vehiclesGrid");
+        const counterEl = document.getElementById("stockCounter");
+        const filtered = veiculos.filter(function (v) {
+          const ok = v.n.toLowerCase().indexOf(term) !== -1 || v.a.indexOf(term) !== -1 || v.p.toLowerCase().indexOf(term) !== -1 || v.obs.toLowerCase().indexOf(term) !== -1 || v.it.some(function (i) { return i.toLowerCase().indexOf(term) !== -1; });
+          if (!ok) return false;
+          if (currentFilter === "carro") return v.t === "carro";
+          if (currentFilter === "moto") return v.t === "moto";
+          if (currentFilter === "financia") return podeFinanciar(v);
+          if (currentFilter === "troca") return aceitaTroca(v);
+          return true;
+        });
+
+        if (counterEl) {
+          counterEl.textContent = filtered.length + (filtered.length === 1 ? " veículo exibido" : " veículos exibidos");
+        }
+
+        const feat = filtered.find(function (v) { return v.d === 1; });
+        const norm = filtered.filter(function (v) { return v.d === 0; });
+        renderFeatured(feat);
+
+        if (norm.length === 0 && !feat) {
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:30px;">Nenhum veículo encontrado.</p>';
+          return;
+        }
+
+        grid.innerHTML = norm.map(function (v) {
+          const dataImgs = JSON.stringify(v.imgs).replace(/"/g, "&quot;");
+          const soldHtml = v.vendido ? '<div class="sold-overlay"><span class="sold-ribbon">VENDIDO</span></div>' : '';
+          const btnHtml = v.vendido
+            ? '<span class="btn-wpp disabled">Veículo Vendido</span>'
+            : '<a href="' + buildWpp(v) + '" target="_blank" class="btn-wpp">Chamar no WhatsApp</a><div class="wpp-no-call">⚠️ NÃO ATENDEMOS LIGAÇÕES</div>';
+          return '<article class="card"><div class="card-img-wrap" onclick="openGallery(\'' + v.id + '\')" title="Clique na foto para abrir a galeria">' + soldHtml + '<img src="' + encodeURI(v.imgs[0]) + '" data-imgs="' + dataImgs + '" data-idx="0" onerror="tryNextImg(this)" alt="' + v.n + '" /></div><div class="card-body"><div class="hook">' + v.g + '</div><h2 class="title">' + v.n + '</h2><div class="meta">📅 Ano: ' + v.a + ' &nbsp;•&nbsp; 🛣️ KM: ' + v.km + '</div><ul class="specs">' + v.it.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul>' + (v.al ? '<div class="alert-box">' + v.al + '</div>' : '') + (v.obs ? '<div class="note-box">' + v.obs + '</div>' : '') + renderRules(v) + '<div class="price-row">' + (v.fipe ? '<div class="fipe">' + v.fipe + '</div>' : '') + '<div class="price">' + (v.vendido ? "VENDIDO" : v.p) + '</div></div>' + btnHtml + '</div></article>';
+        }).join("");
+      }
+
+      // LOGIN PERMANENTE ATÉ CLICAR EM SAIR
+      const AUTH_PERM_KEY = "markinhos_admin_logado_perm";
+
+      function lerCookiePerm() {
+        return document.cookie.indexOf("markinhos_admin_perm=1") !== -1;
+      }
+
+      function ativarSessaoPermanente() {
+        try { localStorage.setItem(AUTH_PERM_KEY, "1"); } catch (e) {}
+        try { sessionStorage.setItem(AUTH_PERM_KEY, "1"); } catch (e) {}
+        document.cookie = "markinhos_admin_perm=1; max-age=31536000; path=/; SameSite=Lax";
+        if (window.location.hash !== "#painel-ativo") {
+          try {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search + "#painel-ativo");
+          } catch (e) {}
+        }
+      }
+
+      function encerrarSessaoPermanente() {
+        try { localStorage.removeItem(AUTH_PERM_KEY); } catch (e) {}
+        try { sessionStorage.removeItem(AUTH_PERM_KEY); } catch (e) {}
+        document.cookie = "markinhos_admin_perm=0; max-age=0; path=/; SameSite=Lax";
+        const cleanUrl = window.location.pathname;
+        try {
+          window.history.replaceState({}, document.title, cleanUrl);
+        } catch (e) {}
+      }
+
+      function isAdminLogado() {
+        let s1 = false, s2 = false;
+        try { s1 = localStorage.getItem(AUTH_PERM_KEY) === "1"; } catch (e) {}
+        try { s2 = sessionStorage.getItem(AUTH_PERM_KEY) === "1"; } catch (e) {}
+        const s3 = lerCookiePerm();
+        const s4 = window.location.hash === "#painel-ativo";
+        if (s1 || s2 || s3 || s4) {
+          ativarSessaoPermanente();
+          return true;
+        }
+        return false;
+      }
+
+      // PRÉ-CARREGAMENTO SÍNCRONO POR BLOCOS DE 10 FOTOS PARA WHATSAPP
+      let cacheArquivosProntos = [];
+      let precarregandoLote = false;
+
+      function renderBotoesLoteWhatsApp(pronto) {
+        const cont = document.getElementById("wppBatchButtons");
+        const statusEl = document.getElementById("wppPrepStatus");
+        if (!cont) return;
+
+        const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
+        const total = pronto ? cacheArquivosProntos.length : disponiveis.length;
+
+        if (!total) {
+          cont.innerHTML = '<span style="font-size:0.82rem;color:#64748b;">Nenhum veículo disponível no momento.</span>';
+          return;
+        }
+
+        if (statusEl) {
+          if (pronto) {
+            statusEl.style.color = "#15803d";
+            statusEl.textContent = "✅ " + total + " fotos prontas na memória! Toque em um bloco abaixo para abrir o WhatsApp na hora:";
+          } else {
+            statusEl.style.color = "#0284c7";
+            statusEl.textContent = "⏳ Preparando " + disponiveis.length + " fotos para envio rápido sem travar...";
+          }
+        }
+
+        const tamanhoBloco = 10;
+        const numBlocos = Math.ceil(total / tamanhoBloco);
+        let html = "";
+
+        for (let b = 0; b < numBlocos; b++) {
+          const ini = b * tamanhoBloco;
+          const fim = Math.min(ini + tamanhoBloco, total);
+          const qtd = fim - ini;
+          const disabledAttr = pronto ? "" : " disabled";
+          const label = pronto
+            ? "📲 Enviar Fotos " + (ini + 1) + " a " + fim + " (" + qtd + " fotos)"
+            : "⏳ Carregando Fotos " + (ini + 1) + " a " + fim + "...";
+          html += '<button type="button" class="btn-share-wpp" style="justify-content:center;padding:12px;"' + disabledAttr + ' onclick="enviarBlocoSincronoWhatsApp(' + ini + ', ' + fim + ')">' + label + '</button>';
+        }
+        cont.innerHTML = html;
+      }
+
+      async function precarregarArquivosParaWhatsApp() {
+        if (precarregandoLote) return;
+        precarregandoLote = true;
+        cacheArquivosProntos = [];
+        renderBotoesLoteWhatsApp(false);
+
+        const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
+        const promessas = disponiveis.map(async function (v, i) {
+          const achado = await buscarBlobImagemVeiculo(v);
+          if (!achado) return null;
+          const leveBlob = await otimizarBlobParaWhatsApp(achado.blob, 900, 0.80);
+          const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_").replace(/\.[^.]+$/, "") + ".jpg";
+          return new File([leveBlob], safeName, { type: "image/jpeg" });
+        });
+        const res = await Promise.all(promessas);
+        cacheArquivosProntos = res.filter(Boolean);
+        precarregandoLote = false;
+        renderBotoesLoteWhatsApp(true);
+      }
+
+      // CHAMADA 100% SÍNCRONA NO CLIQUE (ZERO AWAIT ANTES DO navigator.share)
+      window.enviarBlocoSincronoWhatsApp = function (inicio, fim) {
+        const fatia = cacheArquivosProntos.slice(inicio, fim);
+        if (!fatia.length) {
+          alert("Aguarde 2 segundos enquanto as fotos terminam de carregar.");
+          return;
+        }
+        if (!navigator.share) {
+          alert("Seu navegador não suporta compartilhamento direto. Use o botão 'Baixar Todas em .JPEG'.");
+          return;
+        }
+        navigator.share({ files: fatia }).catch(function (err) {
+          if (err && err.name !== "AbortError") {
+            alert("Não foi possível abrir o compartilhamento deste bloco (" + err.message + "). Tente enviar individualmente pelo botão de cada carro.");
+          }
+        });
+      };
+
+      window.toggleGaleriaLote = function () {
+        const box = document.getElementById("artesLoteBox");
+        if (!box) return;
+        const abrindo = box.style.display !== "block";
+        box.style.display = abrindo ? "block" : "none";
+        if (abrindo) box.scrollIntoView({ behavior: "smooth" });
+      };
+
+      function entrarModoAdminPainel() {
+        ativarSessaoPermanente();
+        document.body.classList.add("admin-mode");
+        document.getElementById("adminPanel").classList.add("open");
+        const savedTok = localStorage.getItem(TOKEN_KEY) || "";
+        const tokInput = document.getElementById("ghTokenInput");
+        if (tokInput && savedTok) {
+          tokInput.value = savedTok;
+          setGhStatus("✅ Token conectado. Pronto para publicar alterações no site!", false);
+        }
+        renderAdminList();
+        salvarStorage();
+        precarregarArquivosParaWhatsApp();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      window.togglePerfilSenha = function () {
+        const box = document.getElementById("perfilSenhaBox");
+        if (!box) return;
+        box.style.display = box.style.display === "block" ? "none" : "block";
+        const msg = document.getElementById("perfilSenhaMsg");
+        if (msg) msg.textContent = "";
+      };
+
+      window.toggleCadastroNovo = function () {
+        const box = document.getElementById("cadastroNovoBox");
+        if (!box) return;
+        box.style.display = box.style.display === "block" ? "none" : "block";
+      };
+
+      window.atualizarSenhaAdmin = async function () {
+        const atual = document.getElementById("perfilSenhaAtual").value;
+        const nova = document.getElementById("perfilNovaSenha").value.trim();
+        const confirma = document.getElementById("perfilConfirmaSenha").value.trim();
+        const msg = document.getElementById("perfilSenhaMsg");
+
+        if (atual !== getSenhaAdmin()) {
+          msg.style.color = "#dc2626";
+          msg.textContent = "❌ A senha atual está incorreta.";
+          return;
+        }
+        if (nova.length < 4) {
+          msg.style.color = "#dc2626";
+          msg.textContent = "❌ A nova senha deve ter pelo menos 4 caracteres.";
+          return;
+        }
+        if (nova !== confirma) {
+          msg.style.color = "#dc2626";
+          msg.textContent = "❌ A confirmação não confere com a nova senha.";
+          return;
+        }
+
+        localStorage.setItem(PASS_KEY, nova);
+        ativarSessaoPermanente();
+        document.getElementById("perfilSenhaAtual").value = "";
+        document.getElementById("perfilNovaSenha").value = "";
+        document.getElementById("perfilConfirmaSenha").value = "";
+
+        const token = (localStorage.getItem(TOKEN_KEY) || document.getElementById("ghTokenInput").value || "").trim();
+        if (token) {
+          msg.style.color = "#0284c7";
+          msg.textContent = "⏳ Gravando nova senha no site (GitHub)...";
+          await publicarNoGitHub();
+          msg.style.color = "#15803d";
+          msg.textContent = "✅ Senha alterada e salva permanentemente no site!";
+        } else {
+          msg.style.color = "#15803d";
+          msg.textContent = "✅ Senha salva neste aparelho! Cole o Token do GitHub e clique em Publicar para valer em todos os aparelhos.";
+        }
+      };
+
+      function autenticarEExibirAdmin() {
+        if (isAdminLogado()) {
+          entrarModoAdminPainel();
+          return;
+        }
+        const u = prompt("Usuário:");
+        if (u === null) return;
+        const s = prompt("Senha:");
+        if (s === null) return;
+        if (u.trim() === USUARIO_ADMIN && s === getSenhaAdmin()) {
+          entrarModoAdminPainel();
+        } else {
+          alert("Usuário ou senha incorretos!");
+        }
+      }
+
+      window.abrirAdmin = function () {
+        if (isAdminLogado()) {
+          entrarModoAdminPainel();
+          return;
+        }
+        autenticarEExibirAdmin();
+      };
+
+      window.fecharAdmin = function () {
+        document.body.classList.remove("admin-mode");
+        document.getElementById("adminPanel").classList.remove("open");
+      };
+
+      window.sairAdmin = function () {
+        encerrarSessaoPermanente();
+        fecharAdmin();
+      };
+
+      let editGaleriaTemp = [];
+
+      function renderEditGaleriaAtual() {
+        const cont = document.getElementById("editGaleriaAtual");
+        if (!cont) return;
+        if (!editGaleriaTemp.length) {
+          cont.innerHTML = '<span style="font-size:0.8rem;color:#64748b;">Nenhuma foto na galeria.</span>';
+          return;
+        }
+        cont.innerHTML = editGaleriaTemp.map(function (src, idx) {
+          return '<div class="edit-thumb-item" title="' + src + '">' +
+            '<img src="' + encodeURI(src) + '" onerror="this.parentElement.style.display=\'none\'" alt="Foto ' + (idx + 1) + '" />' +
+            '<button type="button" class="edit-thumb-del" onclick="removerFotoEdicao(' + idx + ')" title="Remover foto">✕</button>' +
+          '</div>';
+        }).join("");
+      }
+
+      window.removerFotoEdicao = function (idx) {
+        if (editGaleriaTemp.length <= 1) {
+          alert("O anúncio precisa manter pelo menos 1 foto.");
+          return;
+        }
+        editGaleriaTemp.splice(idx, 1);
+        renderEditGaleriaAtual();
+      };
+
+      window.abrirEdicaoVeiculo = function (id) {
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+        ativarSessaoPermanente();
+        document.getElementById("editId").value = v.id;
+        document.getElementById("editBoxTitle").textContent = "✏️ Editando: " + v.n;
+        document.getElementById("editNome").value = v.n || "";
+        document.getElementById("editTipo").value = v.t || "carro";
+        document.getElementById("editAno").value = v.a || "";
+        document.getElementById("editKm").value = v.km || "";
+        document.getElementById("editPreco").value = v.p || "";
+        document.getElementById("editFipe").value = v.fipe || "";
+        document.getElementById("editDestaque").value = v.d ? "1" : "0";
+        document.getElementById("editHook").value = v.g || "";
+        document.getElementById("editTroca").value = v.tr || "";
+        document.getElementById("editRegraPreco").value = v.pr || "";
+        document.getElementById("editAlerta").value = v.al || "";
+        document.getElementById("editObs").value = v.obs || "";
+        document.getElementById("editItens").value = (v.it || []).join("\n");
+        document.getElementById("editFileCapa").value = "";
+        document.getElementById("editFileExtras").value = "";
+
+        editGaleriaTemp = Array.isArray(v.galeria) && v.galeria.length ? v.galeria.slice() : (v.imgs || []).slice();
+        renderEditGaleriaAtual();
+
+        const box = document.getElementById("editVeiculoBox");
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth" });
+      };
+
+      window.fecharEdicaoVeiculo = function () {
+        const box = document.getElementById("editVeiculoBox");
+        if (box) box.style.display = "none";
+      };
+
+      window.salvarEdicaoVeiculo = async function () {
+        const id = document.getElementById("editId").value;
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+
+        const fileCapa = document.getElementById("editFileCapa").files[0];
+        const filesExtras = Array.from(document.getElementById("editFileExtras").files || []);
+        const token = (localStorage.getItem(TOKEN_KEY) || document.getElementById("ghTokenInput").value || "").trim();
+
+        if ((fileCapa || filesExtras.length) && !token) {
+          alert("Para enviar novas fotos, cole e salve seu Token do GitHub primeiro.");
+          return;
+        }
+
+        const btn = document.getElementById("btnSalvarEdicao");
+        if (btn) btn.disabled = true;
+
+        try {
+          const prefixo = v.id + "-" + Date.now();
+          if (fileCapa) {
+            setGhStatus("⏳ Enviando nova foto de capa...", false);
+            const ext = (fileCapa.name.split(".").pop() || "jpeg").toLowerCase();
+            const nomeCapa = prefixo + "-capa." + ext;
+            const b64 = await fileToBase64(fileCapa);
+            await ghUploadFile(token, nomeCapa, b64, "Atualiza capa: " + v.n);
+            editGaleriaTemp.unshift(nomeCapa);
+          }
+
+          for (let i = 0; i < filesExtras.length; i++) {
+            const f = filesExtras[i];
+            setGhStatus("⏳ Enviando foto extra " + (i + 1) + "/" + filesExtras.length + "...", false);
+            const ext = (f.name.split(".").pop() || "jpeg").toLowerCase();
+            const nomeExtra = prefixo + "-extra-" + (i + 1) + "." + ext;
+            const b64 = await fileToBase64(f);
+            await ghUploadFile(token, nomeExtra, b64, "Adiciona foto: " + v.n);
+            editGaleriaTemp.push(nomeExtra);
+          }
+
+          const novoDestaque = parseInt(document.getElementById("editDestaque").value, 10) === 1 ? 1 : 0;
+          if (novoDestaque === 1) {
+            veiculos.forEach(function (item) { item.d = 0; });
+          }
+
+          v.n = document.getElementById("editNome").value.trim() || v.n;
+          v.t = document.getElementById("editTipo").value;
+          v.a = document.getElementById("editAno").value.trim() || v.a;
+          v.km = document.getElementById("editKm").value.trim() || v.km;
+          v.p = document.getElementById("editPreco").value.trim() || v.p;
+          v.fipe = document.getElementById("editFipe").value.trim();
+          v.d = novoDestaque;
+          v.g = document.getElementById("editHook").value.trim();
+          v.tr = document.getElementById("editTroca").value.trim();
+          v.pr = document.getElementById("editRegraPreco").value.trim();
+          v.al = document.getElementById("editAlerta").value.trim();
+          v.obs = document.getElementById("editObs").value.trim();
+          v.it = document.getElementById("editItens").value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean);
+
+          if (editGaleriaTemp.length) {
+            v.galeria = editGaleriaTemp.slice();
+            v.imgs = [editGaleriaTemp[0]];
+          }
+
+          salvarStorage();
+          renderCards();
+          renderAdminList();
+          fecharEdicaoVeiculo();
+          precarregarArquivosParaWhatsApp();
+
+          if (token) {
+            await publicarNoGitHub();
+          } else {
+            setGhStatus("✅ Alterações salvas localmente! Clique em 'Publicar Alterações no Site' para atualizar para todos.", false);
+          }
+        } catch (err) {
+          setGhStatus("❌ Erro ao salvar edição: " + err.message, true);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      };
+
+      window.adicionarVeiculo = async function () {
+        const n = document.getElementById("admNome").value.trim();
+        const t = document.getElementById("admTipo").value;
+        const a = document.getElementById("admAno").value.trim() || "A confirmar";
+        const km = document.getElementById("admKm").value.trim() || "A confirmar";
+        const p = document.getElementById("admPreco").value.trim() || "A consultar";
+        const g = document.getElementById("admHook").value.trim() || "🚘 OPORTUNIDADE PARTICULAR!";
+        const obs = document.getElementById("admObs").value.trim();
+        const fileCapa = document.getElementById("admFileCapa").files[0];
+        const filesExtras = Array.from(document.getElementById("admFileExtras").files || []);
+
+        if (!n || !fileCapa) {
+          alert("Informe o Modelo e selecione a Foto de Capa.");
+          return;
+        }
+
+        const token = (localStorage.getItem(TOKEN_KEY) || document.getElementById("ghTokenInput").value || "").trim();
+        if (!token) {
+          alert("Cole e salve seu Token do GitHub no topo do painel antes de cadastrar com envio automático de fotos.");
+          return;
+        }
+
+        const btn = document.getElementById("btnAddVeiculo");
+        if (btn) btn.disabled = true;
+
+        try {
+          const prefixo = "car-" + Date.now();
+          const extCapa = (fileCapa.name.split(".").pop() || "jpeg").toLowerCase();
+          const nomeCapa = prefixo + "-capa." + extCapa;
+
+          setGhStatus("⏳ Enviando foto de capa para o GitHub (1/" + (1 + filesExtras.length) + ")...", false);
+          const b64Capa = await fileToBase64(fileCapa);
+          await ghUploadFile(token, nomeCapa, b64Capa, "Adiciona foto de capa: " + n);
+
+          const galeriaNomes = [nomeCapa];
+          for (let i = 0; i < filesExtras.length; i++) {
+            const f = filesExtras[i];
+            const ext = (f.name.split(".").pop() || "jpeg").toLowerCase();
+            const nomeExtra = prefixo + "-" + (i + 1) + "." + ext;
+            setGhStatus("⏳ Enviando foto " + (i + 2) + " de " + (1 + filesExtras.length) + "...", false);
+            const b64 = await fileToBase64(f);
+            await ghUploadFile(token, nomeExtra, b64, "Adiciona foto extra: " + n);
+            galeriaNomes.push(nomeExtra);
+          }
+
+          veiculos.unshift({
+            id: prefixo,
+            vendido: false,
+            d: 0,
+            t: t,
+            n: n,
+            g: g,
+            a: a,
+            km: km,
+            imgs: [nomeCapa],
+            galeria: galeriaNomes,
+            p: p,
+            fipe: "",
+            fin: 1,
+            tr: "",
+            pr: "",
+            al: "",
+            obs: obs,
+            it: ["✅ Documentação em dia", "✅ Revisado", "✅ Particular"]
+          });
+
+          salvarStorage();
+          renderCards();
+          renderAdminList();
+          precarregarArquivosParaWhatsApp();
+          await publicarNoGitHub();
+          alert("✅ Veículo e fotos publicados automaticamente no site!");
+        } catch (err) {
+          setGhStatus("❌ Erro ao enviar veículo: " + err.message, true);
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      };
+
+      window.toggleVendido = function (id) {
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+        v.vendido = !v.vendido;
+        salvarStorage();
+        renderCards();
+        renderAdminList();
+        precarregarArquivosParaWhatsApp();
+      };
+
+      window.excluirVeiculo = function (id) {
+        if (!confirm("Remover este veículo?")) return;
+        veiculos = veiculos.filter(function (item) { return item.id !== id; });
+        salvarStorage();
+        renderCards();
+        renderAdminList();
+        precarregarArquivosParaWhatsApp();
+      };
+
+      async function buscarBlobImagemVeiculo(v) {
+        const candidatos = Array.isArray(v.imgs) ? v.imgs.slice() : [];
+        if (v.galeria && v.galeria[0] && candidatos.indexOf(v.galeria[0]) === -1) {
+          candidatos.unshift(v.galeria[0]);
+        }
+        for (let i = 0; i < candidatos.length; i++) {
+          const src = candidatos[i];
+          if (!src) continue;
+          try {
+            const absUrl = new URL(encodeURI(src), window.location.href).href;
+            const resp = await fetch(absUrl);
+            if (resp.ok) {
+              const blob = await resp.blob();
+              if (blob && blob.size > 0) return { blob: blob, src: src };
+            }
+          } catch (e) {}
+        }
+        return null;
+      }
+
+      async function baixarArquivoImagem(imgSrc, nomeArquivo) {
+        const absUrl = new URL(encodeURI(imgSrc), window.location.href).href;
+        const resp = await fetch(absUrl);
+        if (!resp.ok) throw new Error("Imagem não encontrada");
+        const blob = await resp.blob();
+        const mime = blob.type || "image/jpeg";
+        return new File([blob], nomeArquivo, { type: mime });
+      }
+
+      window.compartilharArteVeiculo = async function (id) {
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+        const achado = await buscarBlobImagemVeiculo(v);
+        if (!achado) {
+          alert("Não foi possível carregar a imagem deste veículo.");
+          return;
+        }
+        const nomeLimpo = achado.src.replace(/\s+/g, "_");
+        const file = new File([achado.blob], nomeLimpo, { type: achado.blob.type || "image/jpeg" });
+
+        try {
+          if (navigator.share) {
+            await navigator.share({ files: [file] });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+
+        const objUrl = URL.createObjectURL(achado.blob);
+        const a = document.createElement("a");
+        a.href = objUrl;
+        a.download = nomeLimpo;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(objUrl); }, 4000);
+        setGhStatus("✅ Arte baixada: " + nomeLimpo + ". Agora é só enviar no WhatsApp!", false);
+      };
+
+      window.copiarImagemParaWhatsApp = async function (id, btnEl) {
+        const v = veiculos.find(function (item) { return item.id === id; });
+        if (!v) return;
+        const origText = btnEl ? btnEl.textContent : "";
+        if (btnEl) btnEl.textContent = "⏳ Copiando...";
+        try {
+          const achado = await buscarBlobImagemVeiculo(v);
+          if (!achado) throw new Error("Imagem não encontrada");
+          const img = new Image();
+          const url = URL.createObjectURL(achado.blob);
+          await new Promise(function (res, rej) {
+            img.onload = res;
+            img.onerror = rej;
+            img.src = url;
+          });
+          const canvas = document.createElement("canvas");
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          canvas.getContext("2d").drawImage(img, 0, 0);
+          URL.revokeObjectURL(url);
+          const pngBlob = await new Promise(function (res) { canvas.toBlob(res, "image/png"); });
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+          if (btnEl) {
+            btnEl.textContent = "✅ Copiada! Cole (Ctrl+V) no WhatsApp";
+            setTimeout(function () { btnEl.textContent = origText; }, 2500);
+          }
+        } catch (e) {
+          if (btnEl) btnEl.textContent = origText;
+          alert("Não foi possível copiar automaticamente. Clique com o botão direito na foto e escolha 'Copiar imagem'.");
+        }
+      };
+
+      window.baixarTodasImagensSoltas = async function () {
+        const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
+        setGhStatus("⏳ Baixando as " + disponiveis.length + " imagens (.jpeg) diretamente na sua pasta Downloads...", false);
+        let count = 0;
+        for (let i = 0; i < disponiveis.length; i++) {
+          const v = disponiveis[i];
+          const achado = await buscarBlobImagemVeiculo(v);
+          if (!achado) continue;
+          const safeName = String(i + 1).padStart(2, "0") + "-" + achado.src.replace(/\s+/g, "_");
+          const objUrl = URL.createObjectURL(achado.blob);
+          const a = document.createElement("a");
+          a.href = objUrl;
+          a.download = safeName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(objUrl); }, 5000);
+          count++;
+          await new Promise(function (r) { setTimeout(r, 260); });
+        }
+        setGhStatus("✅ " + count + " imagens (.jpeg) baixadas individualmente na pasta Downloads!", false);
+      };
+
+      function otimizarBlobParaWhatsApp(blob, maxDim, quality) {
+        return new Promise(function (resolve) {
+          const url = URL.createObjectURL(blob);
+          const img = new Image();
+          img.onload = function () {
+            URL.revokeObjectURL(url);
+            let w = img.naturalWidth || 800;
+            let h = img.naturalHeight || 800;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            canvas.toBlob(function (outBlob) {
+              resolve(outBlob || blob);
+            }, "image/jpeg", quality);
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            resolve(blob);
+          };
+          img.src = url;
+        });
+      }
+
+      window.compartilharFotoAtualLightbox = async function () {
+        if (!lbPhotos.length) return;
+        const imgAtual = lbPhotos[lbIndex];
+        try {
+          const file = await baixarArquivoImagem(imgAtual, imgAtual.replace(/\s+/g, "_"));
+          if (navigator.share) {
+            await navigator.share({ files: [file] });
+            return;
+          }
+          const a = document.createElement("a");
+          a.href = encodeURI(imgAtual);
+          a.download = imgAtual.replace(/\s+/g, "_");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (err) {}
+      };
+
+      function renderAdminList() {
+        const el = document.getElementById("adminList");
+        el.innerHTML = veiculos.map(function (v) {
+          const badgeVendido = v.vendido ? ' <span style="background:#dc2626;color:#fff;font-size:0.7rem;padding:2px 7px;border-radius:6px;margin-left:6px;">VENDIDO</span>' : '';
+          return '<div class="admin-row">' +
+            '<div style="font-size:0.95rem;"><strong>' + v.n + '</strong>' + badgeVendido + '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              '<button type="button" class="btn-sold-toggle" style="background:#0284c7;" onclick="abrirEdicaoVeiculo(\'' + v.id + '\')">✏️ Editar</button>' +
+              '<button type="button" class="btn-share-wpp" style="padding:6px 12px;font-size:0.8rem;" onclick="compartilharArteVeiculo(\'' + v.id + '\')">📲 Compartilhar Arte</button>' +
+              '<button type="button" class="btn-sold-toggle" style="background:' + (v.vendido ? '#16a34a' : '#dc2626') + '" onclick="toggleVendido(\'' + v.id + '\')">' + (v.vendido ? 'Marcar Disponível' : 'Marcar VENDIDO') + '</button>' +
+              '<button type="button" class="btn-sold-toggle" style="background:#64748b;" onclick="excluirVeiculo(\'' + v.id + '\')">Excluir</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        const loteGrid = document.getElementById("artesLoteGrid");
+        if (loteGrid) {
+          const disponiveis = veiculos.filter(function (v) { return !v.vendido; });
+          loteGrid.innerHTML = disponiveis.map(function (v, idx) {
+            const imgSrc = (v.imgs && v.imgs[0]) ? v.imgs[0] : "";
+            return '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;">' +
+              '<img src="' + encodeURI(imgSrc) + '" data-imgs="' + JSON.stringify(v.imgs).replace(/"/g, "&quot;") + '" data-idx="0" onerror="tryNextImg(this)" alt="' + v.n + '" style="width:100%;height:140px;object-fit:cover;border-radius:6px;background:#0f172a;" />' +
+              '<div style="font-size:0.76rem;font-weight:700;color:#0f172a;line-height:1.25;">' + (idx + 1) + '. ' + v.n + '</div>' +
+              '<button type="button" class="btn-share-wpp" style="justify-content:center;font-size:0.75rem;padding:6px 8px;" onclick="compartilharArteVeiculo(\'' + v.id + '\')">📲 Enviar no WhatsApp</button>' +
+              '<button type="button" class="btn-sold-toggle" style="background:#0f172a;font-size:0.74rem;padding:5px 8px;" onclick="copiarImagemParaWhatsApp(\'' + v.id + '\', this)">📋 Copiar Foto (PC)</button>' +
+              '<button type="button" class="btn-sold-toggle" style="background:#0284c7;font-size:0.74rem;padding:5px 8px;" onclick="compartilharArteVeiculo(\'' + v.id + '\')">⬇️ Baixar .JPEG</button>' +
+            '</div>';
+          }).join("");
+        }
+      }
+
+      window.resetarLista = function () {
+        if (!confirm("Restaurar os 22 veículos originais?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        veiculos = JSON.parse(JSON.stringify(VEICULOS_ORIGINAIS));
+        renderCards();
+        renderAdminList();
+        precarregarArquivosParaWhatsApp();
+      };
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentFilter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderCards();
+        });
+      });
+
+      const sInput = document.getElementById("searchInput");
+      if (sInput) sInput.addEventListener("input", renderCards);
+      renderCards();
+
+      if (isAdminLogado()) {
+        entrarModoAdminPainel();
+      } else if (new URLSearchParams(window.location.search).get("admin") === "1") {
+        setTimeout(autenticarEExibirAdmin, 80);
+      }
+    })();
+  </script>
+</body>
+</html>
