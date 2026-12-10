@@ -1912,7 +1912,7 @@
         }
         cont.innerHTML = editGaleriaTemp.map(function (src, idx) {
           return '<div class="edit-thumb-item" title="' + src + '">' +
-            '<img src="' + encodeURI(src) + '" onerror="this.parentElement.style.display='none'" alt="Foto ' + (idx + 1) + '" />' +
+            '<img src="' + encodeURI(src) + '" onerror="this.parentElement.style.display=\'none\'" alt="Foto ' + (idx + 1) + '" />' +
             '<button type="button" class="edit-thumb-del" onclick="removerFotoEdicao(' + idx + ')" title="Remover foto">✕</button>' +
           '</div>';
         }).join("");
@@ -2471,7 +2471,7 @@
       renderCards();
 
       if (new URLSearchParams(window.location.search).get("admin") === "1") {
-        setTimeout(autenticarEExibirAdmin, 150);
+        setTimeout(autenticarEExibirAdmin, 120);
       }
     })();
   </script>
